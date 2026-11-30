@@ -11,7 +11,7 @@ from datetime import date
 
 PREDMETI = {"hrvatski": "Hrvatski jezik", "matematika": "Matematika", "engleski": "Engleski jezik",
             "povijest": "Povijest", "geografija": "Geografija", "biologija": "Biologija", "kemija": "Kemija",
-            "fizika": "Fizika", "tehnicka": "Tehnička kultura", "informatika": "Informatika",
+            "fizika": "Fizika", "tehnicka": "Tehničkа kulturа", "informatika": "Informatika",
             "vjeronauk": "Vjeronauk", "priroda": "Priroda",
             "priroda-drustvo": "Priroda i društvo", "likovna": "Likovna kultura", "glazbena": "Glazbena kultura"}
 
@@ -105,11 +105,18 @@ def procitaj(putanja):
     return tema, podnaslov, oznake
 
 def datum_dodavanja(rel):
+    """Vrati najraniji datum commit-a koji je datoteku dodao u povijest."""
     try:
-        out = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%as", "--", rel],
-                             cwd=KORIJEN, capture_output=True, text=True, check=True).stdout.split()
+        out = subprocess.run(
+            ["git", "log", "--diff-filter=A", "--follow", "--reverse",
+             "--format=%as", "--", rel],
+            cwd=KORIJEN,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.split()
         if out:
-            return out[-1]
+            return out[0]
     except Exception:
         pass
     return date.today().isoformat()
