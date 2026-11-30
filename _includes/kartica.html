@@ -1,10 +1,16 @@
 {%- assign m = include.m -%}
-<a class="kartica" data-p="{{ m.predmet }}" data-razred="{{ m.razred }}" data-pn="{{ m.predmet_naziv }}" data-datum="{{ m.datum }}" data-oznake="{{ m.oznake | join: '|' }}" href="{{ m.putanja | relative_url }}">
-  <span class="tema">{{ m.tema }}</span>
-  {%- if m.podnaslov != "" %}<span class="podnaslov-k">{{ m.podnaslov }}</span>{% endif %}
-  <span class="dno">
-    {%- if include.s_predmetom %}<span class="gdje">{{ m.predmet_naziv }} ·</span>{% endif -%}
-    {%- for o in m.oznake %}<span class="oznaka">{{ o }}</span>{% endfor -%}
-    <span class="datum">dodano {{ m.datum | date: "%-d. %-m. %Y." }}</span>
-  </span>
-</a>
+<div class="kartica-okvir">
+  <a class="kartica" data-p="{{ m.predmet }}" data-razred="{{ m.razred }}" data-pn="{{ m.predmet_naziv }}" data-datum="{{ m.datum }}" data-oznake="{{ m.oznake | join: '|' }}" href="{{ m.putanja | relative_url }}">
+    <span class="tema">{{ m.tema }}</span>
+    {%- if m.podnaslov != "" %}<span class="podnaslov-k">{{ m.podnaslov }}</span>{% endif %}
+    <span class="dno">
+      {%- if include.s_predmetom %}<span class="gdje">{{ m.predmet_naziv }} ·</span>{% endif -%}
+      {%- for o in m.oznake %}<span class="oznaka">{{ o }}</span>{% endfor -%}
+      <span class="datum">dodano {{ m.datum | date: "%-d. %-m. %Y." }}</span>
+    </span>
+  </a>
+  <button type="button" class="gumb-dovrseno" data-putanja="{{ m.putanja | relative_url }}" aria-pressed="false" title="Označi materijal kao završen">
+    Označi kao završeno
+  </button>
+</div>
+<script src="{{ '/napredak.js' | relative_url }}" defer></script>
