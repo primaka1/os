@@ -4,7 +4,7 @@
 Tema se čita iz samog HTML-a (<meta name="tema">, pa <title>, pa <h1>).
 Oznake su teme lekcija pročitane iz HTML-a (popis lekcija u skripti, naslovi odjeljaka),
 a mogu se i ručno zadati: <meta name="oznake" content="Potencije, Vektori">.
-Datum = kad je datoteka prvi put dodana u repozitorij (git povijest).
+Datum = datum zadnjeg commita koji je promijenio HTML datoteku.
 """
 import html, json, os, re, subprocess, sys
 
@@ -104,29 +104,16 @@ def procitaj(putanja):
     return tema, podnaslov, oznake
 
 def datum_dodavanja(rel):
-    """Vrati najraniji datum dodavanja datoteke u Git; ne izmišljaj današnji datum bez povijesti."""
+    """Vrati datum zadnjeg commita koji je promijenio datoteku; bez fallbacka na današnji datum."""
     try:
-        # Bez --reverse: uz --follow može poremetiti pronalaženje povijesti datoteke.
-        # Git ispisuje najnovije prvo, zato je zadnji datum najraniji.
         out = subprocess.run(
-            ["git", "log", "--follow", "--diff-filter=A", "--format=%as", "--", rel],
+            ["git", "log", "--follow", "-1", "--format=%cs", "--", rel],
             cwd=KORIJEN,
             capture_output=True,
             text=True,
             check=True,
-        ).stdout.splitlines()
-        if out:
-            return out[-1]
-        # Ako Git ne označi commit kao dodavanje (npr. povijest/renaming), uzmi
-        # najstariji commit koji je dotaknuo ovu putanju umjesto današnjeg datuma.
-        out = subprocess.run(
-            ["git", "log", "--follow", "--format=%as", "--reverse", "--", rel],
-            cwd=KORIJEN,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.splitlines()
-        return out[0] if out else ""
+        ).stdout.strip()
+        return out or ""
     except (OSError, subprocess.SubprocessError):
         return ""
 
