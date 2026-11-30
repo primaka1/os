@@ -1,0 +1,581 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Čitam i razumijem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: jedna kolona, jedan zadatak na ekranu. Mirna paleta (kadulja + plava), zvjezdice kao jedina jaka boja.
+   Prilagođeno za teškoće u fokusu: malo elemenata odjednom, odlomak po odlomak, rečenica po rečenica, mjerač fokusa s pauzom */
+:root{
+  --bg:#F2F5F1; --surface:#FCFDFB; --ink:#22302B; --muted:#5A6862; --line:#D6DED7;
+  --accent:#2F6E8E; --accent-soft:#DDEAF1; --star:#E39B0B; --star-soft:#FBEFD2;
+  --ok:#2B7650; --ok-soft:#DCEFE3; --bad:#A8412F; --bad-soft:#F6E0DA; --dim:.28;
+  --body:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --fs:19px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171C1A; --surface:#202725; --ink:#E3E8E4; --muted:#A3AFA9; --line:#34403C;
+  --accent:#7FB8D6; --accent-soft:#1D3340; --star:#F2B544; --star-soft:#3A3020;
+  --ok:#62C590; --ok-soft:#173226; --bad:#E8806F; --bad-soft:#3A201C; --dim:.3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171C1A; --surface:#202725; --ink:#E3E8E4; --muted:#A3AFA9; --line:#34403C;
+  --accent:#7FB8D6; --accent-soft:#1D3340; --star:#F2B544; --star-soft:#3A3020;
+  --ok:#62C590; --ok-soft:#173226; --bad:#E8806F; --bad-soft:#3A201C; --dim:.3; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:var(--fs)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.7;letter-spacing:.02em;word-spacing:.08em;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 64px}
+button,input,textarea{font-family:var(--body);letter-spacing:inherit;word-spacing:inherit}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{margin:0;line-height:1.35}
+h1{font-size:1.7rem;font-weight:800}
+h2{font-size:1.2rem;font-weight:600}
+.eyebrow{font-size:.85rem;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+
+/* gornja traka */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:8px;display:flex;flex-direction:column;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.status{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stars{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:var(--star-soft);color:var(--ink);border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.stars svg{width:20px;height:20px;fill:var(--star)}
+.stars.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.timer{font-weight:700;font-size:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.timer.on{border-color:var(--accent);color:var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font-weight:700;font-size:.9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+
+section{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-weight:700;font-size:1rem;border:none;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--accent);color:var(--surface)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:.85rem;border:1.5px solid var(--line);background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.speak{font-weight:600;font-size:.85rem;letter-spacing:0;word-spacing:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 12px;cursor:pointer;align-self:flex-start}
+.speak[hidden]{display:none!important}
+.linkbtn{font-weight:700;font-size:.9rem;background:none;border:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline;text-align:left}
+
+/* postavke i savjeti */
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.box summary{font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::before{content:"▸";transition:transform .2s}
+details.box[open] summary::before{transform:rotate(90deg)}
+.set-grid{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.set-row{display:flex;flex-direction:column;gap:6px}
+.set-row > span{font-size:.85rem;color:var(--muted);font-weight:600}
+.tips{margin:10px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+
+/* čitanje */
+.para{display:flex;flex-direction:column;gap:10px}
+.pnum{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.ptext{font-size:1.12rem;line-height:1.85;margin:0;max-width:62ch}
+.ptext .s{transition:opacity .25s;border-radius:4px}
+.ptext.focus .s{opacity:var(--dim)}
+.ptext.focus .s.cur{opacity:1;background:var(--star-soft);box-shadow:0 0 0 3px var(--star-soft)}
+.check{border-top:1.5px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.fulltext{display:flex;flex-direction:column;gap:14px}
+.fulltext p{margin:0;max-width:62ch;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.fulltext p span:first-child{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* pitanja */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.explain{border-left:4px solid var(--accent);padding:8px 12px;background:var(--accent-soft);border-radius:0 8px 8px 0;margin:0}
+.verdict{font-weight:700}
+.verdict.good{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.ref{border:1.5px solid var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.ref p{margin:0;font-size:.95rem}
+.ref b{color:var(--accent)}
+.tf{display:flex;flex-direction:column;gap:10px}
+.tf-row{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tf-row.right{border-color:var(--ok);background:var(--ok-soft)}
+.tf-row.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tf-btns{display:flex;gap:8px}
+.tf-btns button{flex:1;font-weight:700;font-size:.95rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px;cursor:pointer}
+.tf-btns button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.tf-btns button:disabled{cursor:default}
+.order{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.order li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
+.order li .t{flex:1;min-width:0}
+.order li .n{font-weight:800;color:var(--muted);width:1.3em;font-variant-numeric:tabular-nums}
+.order li.right{border-color:var(--ok);background:var(--ok-soft)}
+.order li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mv{font-weight:700;font-size:1rem;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}
+.mv:disabled{opacity:.3;cursor:default}
+textarea{font-size:1.05rem;width:100%;min-height:96px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical;line-height:1.6}
+textarea.good{border-color:var(--ok);background:var(--ok-soft)}
+textarea.bad{border-color:var(--bad);background:var(--bad-soft)}
+.score{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.list{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+.halfway{background:var(--star-soft);border-radius:10px;padding:10px 12px;margin:0}
+
+/* kartice pojmova */
+.card{perspective:1200px;cursor:pointer}
+.card-in{display:grid;min-height:220px;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;border:1px solid var(--line)}
+.front{background:var(--surface)}
+.back{background:var(--accent-soft);transform:rotateY(180deg)}
+.face .q{font-size:1.4rem;font-weight:700}
+.face .a{font-size:1.08rem}
+.face .tag{font-size:.85rem;color:var(--muted);font-weight:600}
+
+/* pauza i obavijest */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(18,24,22,.6);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ov-card{background:var(--surface);border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.ov-card .big{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+.ov-card ul{text-align:left;margin:0;padding-left:1.2em}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px;max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){.card-in,.progress span,.ptext .s{transition:none}.stars.pop{animation:none}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:6px">
+  <div class="eyebrow">Hrvatski jezik · 7. razred</div>
+  <h1>Čitam i razumijem</h1>
+  <p class="muted" style="margin:0">Priprema za test iz čitanja proznoga teksta. Radi polako, jedan korak po jedan.</p>
+</header>
+
+<div class="bar">
+  <div class="status">
+    <span class="stars" id="stars" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><span id="starNum">0</span></span>
+    <button class="timer" id="timer" type="button">⏱ Fokus 10 min</button>
+  </div>
+  <div class="chips" id="textPick" aria-label="Odaberi tekst"></div>
+  <nav role="tablist">
+    <button role="tab" data-tab="citaj" aria-selected="true">1. Čitaj</button>
+    <button role="tab" data-tab="pitanja" aria-selected="false">2. Pitanja</button>
+    <button role="tab" data-tab="pojmovi" aria-selected="false">Pojmovi</button>
+  </nav>
+</div>
+
+<section id="citaj">
+  <details class="box" id="tipsBox">
+    <summary>Kako čitati tekst na testu</summary>
+    <ol class="tips">
+      <li>Prvo brzo pročitaj pitanja. Tako znaš što tražiš.</li>
+      <li>Čitaj odlomak po odlomak. Nakon svakog zastani i reci si u jednoj rečenici što se dogodilo.</li>
+      <li>Podcrtaj imena likova, mjesto i vrijeme radnje.</li>
+      <li>Za svako pitanje vrati se u tekst i nađi dokaz. Ne odgovaraj napamet.</li>
+      <li>Ako zapneš, preskoči pitanje i vrati se na njega na kraju.</li>
+    </ol>
+  </details>
+  <div class="panel" id="readBox"></div>
+  <button class="linkbtn" id="fullToggle" type="button">Prikaži cijeli tekst</button>
+  <div class="panel fulltext" id="fullText" hidden></div>
+</section>
+
+<section id="pitanja" hidden><div class="panel" id="qBox"></div></section>
+
+<section id="pojmovi" hidden>
+  <div class="chips" id="termMode">
+    <button class="chip" aria-pressed="true" data-m="kartice">Kartice</button>
+    <button class="chip" aria-pressed="false" data-m="kviz">Provjeri se</button>
+  </div>
+  <div id="termCards">
+    <div class="card" id="card" tabindex="0" aria-live="polite">
+      <div class="card-in">
+        <div class="face front"><span class="tag">Pojam</span><div class="q" id="cQ"></div><span class="tag">Dodirni karticu za objašnjenje</span></div>
+        <div class="face back"><span class="tag" id="cT"></span><div class="a" id="cA"></div><button class="speak" id="cSay" type="button">🔊 Pročitaj</button></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <span class="muted" id="cCount" style="font-variant-numeric:tabular-nums"></span>
+      <div class="row"><button class="btn ghost" id="cPrev">← Natrag</button><button class="btn" id="cNext">Dalje →</button></div>
+    </div>
+  </div>
+  <div class="panel" id="termQuiz" hidden></div>
+</section>
+
+<details class="box" id="settings">
+  <summary>Postavke</summary>
+  <div class="set-grid">
+    <div class="set-row"><span>Veličina slova</span>
+      <div class="chips" id="setFs"><button class="chip" data-v="17px">Manja</button><button class="chip" data-v="19px">Srednja</button><button class="chip" data-v="22px">Velika</button></div></div>
+    <div class="set-row"><span>Čitanje rečenicu po rečenicu (ostale rečenice su blijeđe)</span>
+      <div class="chips" id="setSent"><button class="chip" data-v="da">Uključeno</button><button class="chip" data-v="ne">Isključeno</button></div></div>
+    <div class="set-row"><span>Trajanje fokusa prije pauze</span>
+      <div class="chips" id="setMin"><button class="chip" data-v="5">5 min</button><button class="chip" data-v="10">10 min</button><button class="chip" data-v="15">15 min</button></div></div>
+    <div class="set-row" id="setVoiceRow"><span>Brzina čitanja naglas</span>
+      <div class="chips" id="setRate"><button class="chip" data-v="0.8">Sporo</button><button class="chip" data-v="0.95">Normalno</button></div></div>
+  </div>
+</details>
+</div>
+
+<div class="overlay" id="pause" hidden>
+  <div class="ov-card" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <h2 id="pTitle">Vrijeme je za pauzu!</h2>
+    <div class="big" id="pClock">2:00</div>
+    <ul><li>Ustani i protegni se.</li><li>Popij malo vode.</li><li>Pogledaj kroz prozor nešto daleko.</li></ul>
+    <button class="btn" id="pDone">Spreman/na sam, nastavljam</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= TEKSTOVI (izvorni tekstovi napisani za ovu pripremu) ================= */
+const TEXTS=[
+{ id:'pas', title:'Pas koji nije bio ničiji',
+  paras:[
+  'Te subote mama me poslala na tržnicu po jaja i peršin. Nisam bila sretna jer sam htjela ostati u krevetu i čitati stripove. Ulica je još bila mokra od noćne kiše, a iz pekare na uglu mirisalo je po toplom kruhu.',
+  'Kod štanda s jabukama primijetila sam malog smeđeg psa. Bio je mršav, jedno uho stršilo mu je prema nebu, a drugo je visjelo kao prazna rukavica. Drhtao je i gledao ljude kao da nekoga traži. Nitko nije obraćao pažnju na njega.',
+  'Kupila sam jaja i peršin, a od ostatka novca kupila sam pecivo. Čučnula sam i pružila mu komadić. Pas je prvo ustuknuo, a onda polako prišao i uzeo pecivo iz moje ruke. Kad sam krenula kući, krenuo je za mnom.',
+  'Pred našom zgradom stajao je gospodin Ivić s trećeg kata. Svi su ga u zgradi smatrali mrzovoljnim jer nikad nije pozdravljao i stalno se žalio na buku. Kad je ugledao psa, ispustio je vrećicu s novinama. „Bruno!” viknuo je, a glas mu je zadrhtao. Pas je skočio prema njemu i mahao repom tako snažno da mu se njihalo cijelo tijelo.',
+  'Gospodin Ivić kleknuo je na mokri pločnik i zagrlio psa. Rekao mi je da je Bruno pobjegao prije tri dana, za vrijeme grmljavine, i da ga je tražio po cijelom gradu. „Mislio sam da ga više nikad neću vidjeti”, rekao je tiho i obrisao oči rukavom.',
+  'Sutradan je netko pozvonio na naša vrata. Na otiraču je stajala kutija keksa i poruka: „Hvala, susjedo. Bruno i ja.” Od tog dana gospodin Ivić uvijek me pozdravi, a ja sam naučila da ljudi nisu uvijek onakvi kakvima se čine na prvi pogled.'],
+  checks:[
+   ['Kamo je mama poslala djevojčicu?','Na tržnicu','U školu'],
+   ['Kakav je bio pas?','Mršav i uplašen','Debeo i veseo'],
+   ['Što je djevojčica dala psu?','Komadić peciva','Jedno jaje'],
+   ['Kako je pas reagirao kad je vidio gospodina Ivića?','Skočio je prema njemu i mahao repom','Pobjegao je od njega'],
+   ['Koliko je dugo Bruno bio izgubljen?','Tri dana','Tri tjedna'],
+   ['Što je djevojčica pronašla na otiraču?','Kutiju keksa i poruku','Novog psa'] ],
+  qs:[
+   {t:'mc',q:'Tko pripovijeda ovu priču?',o:['Djevojčica koja je pronašla psa (pripovjedač u 1. licu)','Pripovjedač u 3. licu koji nije lik u priči','Gospodin Ivić','Mama'],p:[1,3],ex:'Pripovjedačica govori o sebi: „Nisam bila sretna”, „kupila sam”. To je pripovjedač u 1. licu.'},
+   {t:'mc',q:'Gdje se događa radnja?',o:['Na tržnici i pred zgradom','U školi i u parku','Na selu kod bake','Na moru'],p:[2,4],ex:'Pas je na tržnici, kod štanda s jabukama, a susret s vlasnikom je pred zgradom.'},
+   {t:'mc',q:'Kada se događa radnja?',o:['U subotu ujutro, nakon noćne kiše','Navečer, za Božić','Usred ljeta, za praznika','Noću, za vrijeme grmljavine'],p:[1],ex:'„Te subote… Ulica je još bila mokra od noćne kiše.” Grmljavina je bila tri dana prije, kad je Bruno pobjegao.'},
+   {t:'tf',q:'Točno ili netočno?',items:[
+     ['Djevojčica je rado išla na tržnicu.',false,1],
+     ['Pas je odmah prišao djevojčici.',false,3],
+     ['Bruno je pobjegao za vrijeme grmljavine.',true,5],
+     ['U zgradi su gospodina Ivića smatrali veselim čovjekom.',false,4]]},
+   {t:'order',q:'Poredaj događaje redom kako su se dogodili.',items:['Djevojčica odlazi na tržnicu.','Primjećuje psa kod štanda s jabukama.','Daje psu komadić peciva.','Gospodin Ivić prepoznaje Bruna.','Na otiraču nalazi keks i poruku.']},
+   {t:'mc',q:'Što znači riječ „ustuknuo” u rečenici „Pas je prvo ustuknuo”?',o:['Povukao se unatrag','Zalajao je','Potrčao je naprijed','Zaspao je'],p:[3],ex:'Pas se prvo povukao jer se bojao, a onda je polako prišao.'},
+   {t:'mc',q:'„…drugo je visjelo kao prazna rukavica.” Koji je to stilski izraz?',o:['Usporedba','Personifikacija','Retrospekcija','Dijalog'],p:[2],ex:'Uho se uspoređuje s rukavicom pomoću riječi „kao”. To je usporedba.'},
+   {t:'open',q:'Kako znamo da je gospodin Ivić jako volio Bruna? Navedi barem jedan dokaz iz teksta.',p:[4,5],
+     a:'Glas mu je zadrhtao, kleknuo je na mokri pločnik i zagrlio psa, tražio ga je po cijelom gradu i obrisao je suze.',
+     keys:[['zadrht'],['klek'],['zagrl'],['trazi'],['suz'],['plak'],['obrisa'],['oci'],['ispust'],['sretan']]},
+   {t:'mc',q:'Koja riječ najbolje opisuje gospodina Ivića na kraju priče?',o:['Zahvalan','Mrzovoljan','Ljut','Ravnodušan'],p:[6],ex:'Ostavio je keks i poruku „Hvala, susjedo” i od tada pozdravlja djevojčicu.'},
+   {t:'mc',q:'Koji je odlomak vrhunac priče, najnapetiji trenutak?',o:['4. odlomak: gospodin Ivić prepoznaje psa','1. odlomak: odlazak na tržnicu','3. odlomak: djevojčica kupuje pecivo','6. odlomak: poruka na otiraču'],p:[4],ex:'Kad gospodin Ivić vikne „Bruno!”, otkriva se tko je vlasnik. To je najnapetiji trenutak.'},
+   {t:'open',q:'Ukratko napiši temu priče. O čemu priča govori?',p:[2,4],
+     a:'Djevojčica pronalazi izgubljenog psa i vraća ga vlasniku, susjedu za kojeg su svi mislili da je mrzovoljan.',
+     keys:[['pas'],['psa'],['brun']]},
+   {t:'mc',q:'Koja je poruka priče?',o:['Ljudi nisu uvijek onakvi kakvima se čine na prvi pogled','Subotom ne treba ići na tržnicu','Psi se boje kiše','Uvijek treba kupiti pecivo'],p:[6],ex:'Djevojčica to sama kaže u zadnjoj rečenici.'} ] },
+
+{ id:'vratar', title:'Vratar',
+  paras:[
+  'Toma je već dvije godine bio vratar školske nogometne ekipe. Bio je visok i brz, a trener je govorio da ima ruke kao ljepilo. Ipak, prije svake utakmice trbuh bi mu se stisnuo u čvor.',
+  'Tog je petka bilo finale školskog turnira. Tribine su bile pune, a među gledateljima sjedio je i Tomin djed. Nikad prije nije došao na utakmicu jer je radio u drugom gradu.',
+  'U prvom poluvremenu Toma je obranio dva teška udarca. Ali pet minuta prije kraja lopta mu je kliznula iz ruku i ušla u gol. Protivnici su vodili 1 : 0. Toma je spustio glavu. Činilo mu se da ga cijela tribina gleda i da je sve izgubljeno.',
+  'Tada je čuo poznati glas. „Glavu gore, sine!” vikao je djed i pljeskao. Toma je duboko udahnuo. Prisjetio se kako mu je djed, dok je bio mali, bacao lopte u dvorištu i govorio da se svaka pogreška može popraviti.',
+  'Minutu prije kraja Tomin suigrač Luka zabio je gol za izjednačenje. Pobjednika su odlučili jedanaesterci. Toma je obranio posljednji udarac i njegova je ekipa pobijedila.',
+  'Poslije utakmice suigrači su ga podigli na ramena. Toma je pogledom potražio djeda. Djed nije ništa rekao, samo mu je namignuo. Toma je tada shvatio da nije važno nikad ne pogriješiti, nego ne odustati nakon pogreške.'],
+  checks:[
+   ['Koju je ulogu Toma imao u ekipi?','Bio je vratar','Bio je napadač'],
+   ['Tko je prvi put došao gledati Tomu?','Djed','Mama'],
+   ['Što se dogodilo pet minuta prije kraja?','Toma je primio gol','Toma je zabio gol'],
+   ['Što je djed viknuo?','„Glavu gore, sine!”','„Idemo kući!”'],
+   ['Kako je završila utakmica?','Tomina ekipa pobijedila je nakon jedanaesteraca','Tomina ekipa izgubila je 1 : 0'],
+   ['Što je djed učinio nakon utakmice?','Namignuo je Tomi','Održao je dugi govor'] ],
+  qs:[
+   {t:'mc',q:'Tko pripovijeda ovu priču?',o:['Pripovjedač u 3. licu koji nije lik u priči','Toma, u 1. licu','Djed, u 1. licu','Suigrač Luka'],p:[1],ex:'Pripovjedač govori o Tomi: „Toma je…”, „on”. To je pripovjedač u 3. licu.'},
+   {t:'mc',q:'Što znači da Toma „ima ruke kao ljepilo”?',o:['Dobro hvata loptu','Ruke su mu ljepljive','Ima jako velike ruke','Ne voli dirati loptu'],p:[1],ex:'Lopta mu se „lijepi” za ruke, odnosno dobro je hvata. To je usporedba.'},
+   {t:'mc',q:'„Trbuh bi mu se stisnuo u čvor.” Što Toma osjeća?',o:['Tremu, nervozu','Glad','Veselje','Umor'],p:[1],ex:'Prije utakmice Toma ima tremu i osjeća je u trbuhu.'},
+   {t:'tf',q:'Točno ili netočno?',items:[
+     ['Djed je dolazio na svaku Tominu utakmicu.',false,2],
+     ['Toma je u prvom poluvremenu obranio dva teška udarca.',true,3],
+     ['Gol za izjednačenje zabio je Toma.',false,5],
+     ['Pobjednika su odlučili jedanaesterci.',true,5]]},
+   {t:'order',q:'Poredaj događaje redom kako su se dogodili.',items:['Toma ima tremu prije utakmice.','Toma prima gol pet minuta prije kraja.','Djed mu viče: „Glavu gore, sine!”','Luka zabija gol za izjednačenje.','Toma brani posljednji jedanaesterac.']},
+   {t:'mc',q:'Zašto je Toma spustio glavu?',o:['Osjećao se krivim jer je primio gol','Bio je umoran','Tražio je loptu na travi','Bolio ga je vrat'],p:[3],ex:'„Činilo mu se da ga cijela tribina gleda i da je sve izgubljeno.”'},
+   {t:'mc',q:'U 4. odlomku Toma se prisjeća djetinjstva. Kako se zove taj postupak?',o:['Retrospekcija','Dijalog','Monolog','Opis'],p:[4],ex:'Retrospekcija je vraćanje u prošlost, prisjećanje na ono što se prije dogodilo.'},
+   {t:'mc',q:'Koji je dio kompozicije 3. odlomak, u kojem Toma primi gol?',o:['Zaplet','Uvod','Rasplet','Završetak'],p:[3],ex:'Tada nastaje problem: ekipa gubi. To je zaplet.'},
+   {t:'open',q:'Kako se Toma promijenio od početka do kraja priče?',p:[3,6],
+     a:'Na početku je nervozan, a nakon gola misli da je sve izgubljeno. Na kraju je sretan i shvaća da ne treba odustati nakon pogreške.',
+     keys:[['odusta'],['pogres'],['hrab'],['samopouz'],['sigur'],['sretan'],['nervoz'],['trem']]},
+   {t:'mc',q:'Koju ulogu u priči ima djed?',o:['Podržava Tomu i hrabri ga','Trenira protivničku ekipu','Sudi utakmicu','Ljuti se na Tomu'],p:[4,6],ex:'Djed viče „Glavu gore, sine!” i podsjeća Tomu da se pogreška može popraviti.'},
+   {t:'open',q:'Ukratko napiši temu priče.',p:[3,5],
+     a:'Vratar Toma nakon pogreške ne odustaje i uz djedovu podršku pomaže ekipi pobijediti u finalu.',
+     keys:[['vratar'],['tom'],['utakm'],['final'],['nogomet'],['gol']]},
+   {t:'mc',q:'Koja je poruka priče?',o:['Nije važno nikad ne pogriješiti, nego ne odustati nakon pogreške','Vratari moraju biti visoki','Djedovi ne vole nogomet','Finale se uvijek odlučuje jedanaestercima'],p:[6],ex:'Toma to shvaća u zadnjoj rečenici.'} ] }
+];
+
+/* ================= POJMOVI ================= */
+const TERMS=[
+ ['Proza','Vrsta teksta','Tekst pisan u rečenicama i odlomcima, a ne u stihovima. Npr. pripovijetka, roman, bajka.'],
+ ['Pripovjedač u 1. licu','Pripovjedač','Pripovjedač je lik u priči i govori o sebi: „ja sam”, „kupila sam”, „otišao sam”.'],
+ ['Pripovjedač u 3. licu','Pripovjedač','Pripovjedač nije lik u priči. Govori o drugima: „on je”, „Toma je”, „oni su”.'],
+ ['Tema','Sadržaj','O čemu tekst govori, rečeno ukratko, u jednoj rečenici.'],
+ ['Poruka (ideja)','Sadržaj','Ono što nas tekst uči, pouka koju odnosimo iz priče.'],
+ ['Fabula','Radnja','Događaji u priči poredani redom kako su se dogodili.'],
+ ['Kompozicija','Radnja','Kako je priča složena: uvod, zaplet, vrhunac, rasplet, završetak.'],
+ ['Uvod','Kompozicija','Upoznajemo likove, mjesto i vrijeme radnje.'],
+ ['Zaplet','Kompozicija','Pojavljuje se problem ili sukob. Radnja se počinje komplicirati.'],
+ ['Vrhunac','Kompozicija','Najnapetiji trenutak u priči.'],
+ ['Rasplet','Kompozicija','Napetost popušta i problem se počinje rješavati.'],
+ ['Završetak','Kompozicija','Kraj priče. Saznajemo kako je sve završilo.'],
+ ['Glavni i sporedni likovi','Likovi','Glavni lik je najvažniji i o njemu se najviše govori. Sporedni likovi pomažu radnji.'],
+ ['Vanjska karakterizacija','Likovi','Opis izgleda lika: visok, mršav, plave oči, odjeća.'],
+ ['Psihološka karakterizacija','Likovi','Opis misli, osjećaja i osobina lika: hrabar, tužan, nervozan.'],
+ ['Govorna karakterizacija','Likovi','Lika upoznajemo po tome kako i što govori.'],
+ ['Karakterizacija postupcima','Likovi','Lika upoznajemo po onome što radi.'],
+ ['Pripovijedanje','Oblik izlaganja','Pričanje o događajima, o onome što se dogodilo.'],
+ ['Opisivanje','Oblik izlaganja','Prikazivanje kako nešto ili netko izgleda.'],
+ ['Dijalog','Oblik izlaganja','Razgovor dvaju ili više likova.'],
+ ['Monolog','Oblik izlaganja','Govor jednog lika samome sebi ili drugima, bez odgovora.'],
+ ['Retrospekcija','Pripovjedni postupak','Vraćanje u prošlost: lik se prisjeća onoga što se dogodilo prije.'],
+ ['Usporedba','Stilski izraz','Uspoređivanje dviju stvari pomoću riječi „kao”: „ruke kao ljepilo”.'],
+ ['Personifikacija','Stilski izraz','Neživim stvarima pridaju se ljudske osobine: „vjetar pjeva”, „sunce se smiješi”.'],
+];
+const TERM_Q=[
+ {t:'mc',q:'Tko pripovijeda u 1. licu?',o:['Lik koji sudjeluje u priči i govori o sebi','Netko tko nije lik u priči','Svi likovi zajedno','Ilustrator knjige']},
+ {t:'mc',q:'Koji je pravilan redoslijed dijelova kompozicije?',o:['Uvod, zaplet, vrhunac, rasplet, završetak','Zaplet, uvod, rasplet, vrhunac, završetak','Uvod, vrhunac, zaplet, završetak, rasplet','Vrhunac, uvod, zaplet, rasplet, završetak']},
+ {t:'mc',q:'Najnapetiji trenutak radnje zove se…',o:['vrhunac','uvod','rasplet','završetak']},
+ {t:'mc',q:'U kojem dijelu priče nastaje problem ili sukob?',o:['U zapletu','U uvodu','U završetku','U naslovu']},
+ {t:'mc',q:'Prisjećanje lika na prošle događaje zove se…',o:['retrospekcija','dijalog','opisivanje','personifikacija']},
+ {t:'mc',q:'Razgovor dvaju ili više likova je…',o:['dijalog','monolog','opis','fabula']},
+ {t:'mc',q:'„Oči su joj bile plave kao more.” Koji je to stilski izraz?',o:['Usporedba','Personifikacija','Retrospekcija','Dijalog']},
+ {t:'mc',q:'„Vjetar je pjevao kroz grane.” Koji je to stilski izraz?',o:['Personifikacija','Usporedba','Monolog','Rasplet']},
+ {t:'mc',q:'Što je tema teksta?',o:['O čemu tekst govori, ukratko','Pouka teksta','Ime glavnog lika','Broj odlomaka']},
+ {t:'mc',q:'Što je poruka teksta?',o:['Ono što nas tekst uči','Naslov teksta','Prvi odlomak','Ime pisca']},
+ {t:'mc',q:'„Bio je visok, mršav i imao je kovrčavu kosu.” Koja je to karakterizacija?',o:['Vanjska','Psihološka','Govorna','Nijedna']},
+ {t:'mc',q:'„Bila je hrabra, ali se u sebi jako bojala.” Koja je to karakterizacija?',o:['Psihološka','Vanjska','Govorna','Usporedba']},
+ {t:'mc',q:'Što je fabula?',o:['Događaji poredani redom kako su se dogodili','Opis prirode','Razgovor likova','Naslov priče']},
+ {t:'mc',q:'Kako prepoznajemo pripovjedača u 3. licu?',o:['Govori o drugima: „on je”, „ona je”','Govori o sebi: „ja sam”','Uvijek je životinja','Govori samo u stihovima']},
+];
+
+/* ================= POSTAVKE ================= */
+const PREF=Object.assign({fs:'19px',sent:'da',min:'10',rate:'0.8'},store.get('fokus-postavke',{}));
+const SETS=[['setFs','fs'],['setSent','sent'],['setMin','min'],['setRate','rate']];
+function applyPref(){
+  document.documentElement.style.setProperty('--fs',PREF.fs);
+  SETS.forEach(([id,k])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===PREF[k])));
+  if(!T.running)$('timer').textContent=`⏱ Fokus ${PREF.min} min`;
+}
+SETS.forEach(([id,k])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{PREF[k]=b.dataset.v;store.set('fokus-postavke',PREF);applyPref();if(k==='sent')renderRead()})));
+
+/* ================= ČITANJE NAGLAS ================= */
+const canSpeak='speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^hr/i.test(x.lang))||v.find(x=>/^(bs|sr)/i.test(x.lang))||null}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function say(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[„”"]/g,''));u.lang=voice?voice.lang:'hr-HR';if(voice)u.voice=voice;u.rate=parseFloat(PREF.rate)||.85;speechSynthesis.speak(u)}catch(e){}}
+if(!canSpeak)$('setVoiceRow').hidden=true;
+function speakBtn(get,label){const b=document.createElement('button');b.type='button';b.className='speak';b.textContent=label||'🔊 Pročitaj';b.hidden=!canSpeak;b.addEventListener('click',e=>{e.stopPropagation();say(get())});return b}
+
+/* ================= ZVJEZDICE ================= */
+let stars=store.get('fokus-zvjezdice',0);
+$('starNum').textContent=stars;
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+function addStar(){
+  stars++;store.set('fokus-zvjezdice',stars);$('starNum').textContent=stars;
+  const s=$('stars');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');
+  if(stars%10===0)toast(`⭐ ${stars} zvjezdica! Super ti ide!`);
+}
+
+/* ================= MJERAČ FOKUSA ================= */
+const T={running:false,end:0,iv:null,pauseEnd:0,piv:null};
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('timer').onclick=()=>{
+  if(T.running){clearInterval(T.iv);T.running=false;$('timer').classList.remove('on');applyPref();return}
+  T.running=true;T.end=Date.now()+(+PREF.min)*60000;$('timer').classList.add('on');tick();T.iv=setInterval(tick,1000);
+};
+function tick(){
+  const left=Math.max(0,Math.round((T.end-Date.now())/1000));
+  $('timer').textContent=`⏱ ${mmss(left)} · zaustavi`;
+  if(left<=0){clearInterval(T.iv);T.running=false;$('timer').classList.remove('on');applyPref();startPause()}
+}
+function startPause(){
+  $('pause').hidden=false;T.pauseEnd=Date.now()+120000;$('pDone').focus();say('Vrijeme je za pauzu. Ustani i protegni se.');
+  const pt=()=>{const l=Math.max(0,Math.round((T.pauseEnd-Date.now())/1000));$('pClock').textContent=mmss(l);if(l<=0){clearInterval(T.piv);$('pClock').textContent='Gotovo!'}};
+  pt();T.piv=setInterval(pt,1000);
+}
+$('pDone').onclick=()=>{clearInterval(T.piv);$('pause').hidden=true;$('timer').click()};
+
+/* ================= ODABIR TEKSTA I KARTICE ================= */
+let cur=TEXTS[0];
+const RS={};TEXTS.forEach(t=>RS[t.id]={i:0,solved:[],sent:0});
+TEXTS.forEach(t=>{const b=document.createElement('button');b.className='chip';b.dataset.id=t.id;b.textContent='Tekst: '+t.title;
+  b.onclick=()=>{cur=t;markPick();renderRead();renderFull();startTextQuiz()};$('textPick').appendChild(b)});
+function markPick(){document.querySelectorAll('#textPick .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur.id))}
+const tabs=[...document.querySelectorAll('nav button')];
+function show(id){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));['citaj','pitanja','pojmovi'].forEach(s=>$(s).hidden=s!==id);$('textPick').hidden=id==='pojmovi';window.scrollTo({top:0})}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+
+/* ================= ČITANJE ================= */
+const splitS=t=>t.split(/(?<=[.!?…]”?)\s+(?=[„A-ZČĆŠŽĐ])/);
+function renderRead(){
+  const st=RS[cur.id],box=$('readBox'),n=cur.paras.length;
+  if(st.i>=n){
+    box.innerHTML=`<div class="eyebrow">${esc(cur.title)}</div><h2>Bravo, pročitao/la si cijeli tekst! 🎉</h2>
+      <p style="margin:0">Sada odgovori na pitanja. Tekst uvijek možeš otvoriti gumbom „Pokaži u tekstu”.</p>
+      <div class="row"><button class="btn" id="goQ">Idi na pitanja →</button><button class="btn ghost" id="reread">Pročitaj ponovno</button></div>`;
+    $('goQ').onclick=()=>show('pitanja');$('reread').onclick=()=>{st.i=0;st.solved=[];st.sent=0;renderRead()};return}
+  const sents=splitS(cur.paras[st.i]);const focus=PREF.sent==='da';
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(cur.title)}</span><span class="muted" style="font-variant-numeric:tabular-nums">Odlomak ${st.i+1} od ${n}</span></div>
+    <div class="progress"><span style="width:${st.i/n*100}%"></span></div>
+    <div class="para"><span class="pnum">${st.i+1}</span>
+      <p class="ptext${focus?' focus':''}" id="ptext">${sents.map((s,k)=>`<span class="s${k===st.sent?' cur':''}">${esc(s)}</span>`).join(' ')}</p>
+      <div class="row" id="paraBtns"></div></div>
+    <div class="check" id="check"></div>`;
+  const pb=$('paraBtns');
+  if(focus){
+    const nb=document.createElement('button');nb.className='btn ghost';nb.type='button';
+    const upd=()=>{nb.textContent=st.sent<sents.length-1?'Sljedeća rečenica ↓':'Pročitao/la sam odlomak ✓'};upd();
+    nb.onclick=()=>{if(st.sent<sents.length-1){st.sent++;document.querySelectorAll('#ptext .s').forEach((s,k)=>s.classList.toggle('cur',k===st.sent));upd()}else{$('ptext').classList.remove('focus');nb.remove();showCheck()}};
+    pb.appendChild(nb);
+    pb.appendChild(speakBtn(()=>sents[st.sent],'🔊 Rečenica'));
+  }
+  pb.appendChild(speakBtn(()=>cur.paras[st.i],'🔊 Cijeli odlomak'));
+  if(!focus||st.solved.includes(st.i))showCheck();
+}
+function showCheck(){
+  const st=RS[cur.id],[q,right,wrong]=cur.checks[st.i],box=$('check');
+  const opts=shuffle([[right,1],[wrong,0]]);
+  box.innerHTML=`<div class="eyebrow">Brza provjera</div><div style="font-weight:600">${esc(q)}</div><div class="opts">${opts.map(([o,r])=>`<button class="opt" data-r="${r}">${esc(o)}</button>`).join('')}</div><div id="chkFb"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(b.dataset.r==='1'){
+      box.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('right');
+      if(!st.solved.includes(st.i)){st.solved.push(st.i);addStar()}
+      $('chkFb').innerHTML=`<p class="verdict good" style="margin:4px 0 8px">Točno!</p><button class="btn" id="nextP">${st.i+1<cur.paras.length?'Sljedeći odlomak →':'Završi čitanje'}</button>`;
+      $('nextP').onclick=()=>{st.i++;st.sent=0;renderRead();$('readBox').scrollIntoView({block:'start'})};$('nextP').focus();
+    }else{
+      b.classList.add('wrong');b.disabled=true;
+      $('chkFb').innerHTML='<p class="verdict bad" style="margin:4px 0 0">Nije. Pročitaj odlomak još jednom pa pokušaj ponovno.</p>';
+    }
+  });
+}
+function renderFull(){$('fullText').innerHTML=`<h2>${esc(cur.title)}</h2>`+cur.paras.map((p,i)=>`<p><span>${i+1}</span><span>${esc(p)}</span></p>`).join('')}
+$('fullToggle').onclick=()=>{const f=$('fullText');f.hidden=!f.hidden;$('fullToggle').textContent=f.hidden?'Prikaži cijeli tekst':'Sakrij cijeli tekst'};
+
+/* ================= PROVJERA PISANIH ODGOVORA ================= */
+const norm=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+function tokOk(words,joined,t){if(joined.includes(t))return true;const tol=t.length>=7?2:t.length>=4?1:0;if(!tol)return false;
+  return words.some(w=>[t.length-1,t.length,t.length+1].some(L=>L>0&&lev(w.slice(0,L),t)<=tol))}
+const openOk=(keys,v)=>{const n=norm(v),w=n.split(' ');return n.split(' ').length>=2&&keys.some(g=>g.every(t=>tokOk(w,n,t)))};
+
+/* ================= KVIZ (zajednički za tekst i pojmove) ================= */
+function runQuiz(box,list,paras,title,restart){
+  let i=0,score=0,miss=[];
+  const half=Math.floor(list.length/2);
+  function render(){
+    if(i>=list.length){
+      const p=score/list.length;
+      const msg=p>=.9?'Odlično! Spreman/na si za test.':p>=.7?'Vrlo dobro! Pogledaj još ono što nisi znao/la.':p>=.5?'Dobar početak. Pročitaj tekst još jednom pa pokušaj opet.':'Ne odustaj! Pročitaj tekst odlomak po odlomak pa pokušaj ponovno.';
+      box.innerHTML=`<div class="eyebrow">${esc(title)} · rezultat</div><div class="score">${score} / ${list.length}</div><p style="margin:0">${msg}</p>`+
+        (miss.length?`<h3>Za ponoviti</h3><ul class="list">${miss.map(m=>`<li><b>${esc(m.q)}</b><br>${esc(m.a)}</li>`).join('')}</ul>`:'')+
+        `<div class="row"><button class="btn" id="again">Riješi ponovno</button></div>`;
+      $('again').onclick=restart;return}
+    const q=list[i];
+    box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(title)}</span><span class="muted" style="font-variant-numeric:tabular-nums">Pitanje ${i+1} od ${list.length}</span></div>
+      <div class="progress"><span style="width:${i/list.length*100}%"></span></div>
+      <h2>${esc(q.q)}</h2><div class="row" id="qTools"></div><div id="qRef"></div><div id="qBody"></div><div id="qFb" style="display:flex;flex-direction:column;gap:10px"></div>`;
+    $('qTools').appendChild(speakBtn(()=>q.q+(q.t==='mc'?' '+q._o.map((o,k)=>'ABCD'[k]+': '+o[0]+'.').join(' '):'')));
+    if(paras&&(q.p||q.t==='tf'||q.t==='order')){
+      const refs=q.p||(q.t==='tf'?[...new Set(q.items.map(x=>x[2]))]:paras.map((_,k)=>k+1));
+      const rb=document.createElement('button');rb.className='speak';rb.type='button';rb.textContent='📖 Pokaži u tekstu';
+      rb.onclick=()=>{const r=$('qRef');if(r.innerHTML){r.innerHTML='';rb.textContent='📖 Pokaži u tekstu';return}
+        r.innerHTML=`<div class="ref">${refs.sort((a,b)=>a-b).map(k=>`<p><b>${k}.</b> ${esc(paras[k-1])}</p>`).join('')}</div>`;rb.textContent='📖 Sakrij tekst'};
+      $('qTools').appendChild(rb);
+    }
+    ({mc,tf,order,open})[q.t](q);
+  }
+  const done=(ok,fbHTML,answerText)=>{
+    if(ok){score++;addStar()}else miss.push({q:list[i].q,a:answerText});
+    const halfMsg=i+1===half?'<p class="halfway">Pola je gotovo! Ako ti treba, odmori minutu pa nastavi.</p>':'';
+    $('qFb').innerHTML=fbHTML+halfMsg+`<div class="row"><button class="btn" id="qNext">${i+1<list.length?'Sljedeće pitanje →':'Pogledaj rezultat'}</button></div>`;
+    $('qNext').onclick=()=>{i++;render();box.scrollIntoView({block:'start'})};$('qNext').focus({preventScroll:true});
+    return ()=>{score++;addStar();miss.pop()};
+  };
+  function mc(q){
+    $('qBody').innerHTML=`<div class="opts">${q._o.map(([o,r],k)=>`<button class="opt" data-r="${r}"><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}</div>`;
+    $('qBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.r==='1';
+      $('qBody').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.r==='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');
+      done(ok,`<p class="explain">${ok?'<b>Točno!</b> ':'<b>Netočno.</b> Točan odgovor: '+esc(q.o[0])+'. '}${esc(q.ex||'')}</p>`,q.o[0]);
+    });
+  }
+  function tf(q){
+    const ans=q.items.map(()=>null);
+    $('qBody').innerHTML=`<div class="tf">${q.items.map((it,k)=>`<div class="tf-row" id="tf${k}"><span>${esc(it[0])}</span><div class="tf-btns"><button type="button" data-k="${k}" data-v="1" aria-pressed="false">Točno</button><button type="button" data-k="${k}" data-v="0" aria-pressed="false">Netočno</button></div></div>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="tfCheck" disabled>Provjeri</button></div>`;
+    $('qBody').querySelectorAll('.tf-btns button').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;ans[k]=b.dataset.v==='1';b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      $('tfCheck').disabled=ans.includes(null)});
+    $('tfCheck').onclick=()=>{
+      let good=0;q.items.forEach((it,k)=>{const r=ans[k]===it[1];if(r)good++;$('tf'+k).classList.add(r?'right':'wrong')});
+      $('qBody').querySelectorAll('button').forEach(x=>x.disabled=true);
+      const ok=good===q.items.length;
+      const wrongList=q.items.filter((it,k)=>ans[k]!==it[1]).map(it=>`<li>„${esc(it[0])}” je <b>${it[1]?'točno':'netočno'}</b> (${it[2]}. odlomak)</li>`).join('');
+      done(ok,`<p class="verdict ${ok?'good':'bad'}">${ok?'Sve točno!':`Točno: ${good} od ${q.items.length}.`}</p>${wrongList?`<ul class="list">${wrongList}</ul>`:''}`,
+        q.items.map(it=>it[0]+' – '+(it[1]?'točno':'netočno')).join(' · '));
+    };
+  }
+  function order(q){
+    let ord;do{ord=shuffle([...q.items])}while(ord.every((x,k)=>x===q.items[k]));
+    const draw=fin=>{
+      $('qBody').innerHTML=`<ul class="order">${ord.map((x,k)=>`<li class="${fin?(x===q.items[k]?'right':'wrong'):''}"><span class="n">${k+1}</span><span class="t">${esc(x)}</span>
+        <button class="mv" data-k="${k}" data-d="-1" aria-label="Pomakni gore" ${k===0||fin?'disabled':''}>↑</button><button class="mv" data-k="${k}" data-d="1" aria-label="Pomakni dolje" ${k===ord.length-1||fin?'disabled':''}>↓</button></li>`).join('')}</ul>
+        ${fin?'':'<div class="row" style="margin-top:10px"><button class="btn" id="oCheck">Provjeri redoslijed</button></div>'}`;
+      $('qBody').querySelectorAll('.mv').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=k+(+b.dataset.d);[ord[k],ord[j]]=[ord[j],ord[k]];draw()});
+      if(!fin)$('oCheck').onclick=()=>{
+        const good=ord.filter((x,k)=>x===q.items[k]).length,ok=good===ord.length;draw(true);
+        done(ok,`<p class="verdict ${ok?'good':'bad'}">${ok?'Sve je na pravom mjestu!':`Na pravom mjestu: ${good} od ${ord.length}.`}</p>${ok?'':`<p class="explain"><b>Točan redoslijed:</b><br>${q.items.map((x,k)=>(k+1)+'. '+esc(x)).join('<br>')}</p>`}`,q.items.join(' → '));
+      };
+    };
+    draw();
+  }
+  function open(q){
+    $('qBody').innerHTML=`<form id="oForm" style="display:flex;flex-direction:column;gap:10px">
+      <label for="oIn" class="muted" style="font-size:.9rem">Napiši odgovor svojim riječima, jednom ili dvije rečenice.</label>
+      <textarea id="oIn" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" type="submit" id="oSend">Provjeri</button><button class="btn ghost" type="button" id="oSkip">Ne znam</button></div></form>`;
+    const inp=$('oIn');
+    const fin=(ok,given)=>{
+      inp.disabled=true;$('oSend').disabled=true;$('oSkip').disabled=true;inp.classList.add(ok?'good':'bad');
+      const undo=done(ok,`<div class="verdict ${ok?'good':'bad'}">${ok?'Odlično, to je to!':(given?'Usporedi svoj odgovor s ovim:':'Pogledaj primjer odgovora:')}</div>
+        <p class="explain"><b>Primjer odgovora:</b> ${esc(q.a)}</p>${!ok&&given?'<div><button class="linkbtn" id="oOver" type="button">Moj odgovor znači isto, računaj ga kao točan</button></div>':''}`,q.a);
+      const ov=$('oOver');if(ov)ov.onclick=()=>{undo();inp.classList.replace('bad','good');ov.parentElement.innerHTML='<span class="verdict good">Računato kao točno.</span>'};
+    };
+    $('oForm').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v){inp.focus();return}fin(openOk(q.keys,v),true)});
+    $('oSkip').onclick=()=>fin(false,false);
+  }
+  list.forEach(q=>{if(q.t==='mc')q._o=shuffle(q.o.map((o,k)=>[o,k===0?1:0]))});
+  render();
+}
+function startTextQuiz(){runQuiz($('qBox'),cur.qs.map(q=>({...q})),cur.paras,cur.title,startTextQuiz)}
+function startTermQuiz(){runQuiz($('termQuiz'),shuffle(TERM_Q.map(q=>({...q}))).slice(0,8),null,'Pojmovi',startTermQuiz)}
+
+/* ================= KARTICE POJMOVA ================= */
+let ci=0;const cardEl=$('card');
+function renderCard(){cardEl.classList.remove('flip');const [t,cat,a]=TERMS[ci];$('cQ').textContent=t;$('cT').textContent=cat;$('cA').textContent=a;
+  $('cCount').textContent=`${ci+1} od ${TERMS.length}`;$('cPrev').disabled=ci===0;$('cNext').textContent=ci<TERMS.length-1?'Dalje →':'Ispočetka ↺'}
+cardEl.addEventListener('click',()=>cardEl.classList.toggle('flip'));
+cardEl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();cardEl.classList.toggle('flip')}});
+$('cSay').hidden=!canSpeak;$('cSay').addEventListener('click',e=>{e.stopPropagation();say(TERMS[ci][0]+'. '+TERMS[ci][2])});
+$('cNext').onclick=()=>{ci=(ci+1)%TERMS.length;renderCard()};
+$('cPrev').onclick=()=>{if(ci>0){ci--;renderCard()}};
+document.querySelectorAll('#termMode .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#termMode .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const quiz=b.dataset.m==='kviz';$('termCards').hidden=quiz;$('termQuiz').hidden=!quiz;if(quiz)startTermQuiz()});
+
+/* ================= START ================= */
+applyPref();markPick();renderRead();renderFull();startTextQuiz();renderCard();
+</script>
+
+</body></html>
