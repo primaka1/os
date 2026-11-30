@@ -7,7 +7,6 @@ a mogu se i ručno zadati: <meta name="oznake" content="Potencije, Vektori">.
 Datum = kad je datoteka prvi put dodana u repozitorij (git povijest).
 """
 import html, json, os, re, subprocess, sys
-from datetime import date
 
 PREDMETI = {"hrvatski": "Hrvatski jezik", "matematika": "Matematika", "engleski": "Engleski jezik",
             "povijest": "Povijest", "geografija": "Geografija", "biologija": "Biologija", "kemija": "Kemija",
@@ -27,7 +26,7 @@ OPCENITO = re.compile(r"""(?ix)^(
     bonus|odgovori.*|razumij.*|kako\ .*|pregled.*|dopuni.*|pove[zž]i.*|primjena\ znanja|razvrstavanje.*|
     (hrvatski|matematika|engleski|povijest|geografija|biologija|kemija|fizika|informatika|vjeronauk|priroda|tehni[cč]ka)(\ \d+.*)?|
     \d+\.?\ razred|priprema.*|u[cč]enje.*|prilago[dđ]eno.*|
-    \d+\.?
+    \d+\.? 
 )$""")
 def ocisti(t):
     t = re.sub(r"<[^>]+>", " ", t)
@@ -105,21 +104,31 @@ def procitaj(putanja):
     return tema, podnaslov, oznake
 
 def datum_dodavanja(rel):
-    """Vrati najraniji datum commit-a koji je datoteku dodao u povijest."""
+    """Vrati najraniji datum dodavanja datoteke u Git; ne izmišljaj današnji datum bez povijesti."""
     try:
+        # Bez --reverse: uz --follow može poremetiti pronalaženje povijesti datoteke.
+        # Git ispisuje najnovije prvo, zato je zadnji datum najraniji.
         out = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--follow", "--reverse",
-             "--format=%as", "--", rel],
+            ["git", "log", "--follow", "--diff-filter=A", "--format=%as", "--", rel],
             cwd=KORIJEN,
             capture_output=True,
             text=True,
             check=True,
-        ).stdout.split()
+        ).stdout.splitlines()
         if out:
-            return out[0]
-    except Exception:
-        pass
-    return date.today().isoformat()
+            return out[-1]
+        # Ako Git ne označi commit kao dodavanje (npr. povijest/renaming), uzmi
+        # najstariji commit koji je dotaknuo ovu putanju umjesto današnjeg datuma.
+        out = subprocess.run(
+            ["git", "log", "--follow", "--format=%as", "--reverse", "--", rel],
+            cwd=KORIJEN,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.splitlines()
+        return out[0] if out else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
 
 def main():
     popis = []
