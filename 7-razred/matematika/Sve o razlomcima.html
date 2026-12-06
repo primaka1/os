@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sve o razlomcima</title>
+<style>
+:root{--bg:#fff8ef;--ink:#2b2140;--muted:#6b6280;--card:#fff;--pri:#6c4cf1;--ok:#14936b;--bad:#d93a4f;--line:#ecdfcc;--gold:#f5b301}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#6c4cf1,#a24cf1 60%,#ff7a59);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(60,30,120,.25)}
+header h1{font-size:1.3rem;margin:0;flex:1;cursor:pointer;white-space:nowrap}
+.hbtn{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;font-size:.95rem}
+.hbtn:hover,.hbtn.on{background:#fff;color:var(--pri)}
+.counter{font-weight:700;background:#fff;color:var(--pri);border-radius:999px;padding:5px 12px;font-size:.95rem;cursor:pointer}
+main{max-width:1020px;margin:0 auto;padding:18px 14px 70px}
+.hero{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(90,60,160,.10);display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.hero h2{margin:0 0 6px;font-size:1.7rem}
+.hero p{margin:0;color:var(--muted)}
+.hero .big-emoji{font-size:3.4rem}
+.pbar{height:14px;background:#efe7fb;border-radius:999px;overflow:hidden;margin-top:12px}
+.pbar>div{height:100%;background:linear-gradient(90deg,#6c4cf1,#ff7a59);border-radius:999px;transition:width .6s}
+.sec-title{margin:26px 4px 10px;font-size:1.05rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.lcard{background:#fff;border-radius:18px;padding:14px;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 14px rgba(90,60,160,.08);transition:transform .15s,border-color .15s;display:flex;gap:12px;align-items:center;text-align:left;font-size:1rem;color:inherit}
+.lcard:hover{transform:translateY(-3px);border-color:#c9b8ff}
+.lcard .ic{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;color:#fff}
+.lcard .t{font-weight:700;line-height:1.25}
+.lcard .n{font-size:.8rem;color:var(--muted)}
+.lcard .st{font-size:.85rem;margin-top:3px}
+.lcard.done{border-color:#bfe9d8;background:#f6fffb}
+.lcard.final{grid-column:1/-1;background:linear-gradient(90deg,#fff6d6,#ffe9b0);border-color:#f5d36b}
+.back{background:none;border:none;color:var(--pri);font-weight:700;cursor:pointer;font-size:1rem;padding:4px 0;margin-bottom:10px}
+.lhead{border-radius:22px;padding:18px 20px;color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(90,60,160,.18)}
+.lhead .licon{font-size:2.6rem;background:rgba(255,255,255,.22);border-radius:18px;width:72px;height:72px;display:grid;place-items:center}
+.lhead h2{margin:0;font-size:1.6rem;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lhead .lnum{opacity:.95;font-weight:600}
+.lhead .reward{margin-left:auto;background:rgba(255,255,255,.25);padding:8px 14px;border-radius:14px;font-weight:700;font-size:.95rem}
+.box{background:#fff;border-radius:20px;padding:16px 20px;margin-top:16px;box-shadow:0 4px 16px rgba(90,60,160,.07)}
+.box h3{margin:0 0 10px;font-size:1.2rem}
+.box ul,.box ol{padding-left:22px}
+.box li{margin:7px 0}
+.big{font-size:1.35em;text-align:center;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.12;font-size:.92em}
+.fr>.nu{border-bottom:2px solid currentColor;padding:0 .22em}
+.fr>.de{padding:0 .22em}
+.dfr{font-size:1em}
+.dfr>.nu{border-bottom-width:3.5px;padding:0 .1em .12em}
+.dfr>.de{padding:.12em .1em 0}
+.dfr .fr{font-size:.85em}
+.steps{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.step{background:#f6f2ff;border-left:5px solid var(--pri);border-radius:10px;padding:10px 14px;animation:pop .35s ease}
+.step b.k{color:var(--pri)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{background:var(--pri);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 3px 0 #4b2fc2}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #4b2fc2}
+.btn.sec{background:#efe9ff;color:var(--pri);box-shadow:0 3px 0 #d5c8ff}
+.btn.orange{background:#ff7a59;box-shadow:0 3px 0 #d9532f}
+.btn.green{background:var(--ok);box-shadow:0 3px 0 #0c6b4d}
+.stars{display:flex;gap:4px;align-items:center;font-size:1.6rem;margin-bottom:8px;flex-wrap:wrap}
+.stars .lbl{font-size:.95rem;color:var(--muted);margin-left:8px}
+.task{border:2px dashed var(--line);border-radius:16px;padding:16px}
+.q{font-size:1.25rem;margin-bottom:14px}
+.q .pic{margin-top:10px}
+.ansrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;font-size:1.25rem}
+.hint{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.fin{display:inline-flex;flex-direction:column;align-items:center;gap:5px;vertical-align:middle}
+.fin .bar{width:84px;height:3px;background:var(--ink);border-radius:2px}
+.inp{width:78px;font-size:1.3rem;text-align:center;padding:6px;border:2px solid #cfc3ef;border-radius:10px;font-family:inherit;color:var(--ink);background:#fff}
+.inp:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #e3dbff}
+.inp.w{width:62px}
+.inp.wide{width:150px}
+.choice{display:flex;gap:10px;flex-wrap:wrap}
+.choice button{min-width:64px;font-size:1.3rem;padding:8px 16px;border-radius:12px;border:2px solid #cfc3ef;background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
+.choice button:hover{border-color:var(--pri)}
+.choice button.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.fb{border-radius:12px;padding:10px 14px;margin:10px 0;display:none;font-weight:600}
+.fb.ok{display:block;background:#e3f7ef;color:#0c6b4d}
+.fb.bad{display:block;background:#fde8eb;color:#a3192d}
+.fb.almost{display:block;background:#fff3d6;color:#8a5a00}
+.sol{background:#f8f6ff;border-radius:12px;padding:10px 14px;margin-top:10px;display:none}
+.sol.show{display:block}
+.sol div{margin:8px 0}
+.tbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stk{--c1:#6c4cf1;--c2:#ff7a59;position:relative;border-radius:18px;padding:12px 14px 14px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 6px 18px rgba(40,20,90,.22),inset 0 0 0 4px rgba(255,255,255,.55);overflow:hidden;min-height:250px;height:100%;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s}
+.stk:hover{transform:rotate(-1deg) scale(1.02)}
+.stk::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:shine 4s infinite;pointer-events:none}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.stk-top{display:flex;justify-content:space-between;align-items:center}
+.stk-no{font-weight:800;background:rgba(0,0,0,.18);border-radius:999px;padding:2px 10px;font-size:.85rem}
+.stk-ic{font-size:2.2rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.stk-title{font-weight:800;font-size:1.15rem;margin:6px 0;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.stk-rule{font-size:.93rem;background:rgba(255,255,255,.93);color:var(--ink);border-radius:12px;padding:8px 10px;flex:1}
+.stk-ex{margin-top:8px;font-size:1rem;background:rgba(0,0,0,.16);border-radius:10px;padding:6px 8px;text-align:center;font-weight:600}
+.stk.locked{background:repeating-linear-gradient(45deg,#e9e4f3,#e9e4f3 10px,#f2eef9 10px,#f2eef9 20px);color:#9a91ad;box-shadow:inset 0 0 0 3px #d8d0e8}
+.stk.locked::after{display:none}
+.stk.locked .stk-title{text-shadow:none}
+.stk .lockq{flex:1;display:grid;place-items:center;font-size:3.4rem;opacity:.6}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.modal{position:fixed;inset:0;background:rgba(30,15,60,.55);z-index:50;display:grid;place-items:center;padding:16px;animation:fade .2s;overflow:auto}
+@keyframes fade{from{opacity:0}}
+.mbox{background:#fff;border-radius:24px;padding:20px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 4px}
+.mbox .stk{margin:14px auto;max-width:330px;text-align:left;animation:flip .9s ease;cursor:default}
+@keyframes flip{0%{transform:perspective(800px) rotateY(180deg) scale(.4);opacity:0}60%{transform:perspective(800px) rotateY(-12deg) scale(1.05);opacity:1}100%{transform:none}}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.testinfo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.muted{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media (max-width:560px){body{font-size:16px}header h1{font-size:1.1rem}.lhead h2{font-size:1.3rem}.q{font-size:1.1rem}}
+@media print{header,.back,.album-actions,footer{display:none}body{background:#fff}.stk{break-inside:avoid;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.stk::after{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="homeLink">🍕 Sve o razlomcima</h1>
+<button class="hbtn" id="navLessons">📚 Lekcije</button>
+<button class="hbtn" id="navAlbum">🖼️ Album</button>
+<button class="hbtn" id="navTest">🏆 Izazov</button>
+<span class="counter" id="counter">0/18</span>
+</header>
+<main id="app"></main>
+<footer>Matematika · 7. razred · Razlomci i racionalni brojevi · Napredak i sličice spremaju se u ovom pregledniku.</footer>
+<script>
+"use strict";
+const FX=(a,b)=>`<span class="fr"><span class="nu">${a}</span><span class="de">${b}</span></span>`;
+function F(n,d){if(d<0){n=-n;d=-d}if(n===0)return '0';const s=n<0?'−':'';n=Math.abs(n);if(d===1)return s+n;return s+FX(n,d)}
+const Fo=f=>F(f.n,f.d);
+const P=f=>f.n<0?'('+Fo(f)+')':Fo(f);
+const DF=(a,b)=>`<span class="fr dfr"><span class="nu">${a}</span><span class="de">${b}</span></span>`;
+function MX(f){const s=f.n<0?'−':'',a=Math.abs(f.n);if(f.d===1)return s+a;if(a<f.d)return Fo(f);const w=Math.floor(a/f.d),r=a%f.d;if(r===0)return s+w;return s+w+FX(r,f.d)}
+function fmt(s){return String(s).replace(/\{\{(.+?)\|(.+?)\}\}/g,(m,a,b)=>FX(a,b)).replace(/\[\[(?:(\d+)\s+)?(\d+)\/(\d+)\]\]/g,(m,w,n,d)=>(w||'')+FX(n,d))}
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1}
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function R(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}}
+const add=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d);
+const sub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d);
+const mul=(a,b)=>R(a.n*b.n,a.d*b.d);
+const dvd=(a,b)=>R(a.n*b.d,a.d*b.n);
+const neg=f=>({n:-f.n,d:f.d});
+const ab=f=>({n:Math.abs(f.n),d:f.d});
+function rf(maxD){let n,d;do{d=rnd(2,maxD);n=rnd(1,d-1)}while(gcd(n,d)!==1);return{n,d}}
+function rfi(maxD){let n,d;do{d=rnd(2,maxD);n=rnd(d+1,3*d)}while(gcd(n,d)!==1);return{n,d}}
+function chain(...p){const o=[];for(const x of p){if(!o.length||o[o.length-1]!==x)o.push(x)}return o.join(' = ')}
+const dec=x=>String(+x.toFixed(6)).replace('.',',');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function barSVG(n,d){const w=300/d;let s='<svg viewBox="0 0 320 60" width="320" style="max-width:100%">';for(let i=0;i<d;i++)s+=`<rect x="${(10+i*w).toFixed(2)}" y="8" width="${w.toFixed(2)}" height="44" fill="${i<n?'#ff7a59':'#ffffff'}" stroke="#2b2140" stroke-width="2"></rect>`;return s+'</svg>'}
+function pizzaSVG(n,d){const cx=80,cy=80,r=70;let s='<svg viewBox="0 0 160 160" width="170">';for(let i=0;i<d;i++){const a1=-Math.PI/2+i*2*Math.PI/d,a2=a1+2*Math.PI/d;const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);s+=`<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${i<n?'#ffb347':'#fff8ef'}" stroke="#8a4b16" stroke-width="2.5"></path>`}return s+'</svg>'}
+const DFX='<span class="fr dfr"><span class="nu">{{a|b}}</span><span class="de">{{c|d}}</span></span>';
+
+const LESSONS=[
+{sec:'Osnove',title:'Što je razlomak?',icon:'🍕',c1:'#ff9a5a',c2:'#ff5f6d',
+theory:`<p>Razlomak opisuje <b>dio cjeline</b>. Cjelinu podijelimo na <b>jednake</b> dijelove i uzmemo neke od njih.</p><p class="big">[[3/4]]</p><ul><li><b>Nazivnik</b> (dolje) kaže na koliko jednakih dijelova dijelimo cjelinu.</li><li><b>Brojnik</b> (gore) kaže koliko tih dijelova uzimamo.</li><li><b>Razlomačka crta</b> znači dijeljenje: [[3/4]] = 3 : 4.</li></ul><p>Ako je brojnik manji od nazivnika, razlomak je <b>pravi</b> (manji od 1). Ako je brojnik veći od nazivnika ili jednak njemu, razlomak je <b>nepravi</b> (veći od 1 ili jednak 1).</p>`,
+steps:['Pizza je izrezana na 8 jednakih kriški, a pojeli smo 3 kriške. Koji smo dio pizze pojeli?','Pizza je podijeljena na 8 jednakih dijelova → <b>nazivnik je 8</b>.','Uzeli smo 3 dijela → <b>brojnik je 3</b>.','Pojeli smo [[3/8]] pizze, a ostalo je [[5/8]] pizze.'],
+rule:'<b>Nazivnik</b> kaže na koliko jednakih dijelova dijelimo cjelinu, a <b>brojnik</b> koliko dijelova uzimamo. Razlomačka crta znači <b>dijeljenje</b>.',ex:'[[3/4]] = 3 : 4'},
+
+{sec:'Osnove',title:'Proširivanje razlomaka',icon:'🎈',c1:'#43cea2',c2:'#185a9d',
+theory:`<p><b>Proširiti</b> razlomak znači <b>pomnožiti brojnik i nazivnik istim brojem</b> (različitim od 0).</p><p class="big">[[2/3]] = {{2 · 4|3 · 4}} = [[8/12]]</p><p>Vrijednost razlomka se pritom <b>ne mijenja</b> – dobivamo jednak razlomak, samo zapisan na drugi način.</p><p>Proširujemo kad nam treba određeni nazivnik, npr. kod uspoređivanja, zbrajanja i oduzimanja razlomaka.</p>`,
+steps:['Proširi razlomak [[3/5]] brojem 4.','Brojnik množimo s 4: 3 · 4 = 12','Nazivnik množimo s 4: 5 · 4 = 20','[[3/5]] = {{3 · 4|5 · 4}} = [[12/20]]'],
+rule:'Brojnik i nazivnik <b>množimo istim brojem</b>. Vrijednost razlomka ostaje ista.',ex:'[[2/5]] = {{2 · 3|5 · 3}} = [[6/15]]'},
+
+{sec:'Osnove',title:'Skraćivanje razlomaka',icon:'✂️',c1:'#f7797d',c2:'#c471ed',
+theory:`<p><b>Skratiti</b> razlomak znači <b>podijeliti brojnik i nazivnik istim brojem</b> (većim od 1).</p><p>Razlomak je <b>skraćen do kraja</b> kad brojnik i nazivnik više nemaju zajedničkog djelitelja osim 1. Najbrže je dijeliti <b>najvećim zajedničkim djeliteljem (NZD)</b> brojnika i nazivnika.</p><p class="big">[[12/18]] = {{12 : 6|18 : 6}} = [[2/3]]</p><p>⚠️ Rezultat svakog zadatka zapisujemo <b>skraćen do kraja</b>!</p>`,
+steps:['Skrati do kraja razlomak [[18/24]].','Djelitelji broja 18: 1, 2, 3, 6, 9, 18. Djelitelji broja 24: 1, 2, 3, 4, 6, 8, 12, 24.','Najveći zajednički djelitelj: NZD(18, 24) = 6','[[18/24]] = {{18 : 6|24 : 6}} = [[3/4]]'],
+rule:'Brojnik i nazivnik <b>dijelimo istim brojem</b>. Do kraja skraćujemo njihovim <b>NZD-om</b>.',ex:'[[18/24]] = {{18 : 6|24 : 6}} = [[3/4]]'},
+
+{sec:'Osnove',title:'Mješoviti brojevi',icon:'🔄',c1:'#12c2e9',c2:'#c471ed',
+theory:`<p><b>Mješoviti broj</b> ima cijeli dio i pravi razlomak: [[2 3/5]] = 2 + [[3/5]].</p><p><b>Mješoviti → nepravi razlomak:</b> cijeli dio pomnožimo nazivnikom i dodamo brojnik. Nazivnik prepišemo.</p><p class="big">[[2 3/5]] = {{2 · 5 + 3|5}} = [[13/5]]</p><p><b>Nepravi razlomak → mješoviti:</b> brojnik podijelimo nazivnikom. Količnik je cijeli dio, ostatak je novi brojnik, a nazivnik ostaje isti.</p><p class="big">[[17/5]] → 17 : 5 = 3, ostatak 2 → [[3 2/5]]</p>`,
+steps:['Zapiši [[23/4]] kao mješoviti broj.','Dijelimo: 23 : 4 = 5, ostatak 3 (jer je 5 · 4 = 20, a 23 − 20 = 3).','Cijeli dio je 5, novi brojnik 3, nazivnik ostaje 4.','[[23/4]] = [[5 3/4]]. Provjera: 5 · 4 + 3 = 23 ✓'],
+rule:'<b>Mješoviti → nepravi:</b> cijeli · nazivnik + brojnik.<br><b>Nepravi → mješoviti:</b> brojnik : nazivnik, ostatak je novi brojnik.',ex:'[[3 2/5]] = [[17/5]]'},
+
+{sec:'Osnove',title:'Uspoređivanje razlomaka',icon:'⚖️',c1:'#f2994a',c2:'#e2b93b',
+theory:`<ul><li><b>Isti nazivnik:</b> veći je razlomak s većim brojnikom. [[5/7]] &gt; [[3/7]]</li><li><b>Isti brojnik:</b> veći je razlomak s manjim nazivnikom. [[2/5]] &gt; [[2/9]]</li><li><b>Različiti nazivnici:</b> proširimo razlomke na zajednički nazivnik pa usporedimo brojnike.</li><li><b>Negativni brojevi:</b> svaki negativni broj manji je od svakog pozitivnog. Od dva negativna broja veći je onaj koji je bliži nuli: −[[1/3]] &gt; −[[1/2]].</li></ul>`,
+steps:['Usporedi [[3/4]] i [[5/6]].','Zajednički nazivnik: NZV(4, 6) = 12','[[3/4]] = [[9/12]], a [[5/6]] = [[10/12]]','9 &lt; 10, pa je [[3/4]] &lt; [[5/6]]'],
+rule:'Svedi na <b>zajednički nazivnik</b> i usporedi brojnike. Negativan broj je uvijek manji od pozitivnog.',ex:'[[3/4]] &lt; [[5/6]] jer [[9/12]] &lt; [[10/12]]'},
+
+{sec:'Zbrajanje i oduzimanje',title:'Zbrajanje i oduzimanje – isti nazivnik',icon:'🧩',c1:'#56ab2f',c2:'#a8c63c',
+theory:`<p>Kad razlomci imaju <b>isti nazivnik</b>, zbrajamo (ili oduzimamo) samo <b>brojnike</b>, a <b>nazivnik prepišemo</b>.</p><p class="big">{{a|n}} + {{b|n}} = {{a + b|n}}</p><p>Na kraju rezultat skratimo do kraja.</p><p>⚠️ Nazivnike nikad ne zbrajamo! [[1/5]] + [[2/5]] je [[3/5]], a ne [[3/10]].</p>`,
+steps:['Izračunaj [[5/12]] + [[3/12]].','Nazivnik je isti (12) – samo ga prepišemo.','Zbrojimo brojnike: 5 + 3 = 8 → [[8/12]]','Skratimo s 4: [[8/12]] = [[2/3]]'],
+rule:'<b>Isti nazivnik:</b> zbrajamo ili oduzimamo brojnike, a nazivnik prepišemo.',ex:'[[2/7]] + [[3/7]] = [[5/7]]'},
+
+{sec:'Zbrajanje i oduzimanje',title:'Zbrajanje i oduzimanje – različiti nazivnici',icon:'🔗',c1:'#00b4db',c2:'#0083b0',
+theory:`<p>Razlomke s <b>različitim nazivnicima</b> prvo svedemo na <b>zajednički nazivnik</b>. Najbolje je uzeti <b>najmanji zajednički višekratnik (NZV)</b> nazivnika.</p><ol><li>Odredi NZV nazivnika.</li><li>Proširi svaki razlomak tako da dobije taj nazivnik.</li><li>Zbroji ili oduzmi brojnike, a nazivnik prepiši.</li><li>Skrati rezultat do kraja.</li></ol>`,
+steps:['Izračunaj [[5/6]] − [[3/8]].','Višekratnici broja 6: 6, 12, 18, 24 … Višekratnici broja 8: 8, 16, 24 … → NZV(6, 8) = 24','[[5/6]] = [[20/24]] (proširili smo s 4), a [[3/8]] = [[9/24]] (proširili smo s 3)','[[20/24]] − [[9/24]] = [[11/24]]'],
+rule:'<b>Različiti nazivnici:</b> svedi na zajednički nazivnik (NZV), proširi razlomke, pa zbroji ili oduzmi brojnike.',ex:'[[1/2]] + [[1/3]] = [[3/6]] + [[2/6]] = [[5/6]]'},
+
+{sec:'Zbrajanje i oduzimanje',title:'Računanje s mješovitim brojevima',icon:'🧮',c1:'#ff758c',c2:'#ff7eb3',
+theory:`<p>Mješovite brojeve najsigurnije je <b>pretvoriti u neprave razlomke</b>, izračunati, a rezultat ponovno zapisati kao mješoviti broj.</p><p>Kod zbrajanja možemo posebno zbrojiti cijele, a posebno razlomke: [[2 1/4]] + [[1 2/4]] = [[3 3/4]].</p><p>✍️ Odgovor upiši kao <b>mješoviti broj</b>: cijeli dio u lijevu kućicu, a pravi razlomak desno.</p>`,
+steps:['Izračunaj [[3 1/2]] − [[1 2/3]].','Pretvorimo u neprave razlomke: [[3 1/2]] = [[7/2]], [[1 2/3]] = [[5/3]]','Zajednički nazivnik je 6: [[7/2]] − [[5/3]] = [[21/6]] − [[10/6]] = [[11/6]]','[[11/6]] = [[1 5/6]]'],
+rule:'Mješovite brojeve pretvori u <b>neprave razlomke</b>, izračunaj i rezultat vrati u mješoviti broj.',ex:'[[1 1/2]] + [[2/3]] = [[9/6]] + [[4/6]] = [[2 1/6]]'},
+
+{sec:'Zbrajanje i oduzimanje',title:'Zbrajanje i oduzimanje racionalnih brojeva',icon:'🌡️',c1:'#3a7bd5',c2:'#00d2ff',
+theory:`<p>Razlomci mogu biti i <b>negativni</b>. Pravila su ista kao kod cijelih brojeva:</p><ul><li><b>Isti predznaci:</b> zbrojimo apsolutne vrijednosti i zadržimo zajednički predznak. −[[1/4]] − [[2/4]] = −[[3/4]]</li><li><b>Različiti predznaci:</b> od veće apsolutne vrijednosti oduzmemo manju. Predznak je od broja s većom apsolutnom vrijednošću.</li><li><b>Oduzeti negativan broj</b> isto je što i dodati pozitivan: a − (−b) = a + b.</li><li><b>Dodati negativan broj</b> isto je što i oduzeti: a + (−b) = a − b.</li></ul><p>✍️ Negativan rezultat upiši s minusom u brojniku (npr. −5 gore, 12 dolje).</p>`,
+steps:['Izračunaj −[[2/3]] − (−[[1/4]]).','Minus i minus daju plus: −[[2/3]] + [[1/4]]','Zajednički nazivnik je 12: −[[8/12]] + [[3/12]]','Različiti predznaci: 8 − 3 = 5, a predznak je od većeg (−[[8/12]]) → −[[5/12]]'],
+rule:'a − (−b) = a + b.<br><b>Isti predznaci:</b> zbroji i zadrži predznak.<br><b>Različiti:</b> oduzmi, predznak od broja s većom apsolutnom vrijednošću.',ex:'[[1/4]] − (−[[1/2]]) = [[1/4]] + [[2/4]] = [[3/4]]'},
+
+{sec:'Množenje i dijeljenje',title:'Množenje razlomaka',icon:'✖️',c1:'#f857a6',c2:'#ff5858',
+theory:`<p>Razlomke množimo tako da <b>pomnožimo brojnik s brojnikom, a nazivnik s nazivnikom</b>.</p><p class="big">{{a|b}} · {{c|d}} = {{a · c|b · d}}</p><p><b>Cijeli broj · razlomak:</b> cijelim brojem množimo samo brojnik: 3 · [[2/7]] = [[6/7]].</p><p>💡 Prije množenja <b>skrati unakrsno</b> (brojnik jednog razlomka s nazivnikom drugog) – brojevi ostaju mali!</p><p>Mješovite brojeve prije množenja pretvori u neprave razlomke.</p>`,
+steps:['Izračunaj [[4/9]] · [[3/8]].','Skratimo unakrsno: 4 i 8 s 4 (→ 1 i 2), a 3 i 9 s 3 (→ 1 i 3).','Dobijemo [[1/3]] · [[1/2]]','= {{1 · 1|3 · 2}} = [[1/6]]'],
+rule:'<b>Brojnik puta brojnik, nazivnik puta nazivnik.</b> Prije množenja skrati unakrsno.',ex:'[[2/3]] · [[3/5]] = [[6/15]] = [[2/5]]'},
+
+{sec:'Množenje i dijeljenje',title:'Recipročni broj',icon:'🔃',c1:'#7f00ff',c2:'#e100ff',
+theory:`<p><b>Recipročni broj</b> razlomka {{a|b}} je {{b|a}} – brojnik i nazivnik zamijene mjesta.</p><ul><li>Umnožak broja i njemu recipročnog broja je <b>1</b>: [[3/5]] · [[5/3]] = 1.</li><li>Recipročni broj od 4 je [[1/4]] (jer je 4 = [[4/1]]).</li><li>Mješoviti broj prvo pretvorimo u nepravi razlomak: [[2 1/3]] = [[7/3]] → [[3/7]].</li><li>Predznak ostaje isti: recipročni broj od −[[2/5]] je −[[5/2]].</li><li>Broj <b>0 nema</b> recipročni broj.</li></ul>`,
+steps:['Odredi recipročni broj od [[1 3/4]].','Pretvorimo u nepravi razlomak: [[1 3/4]] = [[7/4]]','Zamijenimo brojnik i nazivnik: [[4/7]]','Provjera: [[7/4]] · [[4/7]] = 1 ✓'],
+rule:'Recipročni broj od {{a|b}} je {{b|a}}. Broj · recipročni broj = <b>1</b>. Nula nema recipročni broj.',ex:'[[2/3]] → [[3/2]], &nbsp; 5 → [[1/5]]'},
+
+{sec:'Množenje i dijeljenje',title:'Dijeljenje razlomaka',icon:'➗',c1:'#11998e',c2:'#38ef7d',
+theory:`<p>Razlomke dijelimo tako da <b>djeljenik pomnožimo recipročnim brojem djelitelja</b>.</p><p class="big">{{a|b}} : {{c|d}} = {{a|b}} · {{d|c}}</p><p>Prvi razlomak prepišemo, dijeljenje zamijenimo množenjem, a drugi razlomak „okrenemo”.</p><p>Cijeli broj zapišemo kao razlomak s nazivnikom 1: [[3/4]] : 6 = [[3/4]] · [[1/6]] = [[1/8]].</p>`,
+steps:['Izračunaj [[5/6]] : [[10/9]].','Množimo recipročnim brojem djelitelja: [[5/6]] · [[9/10]]','Skratimo unakrsno: 5 i 10 s 5, a 9 i 6 s 3 → [[1/2]] · [[3/2]]','= [[3/4]]'],
+rule:'<b>Dijeljenje = množenje recipročnim brojem:</b><br>{{a|b}} : {{c|d}} = {{a|b}} · {{d|c}}',ex:'[[2/3]] : [[4/5]] = [[2/3]] · [[5/4]] = [[10/12]] = [[5/6]]'},
+
+{sec:'Množenje i dijeljenje',title:'Predznak kod množenja i dijeljenja',icon:'🎭',c1:'#fc4a1a',c2:'#f7b733',
+theory:`<p>Kod množenja i dijeljenja racionalnih brojeva prvo odredimo <b>predznak</b> rezultata, a zatim računamo kao da su brojevi pozitivni.</p><ul><li>(+) · (+) = + &nbsp;&nbsp; (−) · (−) = +</li><li>(+) · (−) = − &nbsp;&nbsp; (−) · (+) = −</li><li>Isto vrijedi i za dijeljenje.</li><li>Više brojeva: <b>paran broj</b> minusa → rezultat je <b>pozitivan</b>, <b>neparan broj</b> minusa → rezultat je <b>negativan</b>.</li></ul>`,
+steps:['Izračunaj (−[[3/4]]) · (−[[2/9]]) : (−[[1/6]]).','Minusa ima 3 (neparan broj) → rezultat je negativan.','Računamo bez predznaka: [[3/4]] · [[2/9]] · [[6/1]] = {{3 · 2 · 6|4 · 9 · 1}} = [[36/36]] = 1','Rezultat: −1'],
+rule:'<b>Isti predznaci → plus, različiti → minus.</b><br>Paran broj minusa → +, neparan broj minusa → −.',ex:'(−[[1/2]]) · (−[[2/3]]) = [[1/3]]'},
+
+{sec:'Množenje i dijeljenje',title:'Dvojni razlomak',icon:'🏢',c1:'#614385',c2:'#516395',
+theory:`<p><b>Dvojni razlomak</b> je razlomak čiji su brojnik i nazivnik razlomci. Glavna razlomačka crta znači dijeljenje, pa je to zapravo dijeljenje razlomaka.</p><p class="big">${DFX} = {{a|b}} : {{c|d}} = {{a · d|b · c}}</p><p>Pravilo <b>„vanjski kroz unutarnji”</b>: umnožak vanjskih članova (a i d) ide u brojnik, a umnožak unutarnjih članova (b i c) u nazivnik.</p>`,
+steps:['Izračunaj <span class="fr dfr"><span class="nu">[[3/4]]</span><span class="de">[[9/8]]</span></span>.','Vanjski članovi su 3 i 8 → brojnik: 3 · 8 = 24','Unutarnji članovi su 4 i 9 → nazivnik: 4 · 9 = 36','[[24/36]] = [[2/3]]'],
+rule:'<b>Dvojni razlomak:</b> umnožak vanjskih članova kroz umnožak unutarnjih članova.',ex:'<span class="fr dfr"><span class="nu">[[2/3]]</span><span class="de">[[4/5]]</span></span> = {{2 · 5|3 · 4}} = [[5/6]]'},
+
+{sec:'Primjena',title:'Razlomci i decimalni brojevi',icon:'🔟',c1:'#2193b0',c2:'#6dd5ed',
+theory:`<p><b>Razlomak → decimalni broj:</b> brojnik podijelimo nazivnikom. [[3/8]] = 3 : 8 = 0,375</p><p>Ponekad je lakše proširiti razlomak na nazivnik 10, 100 ili 1000: [[7/20]] = [[35/100]] = 0,35.</p><p><b>Decimalni broj → razlomak:</b> zapišemo ga kao dekadski razlomak (nazivnik 10, 100, 1000 … – koliko decimala, toliko nula) i skratimo. 0,45 = [[45/100]] = [[9/20]]</p><p>✍️ Decimalni broj upisuj sa <b>zarezom</b> (npr. 0,75).</p>`,
+steps:['Zapiši 1,25 kao razlomak.','Dvije decimale → nazivnik 100: 1,25 = [[125/100]]','NZD(125, 100) = 25 → [[125/100]] = [[5/4]]','[[5/4]] = [[1 1/4]]'],
+rule:'<b>Razlomak → decimalni:</b> brojnik : nazivnik.<br><b>Decimalni → razlomak:</b> nazivnik 10, 100, 1000 … pa skrati.',ex:'0,75 = [[75/100]] = [[3/4]]'},
+
+{sec:'Primjena',title:'Razlomak od broja',icon:'🍬',c1:'#e96443',c2:'#904e95',
+theory:`<p>Koliko je [[3/4]] od 20? Broj 20 podijelimo na 4 jednaka dijela pa uzmemo 3 takva dijela.</p><p class="big">[[3/4]] od 20 = 20 : 4 · 3 = 15</p><p>To je isto kao množenje: [[3/4]] · 20 = 15.</p><p><b>Obrnuto:</b> ako su [[3/4]] nekog broja 15, onda je [[1/4]] tog broja 15 : 3 = 5, a cijeli broj je 5 · 4 = 20.</p>`,
+steps:['U razredu je 28 učenika, a [[2/7]] njih nosi naočale. Koliko učenika nosi naočale?','[[1/7]] od 28 = 28 : 7 = 4','[[2/7]] od 28 = 4 · 2 = 8','Naočale nosi 8 učenika.'],
+rule:'<b>Dio od broja:</b> broj podijeli nazivnikom, pa pomnoži brojnikom.',ex:'[[2/5]] od 30 = 30 : 5 · 2 = 12'},
+
+{sec:'Primjena',title:'Redoslijed računskih operacija',icon:'🚦',c1:'#ff512f',c2:'#dd2476',
+theory:`<ol><li>Najprije računamo ono u <b>zagradama</b>.</li><li>Zatim <b>množenje i dijeljenje</b> (slijeva nadesno).</li><li>Na kraju <b>zbrajanje i oduzimanje</b> (slijeva nadesno).</li></ol><p>Ono što u nekom koraku ne računamo, samo prepišemo.</p>`,
+steps:['Izračunaj [[1/2]] + [[2/3]] · [[3/4]].','Prvo množenje: [[2/3]] · [[3/4]] = [[6/12]] = [[1/2]]','Ostalo prepišemo: [[1/2]] + [[1/2]]','= 1'],
+rule:'<b>Zagrade → množenje i dijeljenje → zbrajanje i oduzimanje.</b>',ex:'[[1/2]] + [[1/3]] · 3 = [[1/2]] + 1 = [[3/2]]'}
+];
+const GOLD={title:'Majstor razlomaka',icon:'🏆',c1:'#f5b301',c2:'#ff7a00',rule:'Riješio/la si <b>završni izazov</b>! Znaš sva pravila za računanje s razlomcima.',ex:'[[1/2]] + [[1/2]] = 1 🎉'};
+
+const GEN=[
+()=>{const v=rnd(0,2),d=rnd(2,v===1?8:10),n=rnd(1,d-1);
+ if(v===1)return{q:`Koji dio pizze je obojen? Zapiši razlomkom.<div class="pic">${pizzaSVG(n,d)}</div>`,type:'frac',mode:'equal',ans:{n,d},sol:[`Pizza je izrezana na ${d} jednakih kriški → nazivnik je ${d}.`,`Obojenih kriški ima ${n} → brojnik je ${n}.`,`Odgovor: ${F(n,d)}`]};
+ if(v===2)return{q:`Koji dio pravokutnika <b>nije</b> obojen? Zapiši razlomkom.<div class="pic">${barSVG(n,d)}</div>`,type:'frac',mode:'equal',ans:{n:d-n,d},sol:[`Pravokutnik je podijeljen na ${d} jednakih dijelova → nazivnik je ${d}.`,`Neobojenih dijelova ima ${d} − ${n} = ${d-n} → brojnik je ${d-n}.`,`Odgovor: ${F(d-n,d)}`]};
+ return{q:`Koji dio pravokutnika je obojen? Zapiši razlomkom.<div class="pic">${barSVG(n,d)}</div>`,type:'frac',mode:'equal',ans:{n,d},sol:[`Pravokutnik je podijeljen na ${d} jednakih dijelova → nazivnik je ${d}.`,`Obojenih dijelova ima ${n} → brojnik je ${n}.`,`Odgovor: ${F(n,d)}`]}},
+()=>{const f=rf(9),k=rnd(2,8);
+ if(rnd(0,1))return{q:`Proširi razlomak ${Fo(f)} brojem ${k}.`,type:'frac',mode:'exact',ans:{n:f.n*k,d:f.d*k},sol:[`Brojnik i nazivnik množimo s ${k}:`,`${Fo(f)} = ${FX(f.n+' · '+k,f.d+' · '+k)} = ${F(f.n*k,f.d*k)}`]};
+ return{q:`Koji broj nedostaje?<div class="big">${Fo(f)} = ${FX('?',f.d*k)}</div>`,type:'num',ans:f.n*k,sol:[`Nazivnik ${f.d} postao je ${f.d*k}, dakle proširili smo s ${k} (${f.d} · ${k} = ${f.d*k}).`,`Brojnik množimo istim brojem: ${f.n} · ${k} = ${f.n*k}`,`${Fo(f)} = ${F(f.n*k,f.d*k)}`]}},
+()=>{let f;do{f={n:rnd(1,12),d:rnd(2,12)}}while(gcd(f.n,f.d)!==1);const k=rnd(2,9),N=f.n*k,D=f.d*k;
+ return{q:`Skrati razlomak do kraja: ${F(N,D)}`,type:'frac',mode:'reduced',ans:f,sol:[`NZD(${N}, ${D}) = ${k}`,`${F(N,D)} = ${FX(N+' : '+k,D+' : '+k)} = ${Fo(f)}`]}},
+()=>{const w=rnd(1,6),p=rf(9),imp={n:w*p.d+p.n,d:p.d};
+ if(rnd(0,1))return{q:`Zapiši mješoviti broj ${w}${Fo(p)} kao nepravi razlomak.`,type:'frac',mode:'reduced',ans:imp,sol:[`Cijeli dio pomnožimo nazivnikom i dodamo brojnik:`,`${w}${Fo(p)} = ${FX(w+' · '+p.d+' + '+p.n,p.d)} = ${Fo(imp)}`]};
+ return{q:`Zapiši nepravi razlomak ${Fo(imp)} kao mješoviti broj.`,type:'mixed',ans:imp,sol:[`${imp.n} : ${p.d} = ${w}, ostatak ${p.n} (jer je ${w} · ${p.d} = ${w*p.d})`,`${Fo(imp)} = ${w}${Fo(p)}`]}},
+()=>{let a=rf(12),b;const v=rnd(1,10);
+ if(v<=2){const k=rnd(2,4);b={n:a.n*k,d:a.d*k}}else{do{b=rf(12)}while(b.n*a.d===a.n*b.d)}
+ if(v>=8){const s=rnd(0,2);if(s===0)a=neg(a);else if(s===1)b=neg(b);else{a=neg(a);b=neg(b)}}
+ if(rnd(0,1))[a,b]=[b,a];
+ const c=a.n*b.d-b.n*a.d,ans=c<0?'<':c>0?'>':'=',H={'<':'&lt;','>':'&gt;','=':'='}[ans];
+ const L=lcm(a.d,b.d),an=a.n*L/a.d,bn=b.n*L/b.d,st=[],sg=x=>x<0?'−'+Math.abs(x):x;
+ if((a.n<0)!==(b.n<0))st.push('Jedan broj je negativan, a drugi pozitivan. Negativan broj je uvijek manji od pozitivnog.');
+ else{st.push(`Zajednički nazivnik: ${L}`);st.push(`${Fo(a)} = ${F(an,L)}, &nbsp; ${Fo(b)} = ${F(bn,L)}`);st.push(`Usporedimo brojnike: ${sg(an)} ${H} ${sg(bn)}`)}
+ st.push(`Dakle: ${Fo(a)} ${H} ${Fo(b)}`);
+ return{q:`Usporedi razlomke. Koji znak ide u kućicu?<div class="big">${Fo(a)} &nbsp;☐&nbsp; ${Fo(b)}</div>`,type:'choice',options:[{v:'<',t:'&lt;'},{v:'=',t:'='},{v:'>',t:'&gt;'}],ans,sol:st}},
+()=>{const d=rnd(3,15),op=pick(['+','−']);let a,b;do{a=rnd(1,d-1);b=rnd(1,d-1)}while(op==='−'&&a===b);if(op==='−'&&a<b)[a,b]=[b,a];
+ const raw=op==='+'?a+b:a-b,res=R(raw,d);
+ return{q:`${F(a,d)} ${op} ${F(b,d)}`,type:'frac',mode:'reduced',ans:res,sol:[`Nazivnik je isti (${d}) – prepišemo ga, a ${op==='+'?'zbrojimo':'oduzmemo'} brojnike:`,chain(`${F(a,d)} ${op} ${F(b,d)}`,FX(`${a} ${op} ${b}`,d),F(raw,d),Fo(res))]}},
+()=>{let a,b;do{a=rf(10);b=rf(10)}while(a.d===b.d);const op=pick(['+','−']);if(op==='−'&&a.n*b.d<b.n*a.d)[a,b]=[b,a];
+ const L=lcm(a.d,b.d),ka=L/a.d,kb=L/b.d,raw=op==='+'?a.n*ka+b.n*kb:a.n*ka-b.n*kb,res=R(raw,L);
+ return{q:`${Fo(a)} ${op} ${Fo(b)}`,type:'frac',mode:'reduced',ans:res,sol:[`NZV(${a.d}, ${b.d}) = ${L}`,`Proširimo: ${Fo(a)} = ${F(a.n*ka,L)}, &nbsp; ${Fo(b)} = ${F(b.n*kb,L)}`,chain(`${F(a.n*ka,L)} ${op} ${F(b.n*kb,L)}`,F(raw,L),Fo(res))]}},
+()=>{const mk=()=>{const w=rnd(1,5),p=rf(8);return{n:w*p.d+p.n,d:p.d}};let A=mk(),B=mk();while(A.n*B.d===B.n*A.d)B=mk();
+ const op=pick(['+','−']);if(op==='−'&&A.n*B.d<B.n*A.d)[A,B]=[B,A];
+ const L=lcm(A.d,B.d),ka=L/A.d,kb=L/B.d,raw=op==='+'?A.n*ka+B.n*kb:A.n*ka-B.n*kb,res=R(raw,L);
+ return{q:`${MX(A)} ${op} ${MX(B)}`,type:'mixed',ans:res,sol:[`Pretvorimo u neprave razlomke: ${MX(A)} = ${Fo(A)}, &nbsp; ${MX(B)} = ${Fo(B)}`,`Zajednički nazivnik: ${L}`,chain(`${Fo(A)} ${op} ${Fo(B)}`,`${F(A.n*ka,L)} ${op} ${F(B.n*kb,L)}`,F(raw,L),Fo(res),MX(res))]}},
+()=>{let a=rf(8),b=rf(8);const s=rnd(0,2);if(s===0)a=neg(a);else if(s===1)b=neg(b);else{a=neg(a);b=neg(b)}
+ const op=pick(['+','−']),bb=op==='−'?neg(b):b,L=lcm(a.d,b.d),ka=L/a.d,kb=L/b.d,raw=a.n*ka+bb.n*kb,res=R(raw,L),st=[];
+ if(op==='−')st.push(`Oduzimanje zamijenimo dodavanjem suprotnog broja: ${Fo(a)} − ${P(b)} = ${Fo(a)} + ${P(bb)}`);
+ st.push(`Zajednički nazivnik: ${L}`);
+ st.push(chain(`${Fo(a)} + ${P(bb)}`,`${F(a.n*ka,L)} + ${P({n:bb.n*kb,d:L})}`,F(raw,L),Fo(res)));
+ return{q:`${Fo(a)} ${op} ${P(b)}`,type:'frac',mode:'reduced',ans:res,sol:st}},
+()=>{if(rnd(0,3)===0){const k=rnd(2,9),f=rf(12),res=R(k*f.n,f.d);
+  return{q:`${k} · ${Fo(f)}`,type:'frac',mode:'reduced',ans:res,sol:['Cijelim brojem množimo samo brojnik:',chain(`${k} · ${Fo(f)}`,FX(k+' · '+f.n,f.d),F(k*f.n,f.d),Fo(res))]}}
+ const a=rnd(0,2)?rf(10):rfi(6),b=rf(10),res=R(a.n*b.n,a.d*b.d),st=[chain(`${Fo(a)} · ${Fo(b)}`,FX(a.n+' · '+b.n,a.d+' · '+b.d),F(a.n*b.n,a.d*b.d),Fo(res))];
+ if(gcd(a.n,b.d)>1||gcd(b.n,a.d)>1)st.push('💡 Brže je prije množenja skratiti unakrsno – brojevi ostanu mali.');
+ return{q:`${Fo(a)} · ${Fo(b)}`,type:'frac',mode:'reduced',ans:res,sol:st}},
+()=>{const v=rnd(0,3);
+ if(v===0){const f=rf(12);return{q:`Odredi recipročni broj od ${Fo(f)}.`,type:'frac',mode:'reduced',ans:{n:f.d,d:f.n},sol:[`Brojnik i nazivnik zamijene mjesta: ${Fo(f)} → ${F(f.d,f.n)}`,`Provjera: ${Fo(f)} · ${F(f.d,f.n)} = 1 ✓`]}}
+ if(v===1){const k=rnd(2,15);return{q:`Odredi recipročni broj od ${k}.`,type:'frac',mode:'reduced',ans:{n:1,d:k},sol:[`${k} = ${FX(k,1)}`,`Recipročni broj: ${F(1,k)}`,`Provjera: ${k} · ${F(1,k)} = 1 ✓`]}}
+ if(v===2){const w=rnd(1,4),p=rf(7),imp={n:w*p.d+p.n,d:p.d};return{q:`Odredi recipročni broj od ${w}${Fo(p)}.`,type:'frac',mode:'reduced',ans:{n:imp.d,d:imp.n},sol:[`Prvo nepravi razlomak: ${w}${Fo(p)} = ${Fo(imp)}`,`Recipročni broj: ${F(imp.d,imp.n)}`]}}
+ const f=rf(12);return{q:`Odredi recipročni broj od −${Fo(f)}.`,type:'frac',mode:'reduced',ans:{n:-f.d,d:f.n},sol:['Predznak ostaje isti, a brojnik i nazivnik zamijene mjesta.',`−${Fo(f)} → ${F(-f.d,f.n)}`]}},
+()=>{const v=rnd(0,3);let a,b;if(v===0){a={n:rnd(2,9),d:1};b=rf(9)}else if(v===1){a=rf(10);b={n:rnd(2,9),d:1}}else{a=rnd(0,2)?rf(10):rfi(5);b=rf(10)}
+ const res=dvd(a,b),rb=R(b.d,b.n);
+ return{q:`${Fo(a)} : ${Fo(b)}`,type:'frac',mode:'reduced',ans:res,sol:[`Djeljenik prepišemo, a djelitelj zamijenimo njegovim recipročnim brojem ${Fo(rb)}:`,chain(`${Fo(a)} : ${Fo(b)}`,`${Fo(a)} · ${Fo(rb)}`,FX(a.n+' · '+b.d,a.d+' · '+b.n),F(a.n*b.d,a.d*b.n),Fo(res))]}},
+()=>{if(rnd(0,2)===0){const k=rnd(3,5),parts=[];let m=0;for(let j=0;j<k;j++){let f=rnd(0,3)?rf(9):{n:rnd(1,9),d:1};if(rnd(0,1)){f=neg(f);m++}parts.push(f)}
+  if(m===0){parts[0]=neg(parts[0]);m=1}
+  let q='';parts.forEach((f,j)=>{if(j)q+=pick([' · ',' : ']);q+=P(f)});
+  return{q:`Kakav je predznak rezultata? (Ne moraš računati.)<div class="big">${q}</div>`,type:'choice',options:[{v:'+',t:'pozitivan (+)'},{v:'−',t:'negativan (−)'}],ans:m%2?'−':'+',sol:[`Negativnih brojeva ima ${m}.`,`${m} je ${m%2?'neparan':'paran'} broj → rezultat je ${m%2?'negativan (−)':'pozitivan (+)'}.`]}}
+ let a=rf(9),b=rf(9);const s=rnd(0,2);if(s===0)a=neg(a);else if(s===1)b=neg(b);else{a=neg(a);b=neg(b)}
+ const op=pick(['·',':']),res=op==='·'?mul(a,b):dvd(a,b),m=(a.n<0?1:0)+(b.n<0?1:0),A=ab(a),B=ab(b),ar=ab(res);
+ const calc=op==='·'?chain(`${Fo(A)} · ${Fo(B)}`,F(A.n*B.n,A.d*B.d),Fo(ar)):chain(`${Fo(A)} : ${Fo(B)}`,`${Fo(A)} · ${Fo(R(B.d,B.n))}`,F(A.n*B.d,A.d*B.n),Fo(ar));
+ return{q:`${P(a)} ${op} ${P(b)}`,type:'frac',mode:'reduced',ans:res,sol:[`Minusa ima ${m} → rezultat je ${m%2?'negativan':'pozitivan'}.`,`Računamo bez predznaka: ${calc}`,`Rezultat: ${Fo(res)}`]}},
+()=>{const a=rnd(0,3)?rf(9):{n:rnd(2,9),d:1},b=rf(9),res=dvd(a,b),st=[];
+ if(a.d===1)st.push(`Zapišemo ${a.n} = ${FX(a.n,1)}`);
+ st.push(`Vanjski članovi: ${a.n} i ${b.d} → brojnik ${a.n} · ${b.d} = ${a.n*b.d}`);
+ st.push(`Unutarnji članovi: ${a.d} i ${b.n} → nazivnik ${a.d} · ${b.n} = ${a.d*b.n}`);
+ st.push(chain(DF(Fo(a),Fo(b)),F(a.n*b.d,a.d*b.n),Fo(res)));
+ return{q:`Izračunaj dvojni razlomak:<div class="big">${DF(Fo(a),Fo(b))}</div>`,type:'frac',mode:'reduced',ans:res,sol:st}},
+()=>{if(rnd(0,1)){const d=pick([2,4,5,8,10,20,25,50]);let n;do{n=rnd(1,2*d)}while(n%d===0||gcd(n,d)!==1);
+  const P10=[10,100,1000].find(p=>p%d===0),m=P10/d,s=[`${F(n,d)} = ${n} : ${d} = ${dec(n/d)}`];if(m>1)s.push(`ili proširimo s ${m}: ${F(n,d)} = ${F(n*m,P10)} = ${dec(n/d)}`);
+  return{q:`Zapiši razlomak ${F(n,d)} kao decimalni broj.`,type:'num',ans:n/d,sol:s}}
+ const base=pick([10,100,100,1000]);let num;do{num=rnd(1,base===1000?999:base*2)}while(num%10===0);
+ const res=R(num,base),k=String(base).length-1,w=['','jednu decimalu','dvije decimale','tri decimale'][k];
+ return{q:`Zapiši decimalni broj ${dec(num/base)} kao razlomak skraćen do kraja.`,type:'frac',mode:'reduced',ans:res,sol:[`Broj ima ${w} → nazivnik je ${base}: ${dec(num/base)} = ${F(num,base)}`,chain(F(num,base),Fo(res))+(res.n>res.d&&res.d>1?` = ${MX(res)}`:'')]}},
+()=>{const f=rf(9);
+ if(rnd(0,2)===0){const unit=rnd(2,12),X=f.n*unit,W=f.d*unit;
+  return{q:`${Fo(f)} nekog broja iznosi ${X}. Koji je to broj?`,type:'num',ans:W,sol:[`${Fo(f)} broja → ${X}, pa je ${F(1,f.d)} broja → ${X} : ${f.n} = ${unit}`,`Cijeli broj: ${unit} · ${f.d} = ${W}`]}}
+ const N=f.d*rnd(2,12),ans=N/f.d*f.n,ctx=pick([`Koliko je ${Fo(f)} od ${N}?`,`Put je dug ${N} km. Prešli smo ${Fo(f)} puta. Koliko smo kilometara prešli?`,`Luka ima ${N} €. Za knjigu je potrošio ${Fo(f)} svog novca. Koliko je eura potrošio?`,`U školi je ${N} učenika, a ${Fo(f)} njih trenira neki sport. Koliko učenika trenira sport?`]);
+ return{q:ctx,type:'num',ans,sol:[`${F(1,f.d)} od ${N} = ${N} : ${f.d} = ${N/f.d}`,`${Fo(f)} od ${N} = ${N/f.d} · ${f.n} = ${ans}`]}},
+()=>{const s=()=>rnd(0,4)?rf(6):{n:rnd(2,5),d:1};let a=rf(6),b=s(),c=s(),q,res,st;const T=rnd(0,5);
+ if(T===0){const m=mul(b,c);res=add(a,m);q=`${Fo(a)} + ${Fo(b)} · ${Fo(c)}`;st=[`1. Prvo množenje: ${Fo(b)} · ${Fo(c)} = ${Fo(m)}`,`2. Zatim zbrajanje: ${Fo(a)} + ${Fo(m)} = ${Fo(res)}`]}
+ else if(T===1){while(a.n*b.d===b.n*a.d)b=s();const d1=sub(a,b);res=dvd(d1,c);q=`(${Fo(a)} − ${Fo(b)}) : ${Fo(c)}`;st=[`1. Prvo zagrada: ${Fo(a)} − ${Fo(b)} = ${Fo(d1)}`,`2. Zatim dijeljenje: ${P(d1)} : ${Fo(c)} = ${Fo(res)}`]}
+ else if(T===2){const m=mul(a,b);res=sub(m,c);q=`${Fo(a)} · ${Fo(b)} − ${Fo(c)}`;st=[`1. Prvo množenje: ${Fo(a)} · ${Fo(b)} = ${Fo(m)}`,`2. Zatim oduzimanje: ${Fo(m)} − ${Fo(c)} = ${Fo(res)}`]}
+ else if(T===3){const m=dvd(a,b);res=add(m,c);q=`${Fo(a)} : ${Fo(b)} + ${Fo(c)}`;st=[`1. Prvo dijeljenje: ${Fo(a)} : ${Fo(b)} = ${Fo(m)}`,`2. Zatim zbrajanje: ${Fo(m)} + ${Fo(c)} = ${Fo(res)}`]}
+ else if(T===4){const m=dvd(b,c);res=sub(a,m);q=`${Fo(a)} − ${Fo(b)} : ${Fo(c)}`;st=[`1. Prvo dijeljenje: ${Fo(b)} : ${Fo(c)} = ${Fo(m)}`,`2. Zatim oduzimanje: ${Fo(a)} − ${Fo(m)} = ${Fo(res)}`]}
+ else{const s1=add(a,b);res=mul(s1,c);q=`(${Fo(a)} + ${Fo(b)}) · ${Fo(c)}`;st=[`1. Prvo zagrada: ${Fo(a)} + ${Fo(b)} = ${Fo(s1)}`,`2. Zatim množenje: ${Fo(s1)} · ${Fo(c)} = ${Fo(res)}`]}
+ return{q,type:'frac',mode:'reduced',ans:res,sol:st}}
+];
+LESSONS.forEach((L,i)=>L.gen=GEN[i]);
+
+const KEY='sveORazlomcima_v1',NEED=4,ALL=LESSONS.length+1,TESTN=12,TESTOK=10;
+let S={st:{},pr:{},best:null};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.st){S=x;if(!S.pr)S.pr={}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const OKS=['Bravo! 🎉','Odlično! 🌟','Točno! 👏','Super! 💪','Tako je! ✅','Izvrsno! 🚀'];
+const sId=i=>'s'+(i+1),sData=i=>i<LESSONS.length?LESSONS[i]:GOLD;
+const count=()=>Object.keys(S.st).filter(k=>S.st[k]).length;
+function updCounter(){$('counter').textContent='🖼️ '+count()+'/'+ALL}
+function setNav(w){['navLessons','navAlbum','navTest'].forEach(id=>$(id).classList.toggle('on',id===w))}
+function toTop(){window.scrollTo(0,0)}
+
+function stickerHTML(i){const d=sData(i),no=String(i+1).padStart(2,'0');
+ if(!S.st[sId(i)])return `<div class="stk locked"><div class="stk-top"><span class="stk-no">#${no}</span><span>🔒</span></div><div class="stk-title">${i<LESSONS.length?'Lekcija '+(i+1)+': '+d.title:'Završni izazov'}</div><div class="lockq">?</div></div>`;
+ return `<div class="stk" style="--c1:${d.c1};--c2:${d.c2}"><div class="stk-top"><span class="stk-no">#${no}</span><span class="stk-ic">${d.icon}</span></div><div class="stk-title">${d.title}</div><div class="stk-rule">${fmt(d.rule)}</div><div class="stk-ex">${fmt(d.ex)}</div></div>`}
+
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox">${html}</div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m)m.remove()});return m}
+function confetti(){const cols=['#6c4cf1','#ff7a59','#f5b301','#14936b','#ff5f6d','#00b4db'];for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*.5)+'s';c.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function award(i){confetti();const m=modal(`<h2>🎉 Nova sličica!</h2><div class="muted">Sličica #${i+1} zalijepljena je u tvoj album.</div>${stickerHTML(i)}<div class="mbtns"><button class="btn sec" data-a="c">Nastavi</button><button class="btn" data-a="a">Otvori album 🖼️</button></div>`);
+ m.querySelector('[data-a=c]').onclick=()=>m.remove();m.querySelector('[data-a=a]').onclick=()=>{m.remove();album()}}
+function showSticker(i){const m=modal(`${stickerHTML(i)}<div class="mbtns"><button class="btn sec" data-a="c">Zatvori</button>${i<LESSONS.length?'<button class="btn" data-a="l">Otvori lekciju</button>':''}</div>`);
+ m.querySelector('[data-a=c]').onclick=()=>m.remove();const l=m.querySelector('[data-a=l]');if(l)l.onclick=()=>{m.remove();lesson(i)}}
+
+function home(){setNav('navLessons');updCounter();const c=count();
+ let h=`<div class="hero"><div class="big-emoji">🍕</div><div style="flex:1;min-width:220px"><h2>Sve o razlomcima</h2><p>Sve lekcije o razlomcima za 7. razred na jednom mjestu. Prouči pravilo, prođi primjer korak po korak i točno riješi ${NEED} zadatka – za svaku lekciju dobivaš <b>sličicu pravila</b> za svoj album!</p><div class="pbar"><div style="width:${Math.round(c/ALL*100)}%"></div></div><p style="margin-top:6px"><b>${c}</b> od ${ALL} sličica skupljeno</p></div></div>`;
+ let sec='';
+ LESSONS.forEach((L,i)=>{if(L.sec!==sec){if(sec)h+='</div>';sec=L.sec;h+=`<div class="sec-title">${sec}</div><div class="grid">`}
+  const done=!!S.st[sId(i)],p=Math.min(S.pr[sId(i)]||0,NEED);
+  h+=`<button class="lcard${done?' done':''}" data-l="${i}"><div class="ic" style="background:linear-gradient(145deg,${L.c1},${L.c2})">${L.icon}</div><div><div class="n">Lekcija ${i+1}</div><div class="t">${L.title}</div><div class="st">${done?'✅ Sličica osvojena':'⭐'.repeat(p)+'☆'.repeat(NEED-p)}</div></div></button>`});
+ const g=!!S.st[sId(LESSONS.length)];
+ h+=`</div><div class="sec-title">Završni izazov</div><div class="grid"><button class="lcard final" id="goTest"><div class="ic" style="background:linear-gradient(145deg,#f5b301,#ff7a00)">🏆</div><div><div class="t">Veliki izazov: Majstor razlomaka</div><div class="st">${g?'✅ Zlatna sličica osvojena':TESTN+' miješanih zadataka – riješi barem '+TESTOK+' točno i osvoji zlatnu sličicu!'}</div></div></button></div>`;
+ app.innerHTML=h;
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(+b.dataset.l));
+ $('goTest').onclick=test;toTop()}
+
+function lesson(i){setNav('');const L=LESSONS[i],id=sId(i),last=i===LESSONS.length-1;
+ app.innerHTML=`<button class="back" id="bk">← Sve lekcije</button>
+<div class="lhead" style="background:linear-gradient(135deg,${L.c1},${L.c2})"><div class="licon">${L.icon}</div><div><div class="lnum">Lekcija ${i+1} od ${LESSONS.length}</div><h2>${L.title}</h2></div><div class="reward" id="rw"></div></div>
+<section class="box"><h3>📖 Pravilo</h3>${fmt(L.theory)}</section>
+<section class="box"><h3>👣 Primjer korak po korak</h3><div class="steps" id="steps"></div><div class="tbtns"><button class="btn sec" id="ns">Sljedeći korak ▸</button></div></section>
+<section class="box"><h3>✏️ Vježbaj i osvoji sličicu</h3><div class="stars" id="stars"></div><div class="task" id="task"></div></section>
+<div class="lnav">${i>0?`<button class="btn sec" id="prevL">◂ ${LESSONS[i-1].title}</button>`:'<span></span>'}<button class="btn ${last?'orange':'sec'}" id="nextL">${last?'🏆 Završni izazov':LESSONS[i+1].title} ▸</button></div>`;
+ $('bk').onclick=home;if(i>0)$('prevL').onclick=()=>lesson(i-1);$('nextL').onclick=()=>last?test():lesson(i+1);
+ let k=0;const sb=$('steps'),ns=$('ns');
+ function stepShow(){if(k>=L.steps.length){sb.innerHTML='';k=0}
+  const dv=document.createElement('div');dv.className='step';dv.innerHTML=(k===0?'<b class="k">Zadatak:</b> ':'<b class="k">'+k+'. korak:</b> ')+fmt(L.steps[k]);sb.appendChild(dv);k++;
+  ns.textContent=k>=L.steps.length?'↺ Ponovi primjer':'Sljedeći korak ▸'}
+ ns.onclick=stepShow;stepShow();
+ function upd(){const p=Math.min(S.pr[id]||0,NEED),done=!!S.st[id];
+  $('stars').innerHTML='⭐'.repeat(p)+'<span style="opacity:.25">'+'⭐'.repeat(NEED-p)+'</span>'+`<span class="lbl">${done?'Sličica je u albumu – vježbaj dalje koliko želiš!':'Točno riješeno: '+p+' / '+NEED}</span>`;
+  $('rw').textContent=done?'✅ Sličica #'+(i+1)+' osvojena':'🎁 Nagrada: sličica #'+(i+1)}
+ upd();
+ const box=$('task');
+ function next(){runTask(box,L.gen(),ok=>{if(!ok)return;S.pr[id]=(S.pr[id]||0)+1;let nw=false;if(S.pr[id]>=NEED&&!S.st[id]){S.st[id]=true;nw=true}save();upd();updCounter();if(nw)setTimeout(()=>award(i),600)},next,'Sljedeći zadatak ▸')}
+ next();toTop()}
+
+function inputHTML(t){
+ const fin='<span class="fin"><input class="inp" autocomplete="off" aria-label="brojnik"><span class="bar"></span><input class="inp" inputmode="numeric" autocomplete="off" aria-label="nazivnik"></span>';
+ if(t.type==='frac')return '<span>=</span>'+fin;
+ if(t.type==='mixed')return '<span>=</span><input class="inp w" inputmode="numeric" autocomplete="off" aria-label="cijeli dio">'+fin;
+ if(t.type==='num')return '<span>Odgovor:</span><input class="inp wide" inputmode="decimal" autocomplete="off" aria-label="odgovor">';
+ return '<div class="choice">'+t.options.map(o=>`<button data-v="${o.v}">${o.t}</button>`).join('')+'</div>'}
+const HINTS={frac:'Cijeli broj upiši gore, a donju kućicu ostavi praznu. Minus piši u brojnik.',mixed:'Cijeli dio upiši lijevo, a pravi razlomak desno. Ako je rezultat cijeli broj, upiši ga samo lijevo.',num:'Decimalni broj piši sa zarezom, npr. 0,75.'};
+function pI(s){s=s.trim().replace(/−/g,'-').replace(/\s/g,'');if(s==='')return null;if(!/^-?\d+$/.test(s))return NaN;return parseInt(s,10)}
+function ansHTML(t){if(t.type==='choice')return '<b>'+t.options.find(o=>o.v===t.ans).t+'</b>';if(t.type==='num')return '<b>'+dec(t.ans)+'</b>';if(t.type==='mixed')return MX(t.ans);return Fo(t.ans)}
+function evaluate(t,ins,sel){
+ const OK=()=>({s:'ok',m:pick(OKS)}),BAD=()=>({s:'bad',m:'Nije točno. Točan odgovor je '+ansHTML(t)+'. Pogledaj postupak ispod. 👇'}),AL=m=>({s:'almost',m});
+ if(t.type==='choice'){if(sel===null)return AL('Odaberi jedan odgovor.');return sel===t.ans?OK():BAD()}
+ if(t.type==='num'){const v=ins[0].value.trim().replace(/−/g,'-').replace(',','.').replace(/\s/g,'');if(v==='')return AL('Upiši odgovor.');if(!/^-?\d+(\.\d+)?$/.test(v))return AL('Upiši broj (decimalni broj sa zarezom).');return Math.abs(parseFloat(v)-t.ans)<1e-9?OK():BAD()}
+ let w=0,k=0;if(t.type==='mixed'){w=pI(ins[0].value);k=1}
+ let n=pI(ins[k].value),d=pI(ins[k+1].value);
+ if(Number.isNaN(w)||Number.isNaN(n)||Number.isNaN(d))return AL('Upiši samo cijele brojeve.');
+ if(t.type==='mixed'&&n===null&&d===null){if(w===null)return AL('Upiši odgovor.');n=0;d=1}
+ if(w===null)w=0;
+ if(n===null)return AL(d===null?'Upiši odgovor.':'Upiši brojnik.');
+ if(d===null)d=1;
+ if(d===0)return AL('Nazivnik ne smije biti 0!');
+ if(d<0){n=-n;d=-d}
+ let N=n;if(t.type==='mixed'){if(n<0)return AL('Kod mješovitog broja minus piši ispred cijelog dijela.');N=w<0?w*d-n:w*d+n}
+ const a=t.ans;if(N*a.d!==a.n*d)return BAD();
+ if(t.mode==='exact')return(n===a.n&&d===a.d)?OK():AL('Vrijednost je ista, ali zadatak traži baš taj zapis. Pokušaj ponovno.');
+ if(t.type==='mixed'){if(n>=d&&d>1)return AL('Točno, ali izvuci cijele – zapiši rezultat kao mješoviti broj.');if(n>0&&gcd(n,d)>1)return AL('Točno, ali skrati razlomak do kraja! ✂️');return OK()}
+ if(t.mode==='reduced'&&gcd(n,d)!==1)return AL('Točno, ali skrati do kraja! ✂️');
+ return OK()}
+function runTask(box,t,onRes,onNext,nextLbl){
+ box.innerHTML=`<div class="q">${t.q}</div><div class="ansrow">${inputHTML(t)}</div>${HINTS[t.type]?`<div class="hint">${HINTS[t.type]}</div>`:''}<div class="fb"></div><div class="tbtns"><button class="btn" data-a="check">Provjeri ✔</button></div><div class="sol"><b>Postupak:</b>${t.sol.map(s=>'<div>'+s+'</div>').join('')}</div>`;
+ const fb=box.querySelector('.fb'),btns=box.querySelector('.tbtns'),sol=box.querySelector('.sol'),ins=[...box.querySelectorAll('input')];let sel=null,fin=false;
+ box.querySelectorAll('.choice button').forEach(b=>b.onclick=()=>{if(fin)return;box.querySelectorAll('.choice button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.v;check()});
+ ins.forEach((inp,j)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}else if(e.key==='/'&&ins[j+1]){e.preventDefault();ins[j+1].focus()}}));
+ if(ins[0])setTimeout(()=>ins[0].focus({preventScroll:true}),60);
+ function check(){if(fin)return;const r=evaluate(t,ins,sel);fb.className='fb '+r.s;fb.innerHTML=r.m;
+  if(r.s==='almost')return;
+  fin=true;ins.forEach(x=>x.disabled=true);if(r.s==='bad')sol.classList.add('show');
+  btns.innerHTML=(r.s==='ok'?'<button class="btn sec" data-a="sol">Pogledaj postupak</button>':'')+`<button class="btn green" data-a="next">${nextLbl}</button>`;
+  const nb=btns.querySelector('[data-a=next]');nb.onclick=onNext;const sb=btns.querySelector('[data-a=sol]');if(sb)sb.onclick=()=>sol.classList.toggle('show');
+  setTimeout(()=>nb.focus({preventScroll:true}),40);onRes(r.s==='ok')}
+ btns.querySelector('[data-a=check]').onclick=check}
+
+function album(){setNav('navAlbum');updCounter();const c=count();
+ let h=`<div class="hero"><div class="big-emoji">🖼️</div><div style="flex:1;min-width:220px"><h2>Moj album pravila</h2><p>Skupio/la si <b>${c}</b> od ${ALL} sličica. ${c<ALL?'Klikni na prazno mjesto da otvoriš lekciju i osvojiš sličicu.':'Album je potpun – svaka čast! 🏆'} Klikni na sličicu da je povećaš.</p><div class="pbar"><div style="width:${Math.round(c/ALL*100)}%"></div></div><div class="tbtns album-actions" style="margin-top:12px"><button class="btn sec" id="pr">🖨️ Ispiši album</button><button class="btn sec" id="rs">↺ Kreni ispočetka</button></div></div></div><div class="album-grid">`;
+ for(let i=0;i<ALL;i++)h+=`<div data-s="${i}">${stickerHTML(i)}</div>`;
+ app.innerHTML=h+'</div>';
+ app.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>{const i=+el.dataset.s;if(S.st[sId(i)])showSticker(i);else if(i<LESSONS.length)lesson(i);else test()});
+ $('pr').onclick=()=>window.print();
+ $('rs').onclick=()=>{const m=modal('<h2>Kreni ispočetka?</h2><p>Obrisat će se sve sličice i sav napredak.</p><div class="mbtns"><button class="btn sec" data-a="n">Odustani</button><button class="btn orange" data-a="y">Da, obriši</button></div>');m.querySelector('[data-a=n]').onclick=()=>m.remove();m.querySelector('[data-a=y]').onclick=()=>{S={st:{},pr:{},best:null};save();m.remove();album()}};
+ toTop()}
+
+function test(){setNav('navTest');updCounter();const gi=LESSONS.length,g=!!S.st[sId(gi)];
+ app.innerHTML=`<button class="back" id="bk">← Sve lekcije</button><div class="lhead" style="background:linear-gradient(135deg,#f5b301,#ff7a00)"><div class="licon">🏆</div><div><div class="lnum">Završni izazov</div><h2>Majstor razlomaka</h2></div></div><section class="box" id="intro"><p>Čeka te <b>${TESTN} miješanih zadataka</b> iz svih lekcija. Ako točno riješiš barem <b>${TESTOK}</b>, osvajaš <b>zlatnu sličicu</b>!${g?'<br>✅ Zlatnu sličicu već imaš – pokušaj oboriti svoj rekord.':''}${S.best!=null?'<br>Tvoj najbolji rezultat: <b>'+S.best+'/'+TESTN+'</b>':''}</p><button class="btn orange" id="start">Kreni! ▸</button></section><section class="box" id="tz" style="display:none"><div class="testinfo"><span id="ti"></span><span id="tsc"></span></div><div class="task" id="task"></div></section>`;
+ $('bk').onclick=home;
+ $('start').onclick=()=>{$('intro').style.display='none';$('tz').style.display='block';
+  const order=shuffle(LESSONS.map((_,i)=>i).slice(1)).slice(0,TESTN);let idx=0,score=0;const box=$('task');
+  function info(){$('ti').textContent='Zadatak '+Math.min(idx+1,TESTN)+' / '+TESTN+' · '+LESSONS[order[Math.min(idx,TESTN-1)]].title;$('tsc').textContent='Točno: '+score}
+  function nextT(){if(idx>=TESTN)return finish();info();runTask(box,LESSONS[order[idx]].gen(),ok=>{if(ok)score++;idx++;$('tsc').textContent='Točno: '+score},nextT,idx===TESTN-1?'Pogledaj rezultat ▸':'Sljedeći zadatak ▸');toTop()}
+  function finish(){S.best=Math.max(S.best||0,score);const win=score>=TESTOK,nw=win&&!S.st[sId(gi)];if(win)S.st[sId(gi)]=true;save();updCounter();
+   $('ti').textContent='Gotovo!';box.innerHTML=`<div style="text-align:center"><div style="font-size:3rem">${win?'🏆':'💪'}</div><h2 style="margin:6px 0">${score} / ${TESTN} točno</h2><p>${win?'Fantastično! Ti si pravi majstor razlomaka!':'Još malo vježbe pa pokušaj ponovno. Trebaš barem '+TESTOK+' točnih odgovora.'}</p><div class="mbtns"><button class="btn orange" id="again">↺ Pokušaj ponovno</button><button class="btn sec" id="toAlb">🖼️ Album</button></div></div>`;
+   $('again').onclick=test;$('toAlb').onclick=album;if(nw)setTimeout(()=>award(gi),500)}
+  nextT()};
+ toTop()}
+
+$('homeLink').onclick=home;$('navLessons').onclick=home;$('navAlbum').onclick=album;$('navTest').onclick=test;$('counter').onclick=album;
+home();
+</script>
+</body>
+</html>
