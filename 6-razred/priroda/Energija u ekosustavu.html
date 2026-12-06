@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energija u ekosustavu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+/* VOICE: warm tutor for a 6th grader, short steps, lots of praise
+   IDEA: a nature-notebook mind map that grows a new branch for every part learned
+   PICTURE: the mind map itself – sun-energy core, 8 branches with icons
+   COLOUR+TYPE: leaf green + sun yellow + soil brown on white; Lexend
+   LAYOUT: map on top, parts below, one task at a time */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F3F7EF,#0F1A12);--card:light-dark(#FFFFFF,#18271B);--ink:light-dark(#1A2A1C,#E6F0E4);--muted:light-dark(#5A6B5B,#A3B6A2);
+ --line:light-dark(#D6E2D1,#2C4230);--leaf:light-dark(#2F7D32,#7BCB72);--leaf-ink:light-dark(#FFFFFF,#0C1E0D);--sun:#F5B800;--soil:light-dark(#8A5A2B,#D9A46C);
+ --chip:light-dark(#E8F0E3,#203324);--good:light-dark(#1E7F4A,#6ED39A);--good-bg:light-dark(#E2F4EA,#16352A);--bad:light-dark(#B83A26,#F28B78);--bad-bg:light-dark(#FBE6E2,#3B1D18);--hl:light-dark(#FFF0B3,#4F4312)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(16px,3vw) 60px}
+h1{font-size:clamp(27px,6vw,40px);line-height:1.08;margin:4px 0;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.btn{background:var(--leaf);color:var(--leaf-ink);border:0;border-radius:14px;padding:10px 18px;font-weight:600;min-height:48px}
+.btn.ghost{background:var(--chip);color:var(--ink)}.btn.small{min-height:42px;padding:6px 12px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ic{width:42px;height:42px;border-radius:12px;border:0;background:var(--chip);display:grid;place-items:center;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.mapcard{padding:10px}
+#map{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+#map .nd{cursor:pointer}
+#map text{font-family:Lexend,system-ui,sans-serif}
+.pop{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.2)}100%{transform:none;opacity:1}}
+.kw{background:var(--chip);border-radius:14px;padding:10px 14px;margin-top:8px}
+.kw b{color:var(--leaf)}
+.secs{display:grid;gap:8px}
+.sec{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;min-height:64px}
+.sec:hover{border-color:var(--leaf)}
+.sec .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--chip);flex:none}
+.sec.done{border-color:var(--good);background:var(--good-bg)}
+.sec .t{font-weight:600;display:block}.sec .d{font-size:.9rem;color:var(--muted)}
+.tg{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;min-height:44px;font-size:.95rem}
+.tg[aria-pressed=true]{border-color:var(--leaf);background:var(--chip);font-weight:600}
+details.par summary{cursor:pointer;font-weight:600}
+</style>
+<header>
+ <p class="sub">Priroda, 6. razred · priprema za test</p>
+ <h1>Energija – temelj održivosti prirode</h1>
+ <p class="sub">Međuovisnost u ekosustavu. Riješi svaki dio i tvoja mentalna mapa dobiva novu granu s ikonom. Kad je mapa puna – spreman si za peticu!</p>
+</header>
+<section class="card mapcard"><svg id="map" viewBox="0 0 360 372" role="img" aria-label="Moja mentalna mapa"></svg><div id="kw"></div></section>
+<main id="view"></main>
+
+<style>
+.facts{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.facts li{display:flex;gap:8px;align-items:flex-start;background:var(--chip);border-radius:14px;padding:10px 12px}
+.facts li span{flex:1}
+.facts b{color:var(--leaf)}
+.wid{margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.95rem}
+.prog{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .3s}
+.q{font-size:1.15rem;font-weight:600;margin:0;flex:1}
+.ans{display:grid;gap:8px;margin-top:12px}
+.a{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:52px;font-size:1.05rem;text-align:left}
+.a:hover{border-color:var(--leaf)}
+.a.right{background:var(--good-bg);border-color:var(--good)}.a.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px}.fb.ok{background:var(--good-bg)}.fb.no{background:var(--bad-bg)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;margin:6px 0}
+.srow>span{flex:1 1 140px;font-weight:600}
+.sb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;min-height:42px;font-size:.92rem}
+.srow.ok{border-color:var(--good);background:var(--good-bg)}.sb.pick{background:var(--leaf);color:var(--leaf-ink);border-color:var(--leaf)}
+.ord{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ob{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:46px;font-weight:600}
+.ob:disabled{opacity:.35}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:52px;background:var(--chip);border-radius:14px;padding:8px;margin-top:10px}
+.chain .lk{background:var(--leaf);color:var(--leaf-ink);border-radius:10px;padding:6px 10px;font-weight:600}
+.wr{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);min-height:90px;font-size:1rem}
+.model{background:var(--good-bg);border-radius:14px;padding:12px;margin-top:10px}
+.done{text-align:center}.big{font-size:4rem;line-height:1;margin:8px 0}
+.mmsg{min-height:1.4em;margin:6px 0 0;font-weight:600}
+</style>
+
+<style>
+.leaf{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.ingr,.outs{display:grid;gap:8px}
+.ing{border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:48px;background:var(--card);font-weight:600}
+.ing.in{border-style:solid;border-color:var(--leaf);background:var(--chip);opacity:.6}
+.out{border-radius:12px;padding:8px;min-height:48px;display:grid;place-items:center;font-weight:600;background:var(--chip);color:var(--muted);text-align:center}
+.out.on{background:var(--hl);color:var(--ink);animation:pop .6s ease}
+.leafimg{width:110px}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pop3{background:var(--chip);border-radius:14px;padding:10px 4px;text-align:center}
+.pop3 .e{font-size:2rem;line-height:1.1}
+.pop3 .ar{font-size:1.6rem;font-weight:800;min-height:1.4em}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.web svg{width:100%;max-width:520px;display:block;margin:0 auto;height:auto}
+.web .an{cursor:pointer}
+.pyr{display:grid;gap:4px;justify-items:center;margin-top:8px}
+.pyr div{border-radius:8px;padding:6px 8px;text-align:center;font-weight:600;color:#fff;font-size:.92rem}
+</style>
+</div>
+<script>
+{
+/* ======================= GRADIVO ======================= */
+const SEC=[
+{k:"sun",ico:"☀️",n:"Sunce",col:"#F5B800",t:"Sunce – izvor energije",kw:["Energija za sva živa bića potječe od <b>Sunca</b>.","<b>Kemijska energija</b> pohranjena je u <b>hrani</b>.","Hrana je izvor energije – bez nje živo biće ne preživi."],
+ facts:["<b>Energija</b> koju živa bića koriste <b>potječe od Sunca</b>.","Ta je energija pohranjena u <b>hrani</b> kao <b>kemijska energija</b>.","Zato je <b>hrana izvor energije</b> koja je živim bićima potrebna da bi <b>preživjela</b>."],
+ w:()=>`<div class="pyr"><div style="background:#F5B800;color:#1A2A1C">☀️ Sunčeva (svjetlosna) energija</div><div style="font-size:1.4rem;color:var(--muted)">↓</div><div style="background:#2F7D32">🌿 biljka → hrana (kemijska energija)</div><div style="font-size:1.4rem;color:var(--muted)">↓</div><div style="background:#8A5A2B">🐇 životinje jedu hranu → dobivaju energiju</div></div>`,
+ qs:[{q:"Odakle potječe energija koju koriste živa bića?",a:"od Sunca",o:["od vode","od zraka","iz tla"]},
+  {q:"Kako je energija pohranjena u hrani?",a:"kao kemijska energija",o:["kao svjetlosna energija","kao toplina","kao zvuk"]},
+  {q:"Zašto živim bićima treba hrana?",a:"hrana im je izvor energije da bi preživjela",o:["samo zbog okusa","da bi bila teža","hrana im ne treba"]}]},
+{k:"fot",ico:"🌿",n:"Fotosinteza",col:"#2F7D32",t:"Fotosinteza",kw:["U <b>listu</b>: ugljikov dioksid + voda + Sunčeva energija → <b>glukoza (šećer) + kisik</b>.","<b>Svjetlosna</b> energija pretvara se u <b>kemijsku</b>.","Pokreće sav živi svijet: stvara hranu i kisik za sve."],
+ facts:["Biljka u procesu <b>fotosinteze</b> koristi <b>ugljikov dioksid</b> i <b>vodu</b>.","Uz <b>Sunčevu energiju</b> u <b>listu</b> nastaju <b>šećer glukoza</b> i <b>kisik</b>.","Pritom se <b>svjetlosna energija pretvara u kemijsku energiju</b>.","Vodu biljka upija <b>korijenom</b>, ugljikov dioksid uzima iz <b>zraka</b>, a kisik ispušta u zrak.","<b>Zašto fotosinteza pokreće sav živi svijet?</b> Jer biljke tako stvaraju <b>hranu</b> (i kisik). Tom hranom, izravno ili preko drugih životinja, hrane se sva ostala živa bića."],
+ w:leafWidget,
+ qs:[{t:"sort",q:"Što biljka <b>uzima</b> za fotosintezu, a što <b>nastaje</b>?",items:[["ugljikov dioksid",0],["voda",0],["Sunčeva energija",0],["glukoza (šećer)",1],["kisik",1]],labels:["⬅ uzima","nastaje ➡"]},
+  {q:"Gdje se u biljci odvija fotosinteza?",a:"u listu",o:["u korijenu","u cvijetu","u sjemenci"]},
+  {q:"Koja se energija tijekom fotosinteze pretvara u kemijsku?",a:"svjetlosna (Sunčeva)",o:["toplinska","električna","zvučna"]},
+  {q:"Koji plin biljka ispušta u zrak tijekom fotosinteze?",a:"kisik",o:["ugljikov dioksid","dušik","vodenu paru"]},
+  {t:"self",q:"Zašto je fotosinteza proces koji pokreće sav živi svijet?",model:"Fotosintezom biljke pomoću Sunčeve energije stvaraju hranu (glukozu) i kisik. Svjetlosna energija pretvara se u kemijsku energiju hrane. Tom se hranom hrane potrošači, a energija se dalje prenosi hranidbenim lancem – bez fotosinteze ne bi bilo hrane ni energije za ostala živa bića.",keys:["hran","energij","kisik","sunc|svjetl"]}]},
+{k:"pro",ico:"🌻",n:"Proizvođači",col:"#7CB342",t:"Proizvođači",kw:["Sami <b>proizvode hranu</b> fotosintezom.","<b>Biljke</b> (suncokret) i <b>alge</b> (jadranski klobučić).","Uvijek su na <b>početku</b> hranidbenog lanca."],
+ facts:["Ovisno o načinu prehrane postoje <b>tri skupine</b> organizama: <b>proizvođači, potrošači i razlagači</b>.","<b>Proizvođači</b> mogu sami <b>proizvoditi hranu</b> procesom <b>fotosinteze</b>.","Proizvođači su <b>biljke</b> (npr. <b>suncokret</b>) i <b>alge</b> (npr. <b>jadranski klobučić</b>).","Proizvođači su <b>na početku svakog hranidbenog lanca</b> i imaju <b>najviše energije</b>."],
+ w:()=>`<div class="pyr"><div style="background:#7CB342">🌻 suncokret – biljka</div><div style="background:#2E8B57">🌿 jadranski klobučić – alga</div><div style="background:#558B2F">🌳 drvo · 🌾 trava · 🥬 povrće</div></div>`,
+ qs:[{q:"Kako se hrane proizvođači?",a:"sami proizvode hranu fotosintezom",o:["jedu biljke","jedu druge životinje","razlažu uginula bića"]},
+  {q:"Koji je od ovih organizama <b>proizvođač</b>?",a:"jadranski klobučić (alga)",o:["gljiva","gusjenica","bakterija"]},
+  {q:"Gdje se u hranidbenom lancu nalaze proizvođači?",a:"na početku",o:["na kraju","u sredini","nisu u lancu"]},
+  {t:"sort",q:"Je li to <b>proizvođač</b>?",items:[["🌻 suncokret",0],["🌿 alga",0],["🌳 hrast",0],["🐇 zec",1],["🍄 gljiva",1],["🐛 gusjenica",1]],labels:["✅ proizvođač","❌ nije"]}]},
+{k:"pot",ico:"🐛",n:"Potrošači",col:"#E07A1F",t:"Potrošači",kw:["Ne mogu sami proizvesti hranu – <b>jedu druge</b>.","<b>Biljojedi = I. reda</b>; mesojedi/svejedi = II. reda; grabežljivci = III. reda.","Svejed jede i biljke i životinje (npr. jež)."],
+ facts:["<b>Potrošači</b> ne mogu sami proizvesti hranu, nego se hrane <b>drugim organizmima</b>.","<b>Biljojedi</b> se hrane proizvođačima – oni su <b>potrošači I. reda</b>.","Potrošačima I. reda hrane se <b>mesojedi ili svejedi</b> – to su <b>potrošači II. reda</b>.","Njih jedu <b>grabežljivci</b> – <b>potrošači III. reda</b>, koji su također mesojedi.","<b>Svejed</b> jede i biljnu i životinjsku hranu (npr. jež jede sjemenke, kukce i puževe)."],
+ w:()=>`<div class="pyr"><div style="background:#B23A3A;width:56%">🦈 III. reda – grabežljivac</div><div style="background:#D9622B;width:72%">🐍 II. reda – mesojed / svejed</div><div style="background:#E8A33A;width:88%">🐛 I. reda – biljojed</div><div style="background:#2F7D32;width:100%">🌿 proizvođač</div></div>`,
+ qs:[{q:"Biljojedi su potrošači…",a:"I. reda",o:["II. reda","III. reda","oni su proizvođači"]},
+  {q:"Kako zovemo životinju koja jede i biljke i životinje?",a:"svejed",o:["biljojed","mesojed","proizvođač"]},
+  {q:"Tko su potrošači II. reda?",a:"mesojedi ili svejedi koji jedu biljojede",o:["biljke","biljojedi","gljive i bakterije"]},
+  {q:"Jež jede sjemenke, kukce i puževe. Jež je…",a:"svejed",o:["biljojed","proizvođač","razlagač"]},
+  {t:"sort",q:"Razvrstaj životinje prema prehrani:",items:[["🐇 zec",0],["🐄 krava",0],["🐛 gusjenica",0],["🦊 lisica",1],["🐍 zmija",1],["🦈 morski pas",1],["🦔 jež",2],["🐻 medvjed",2]],labels:["biljojed","mesojed","svejed"]}]},
+{k:"raz",ico:"🍄",n:"Razlagači",col:"#8A5A2B",t:"Razlagači",kw:["<b>Neke gljive i neke bakterije</b>.","Hrane se <b>ostacima uginulih</b> živih bića.","<b>„Čiste” ekosustav</b> od uginulih organizama."],
+ facts:["<b>Razlagači</b> su <b>neke gljive i neke bakterije</b>.","Hrane se <b>razlažući ostatke uginulih živih bića</b> iz okoliša.","Sva živa bića koja nitko nije pojeo na kraju <b>ugibaju</b> i postaju hrana razlagačima.","Razlagači su vrlo važni jer <b>„čiste” ekosustav</b> od ostataka uginulih organizama.","Razlagači su povezani sa <b>svim članovima</b> lanca (kao u bilježnici)."],
+ w:()=>`<div class="pyr"><div style="background:#8A5A2B">🍂 uginula biljka · 🦴 uginula životinja</div><div style="font-size:1.4rem;color:var(--muted)">↓</div><div style="background:#6D4C41">🍄 gljive + 🦠 bakterije razlažu ostatke</div><div style="font-size:1.4rem;color:var(--muted)">↓</div><div style="background:#2F7D32">🧹 ekosustav je „očišćen”</div></div>`,
+ qs:[{q:"Koji su organizmi razlagači?",a:"neke gljive i neke bakterije",o:["sve biljke","biljojedi","grabežljivci"]},
+  {q:"Čime se hrane razlagači?",a:"ostacima uginulih živih bića",o:["Sunčevom svjetlošću","živim biljkama","samo kukcima"]},
+  {q:"Zašto su razlagači važni za ekosustav?",a:"„čiste” ekosustav od ostataka uginulih organizama",o:["proizvode kisik","jedu grabežljivce","stvaraju glukozu"]},
+  {t:"sort",q:"Proizvođač, potrošač ili razlagač?",items:[["🌻 suncokret",0],["🦊 lisica",1],["🍄 gljiva na panju",2],["🦠 bakterije u tlu",2],["🐇 zec",1],["🌿 alga",0]],labels:["proizvođač","potrošač","razlagač"]}]},
+{k:"lan",ico:"🔗",n:"Lanac",col:"#1E88E5",t:"Hranidbeni lanac",kw:["Povezanost u prehrani od <b>proizvođača</b> preko <b>potrošača</b> do <b>razlagača</b>.","<b>Energija se prenosi preko hrane</b>.","<b>Najviše energije</b> ima proizvođač, <b>najmanje</b> zadnji potrošač."],
+ facts:["<b>Povezanost u prehrani</b> od proizvođača preko niza potrošača sve do razlagača zovemo <b>hranidbeni lanac</b>.","Na <b>početku</b> lanca je uvijek <b>proizvođač</b>.","Kroz hranidbeni lanac, od jednog do drugog organizma, <b>energija se prenosi preko hrane</b>.","<b>Najviše energije</b> ima <b>proizvođač</b>, a <b>najmanje</b> potrošač na <b>vrhu</b> lanca.","Primjer iz bilježnice: <b>biljka → gusjenica → gušter → zmija → mungos</b>, a razlagači su povezani sa svima."],
+ w:()=>`<div class="pyr"><div style="background:#7B1FA2;width:50%">🦦 mungos – mesojed – <b>IV. reda</b> · najmanje energije</div><div style="background:#C62828;width:62%">🐍 zmija – mesojed – III. reda</div><div style="background:#EF6C00;width:74%">🦎 gušter – svejed – II. reda</div><div style="background:#F9A825;color:#1A2A1C;width:86%">🐛 gusjenica – biljojed – I. reda</div><div style="background:#2F7D32;width:98%">🌿 biljka – proizvođač · najviše energije</div><div style="background:#8A5A2B;width:98%">🍄🦠 razlagači – povezani sa svima</div></div><p class="sub" style="text-align:center;margin-top:6px">Lanac iz tvoje bilježnice</p>`,
+ qs:[{t:"order",q:"Složi hranidbeni lanac iz bilježnice (od početka):",items:["🌿 biljka","🐛 gusjenica","🦎 gušter","🐍 zmija","🦦 mungos"]},
+  {t:"order",q:"Složi morski hranidbeni lanac (od početka):",items:["🌿 alge","🐟 mala riba","🐠 tuna","🦈 morski pas"]},
+  {q:"Što je uvijek na početku hranidbenog lanca?",a:"proizvođač",o:["biljojed","grabežljivac","razlagač"]},
+  {q:"Kako se energija prenosi kroz hranidbeni lanac?",a:"preko hrane",o:["preko vode","preko zraka","ne prenosi se"]},
+  {q:"Tko u lancu ima <b>najviše</b> energije?",a:"proizvođač",o:["potrošač IV. reda","zmija","mungos"]},
+  {q:"U lancu biljka → gusjenica → gušter → zmija → mungos, <b>zmija</b> je potrošač…",a:"III. reda",o:["I. reda","II. reda","IV. reda"]},
+  {q:"<b>Gusjenica</b> je u tom lancu…",a:"biljojed, potrošač I. reda",o:["mesojed, potrošač II. reda","proizvođač","razlagač"]}]},
+{k:"mre",ico:"🕸️",n:"Mreža",col:"#6A4CC2",t:"Hranidbena mreža",kw:["Više lanaca povezanih <b>zajedničkim članovima</b> = <b>hranidbena mreža</b>.","Isti mesojed može biti na <b>različitim položajima</b>.","Raznolika hrana je <b>prednost</b> – ako nestane jedne, ima drugu."],
+ facts:["Organizmi se gotovo <b>nikad ne hrane samo jednom vrstom hrane</b> (jež jede sjemenke, kukce i puževe).","Zato je svaki organizam član <b>više hranidbenih lanaca</b>.","<b>Više hranidbenih lanaca</b> koje povezuju <b>zajednički članovi</b> zovemo <b>hranidbena mreža</b>.","Isti mesojed može biti na <b>različitim položajima</b>: pojede li <b>biljojeda</b> – potrošač <b>II. reda</b>; pojede li <b>mesojeda</b> – barem <b>III. reda</b>.","<b>Je li prednost imati različitu hranu?</b> Da! Ako jedne vrste hrane nestane ili je bude malo, životinja može jesti drugu i lakše preživi."],
+ w:webWidget,
+ qs:[{q:"Što je hranidbena mreža?",a:"više hranidbenih lanaca povezanih zajedničkim članovima",o:["jedan dugi hranidbeni lanac","skupina proizvođača","mreža koju plete pauk"]},
+  {q:"Lisica pojede <b>zeca</b> (biljojeda). Lisica je tada potrošač…",a:"II. reda",o:["I. reda","III. reda","proizvođač"]},
+  {q:"Sova pojede <b>rovku</b> koja je pojela kukca (rovka je mesojed). Sova je tada barem potrošač…",a:"III. reda",o:["I. reda","II. reda","sova je razlagač"]},
+  {q:"Zašto je svaki organizam član više hranidbenih lanaca?",a:"jer se gotovo nikad ne hrani samo jednom vrstom hrane",o:["jer stalno mijenja stanište","jer je uvijek proizvođač","jer ga nitko ne jede"]},
+  {t:"self",q:"Je li za neku vrstu prednost ili nedostatak imati „na jelovniku” različitu vrstu hrane? Objasni.",model:"To je prednost. Ako jedne vrste hrane nestane ili je bude malo (npr. zbog bolesti ili izlova), životinja može jesti drugu hranu pa lakše preživi. Životinja koja jede samo jednu vrstu hrane ugrožena je ako ta hrana nestane.",keys:["prednost","nestan|malo|nema","drug|preživ"]}]},
+{k:"rav",ico:"⚖️",n:"Ravnoteža",col:"#00897B",t:"Međuovisnost i ravnoteža",kw:["Populacije su povezane <b>hranidbenim odnosima</b>.","Promjena brojnosti jedne populacije mijenja <b>druge</b> (biljke ↔ zečevi ↔ lisice).","Čovjek izlovom <b>narušava ravnotežu</b> – svatko može pridonijeti <b>održivosti</b>."],
+ facts:["<b>Populacije</b> iste životne zajednice međusobno su povezane <b>hranidbenim odnosima</b>.","Zato <b>promjena brojnosti jedne populacije</b> utječe na brojnost <b>drugih</b> populacija.","Više <b>biljaka</b> → zečevi imaju više hrane → <b>više zečeva</b>. Više zečeva → pojedu više biljaka → <b>manje biljaka</b>.","<b>Lisice</b> ovise o broju <b>zečeva</b>, ali i obrnuto.","<b>Čovjek</b> često utječe na brojnost neke populacije, npr. <b>pojačanim izlovom</b>. Tada se mijenjaju i druge populacije i <b>narušava se uravnoteženo stanje</b> u prirodi.","Važno je da svaki pojedinac promisli kako svojim ponašanjem može pridonijeti <b>održivosti ekosustava</b>."],
+ w:balWidget,
+ qs:[{q:"U šumi naraste puno više biljaka. Što će se dogoditi sa zečevima?",a:"bit će ih više jer imaju više hrane",o:["bit će ih manje","ništa se neće promijeniti","postat će mesojedi"]},
+  {q:"Zečeva je jako puno. Što će biti s biljkama?",a:"bit će ih manje jer ih zečevi pojedu",o:["bit će ih više","neće se promijeniti","postat će razlagači"]},
+  {q:"Lovci izlove gotovo sve lisice. Što će se najprije dogoditi sa zečevima?",a:"bit će ih više",o:["bit će ih manje","nestat će","neće se promijeniti"]},
+  {q:"Zbog bolesti nestane većina zečeva. Što će biti s lisicama?",a:"bit će ih manje jer nemaju dovoljno hrane",o:["bit će ih više","počet će jesti travu","ništa"]},
+  {q:"Zašto je pojačani izlov neke vrste opasan za ekosustav?",a:"mijenja brojnost drugih populacija i narušava ravnotežu",o:["nije opasan","povećava fotosintezu","stvara nove proizvođače"]},
+  {q:"Što znači da su populacije <b>međuovisne</b>?",a:"brojnost jedne ovisi o brojnosti drugih",o:["žive na različitim kontinentima","nikad se ne susreću","sve jedu istu hranu"]}]}
+];
+const FINAL={ico:"🏆",n:"Test za 5"};
+
+/* ======================= STANJE / GLAS ======================= */
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem("pri6en-"+k));localStorage.setItem("pri6en-"+k,JSON.stringify(v))}catch(e){return null}};
+let got=LS("got")||[], fresh=null;
+const $=id=>document.getElementById(id), view=$("view");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const plain=s=>String(s).replace(/<[^>]+>/g,"").replace(/→/g,", pa ").replace(/[↓⬅➡]/g,"");
+const TTS="speechSynthesis" in window;let voices=[];const lv=()=>{if(TTS)voices=speechSynthesis.getVoices()};if(TTS){lv();speechSynthesis.onvoiceschanged=lv}
+function say(t){if(!TTS)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));const v=voices.find(v=>v.lang.toLowerCase().startsWith("hr"))||voices.find(v=>/^(sr|bs)/i.test(v.lang));if(v)u.voice=v;u.lang="hr-HR";u.rate=.95;speechSynthesis.speak(u)}
+const stop=()=>{if(TTS)speechSynthesis.cancel()};
+const spk=(id)=>`<button class="ic" id="${id}" aria-label="Pročitaj naglas">🔊</button>`;
+let AC=null;function tone(f,d,t="sine"){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const ding=()=>{tone(784,.14);setTimeout(()=>tone(1175,.25),110)},bump=()=>tone(170,.25,"square");
+
+/* ======================= MENTALNA MAPA ======================= */
+function drawMap(){
+ const cx=180,cy=176,R=128,n=SEC.length;let s="";
+ const pos=SEC.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ SEC.forEach((S,i)=>{const [x,y]=pos[i],on=got.includes(S.k);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${on?S.col:"#9AA89A"}" stroke-width="${on?6:2}" stroke-dasharray="${on?"":"5 6"}" stroke-linecap="round" opacity="${on?1:.5}"/>`});
+ const fin=got.includes("fin");
+ s+=`<g class="nd" data-k="center"><circle cx="${cx}" cy="${cy}" r="52" fill="${fin?"#F5B800":"var(--card)"}" stroke="#F5B800" stroke-width="5"/><text x="${cx}" y="${cy-12}" text-anchor="middle" font-size="24">${fin?"🏆":"⚡"}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${fin?"#1A2A1C":"var(--ink)"}">ENERGIJA</text><text x="${cx}" y="${cy+27}" text-anchor="middle" font-size="9.5" fill="${fin?"#1A2A1C":"var(--muted)"}">u ekosustavu</text></g>`;
+ SEC.forEach((S,i)=>{const [x,y]=pos[i],on=got.includes(S.k),ly=y>cy+40?y+46:y-38,cls=fresh===S.k?"pop":"";
+  s+=`<g class="nd" data-k="${S.k}" role="button" aria-label="${S.n}"><g class="${cls}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="28" fill="${on?S.col:"var(--chip)"}" stroke="${on?"#fff":"#9AA89A"}" stroke-width="3"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="${on?26:18}" fill="var(--muted)">${on?S.ico:i+1}</text></g>
+  <text x="${x}" y="${ly}" text-anchor="middle" font-size="13" font-weight="800" fill="${on?S.col:"var(--muted)"}">${S.n}</text></g>`});
+ $("map").innerHTML=s; fresh=null;
+ $("map").querySelectorAll(".nd").forEach(g=>g.onclick=()=>showKw(g.dataset.k));
+}
+function showKw(k){
+ const box=$("kw");
+ if(k==="center"){box.innerHTML=`<div class="kw"><b>Energija – temelj održivosti prirode.</b> Grane: ${got.filter(x=>x!=="fin").length} / ${SEC.length}. ${got.includes("fin")?"🏆 Test za 5 riješen!":"Na kraju riješi <b>Test za 5</b> i u sredinu dolazi pehar."}</div>`;return}
+ const S=SEC.find(s=>s.k===k);
+ box.innerHTML=got.includes(k)?`<div class="kw" style="border-left:6px solid ${S.col}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="color:${S.col}">${S.ico} ${S.t}</b>${spk("kwS")}</div><ul style="margin:6px 0 0;padding-left:20px">${S.kw.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+  :`<div class="kw">🔒 <b>${S.n}</b> – riješi taj dio i grana se pojavi na mapi.</div>`;
+ const b=$("kwS");if(b)b.onclick=()=>say(S.t+". "+S.kw.join(" "));
+}
+
+/* ======================= POČETNA ======================= */
+function home(){
+ stop();drawMap();
+ const all=SEC.every(S=>got.includes(S.k));
+ view.innerHTML=`<section class="card"><h2>Dijelovi gradiva</h2><p class="sub" style="margin-bottom:10px">Kreni redom. Dodirni ikonu na mapi da ponoviš ključne riječi.</p><div class="secs">
+ ${SEC.map((S,i)=>`<button class="sec ${got.includes(S.k)?"done":""}" data-i="${i}"><span class="ico" style="${got.includes(S.k)?`background:${S.col}`:""}">${got.includes(S.k)?S.ico:i+1}</span><span><span class="t">${S.t}</span><span class="d">${S.qs.length} pitanja · ${got.includes(S.k)?"✓ grana na mapi":"osvoji ikonu "+S.ico}</span></span></button>`).join("")}
+ <button class="sec ${got.includes("fin")?"done":""}" data-i="fin"><span class="ico" style="background:#F5B800">🏆</span><span><span class="t">Test za 5</span><span class="d">15 pitanja iz svega, kao pravi test${all?"":" · najbolje kad složiš cijelu mapu"}</span></span></button></div></section>
+ <details class="card par"><summary>Odgovori na pitanja iz udžbenika (za roditelja)</summary>
+ <p><b>Zašto je fotosinteza proces koji pokreće sav živi svijet?</b> Fotosintezom biljke pomoću Sunčeve energije stvaraju hranu (glukozu) i kisik; svjetlosna energija pretvara se u kemijsku. Tom se hranom hrane potrošači, a energija se prenosi hranidbenim lancem.</p>
+ <p><b>Je li prednost imati različitu hranu?</b> Prednost – ako jedne hrane nestane, životinja jede drugu i lakše preživi.</p>
+ <p><b>Lanac iz bilježnice:</b> biljka (proizvođač) → gusjenica (biljojed, I. reda) → gušter (svejed, II. reda) → zmija (mesojed, III. reda) → mungos (mesojed, IV. reda); razlagači povezani sa svima. Najviše energije ima proizvođač, najmanje potrošač IV. reda.</p>
+ <p class="sub">Napredak se pamti na ovom uređaju. <button class="tg" id="reset">Obriši mapu i kreni ispočetka</button></p></details>`;
+ view.querySelectorAll(".sec").forEach(b=>b.onclick=()=>b.dataset.i==="fin"?quiz("fin"):intro(+b.dataset.i));
+ $("reset").onclick=()=>{got=[];LS("got",got);$("kw").innerHTML="";home()};
+}
+
+/* ======================= LEKCIJA ======================= */
+function intro(i){
+ const S=SEC[i];stop();
+ view.innerHTML=`<section class="card" style="border-top:6px solid ${S.col}"><p class="sub">Dio ${i+1} od ${SEC.length} · ikona ${S.ico}</p><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${S.t}</h2>${spk("sA")}</div>
+ <ul class="facts">${S.facts.map((f,j)=>`<li><span>${f}</span><button class="ic fsp" data-j="${j}" aria-label="Pročitaj">🔊</button></li>`).join("")}</ul>
+ <div class="wid" id="wid"></div>
+ <div class="row"><button class="btn" id="go">Na pitanja → osvoji ${S.ico}</button><button class="btn ghost" id="back">Natrag</button></div></section>`;
+ $("sA").onclick=()=>say(S.t+". "+S.facts.join(" "));
+ view.querySelectorAll(".fsp").forEach(b=>b.onclick=()=>say(S.facts[+b.dataset.j]));
+ $("wid").innerHTML=S.w();
+ $("go").onclick=()=>quiz(i);$("back").onclick=home;
+ scrollTo({top:$("view").offsetTop-10});
+}
+/* --- fotosinteza --- */
+function leafWidget(){
+ setTimeout(()=>{const box=$("lw");if(!box)return;let n=0;
+  box.querySelectorAll(".ing").forEach(b=>b.onclick=()=>{if(b.classList.contains("in"))return;b.classList.add("in");n++;ding();
+   $("lst").textContent=n<3?`U listu: ${n} od 3 sastojka`:"Fotosinteza! ✨";
+   if(n===3){box.querySelectorAll(".out").forEach((o,j)=>setTimeout(()=>{o.classList.add("on");o.textContent=o.dataset.t;ding()},300+j*500));say("Ugljikov dioksid, voda i Sunčeva energija u listu daju glukozu i kisik.")}})},0);
+ return `<div id="lw"><p class="sub" style="margin:0 0 8px">👆 Dodirni sva tri sastojka da ih pošalješ u list:</p><div class="leaf"><div class="ingr"><button class="ing">💨 ugljikov dioksid</button><button class="ing">💧 voda</button><button class="ing">☀️ Sunčeva energija</button></div>
+ <div style="text-align:center"><svg class="leafimg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 Q92 30 82 66 Q70 94 50 94 Q30 94 18 66 Q8 30 50 8Z" fill="#7CB342" stroke="#2F7D32" stroke-width="3"/><path d="M50 14 L50 92 M50 40 L30 30 M50 52 L72 40 M50 66 L30 58 M50 76 L70 68" stroke="#2F7D32" stroke-width="2" fill="none"/></svg><div id="lst" class="sub" style="font-size:.85rem">LIST</div></div>
+ <div class="outs"><div class="out" data-t="🍬 šećer glukoza">?</div><div class="out" data-t="🫧 kisik">?</div></div></div></div>`;
+}
+/* --- mreža --- */
+function webWidget(){
+ const A={trava:[90,250,"🌾","trava",[]],sjem:[230,250,"🌰","sjemenke",[]],kuk:[40,160,"🐞","kukac",["trava"]],puz:[160,160,"🐌","puž",["trava"]],zec:[290,160,"🐇","zec",["trava"]],rov:[40,80,"🐭","rovka",["kuk"]],jez:[170,110,"🦔","jež",["sjem","kuk","puz"]],lis:[290,40,"🦊","lisica",["zec","jez","rov"]],sov:[40,0,"🦉","sova",["rov"]]};
+ setTimeout(()=>{const svg=$("websvg");if(!svg)return;
+  const draw=sel=>{let s="";Object.entries(A).forEach(([k,[x,y,,, eats]])=>eats.forEach(e=>{const [x2,y2]=A[e].slice(0,2);const hot=sel&&(k===sel);s+=`<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" stroke="${hot?"#E07A1F":"#9AA89A"}" stroke-width="${hot?4:1.8}" marker-end="url(#ah${hot?"h":""})" opacity="${sel&&!hot?.35:1}"/>`}));
+   Object.entries(A).forEach(([k,[x,y,e,n]])=>{s+=`<g class="an" data-k="${k}"><circle cx="${x}" cy="${y}" r="20" fill="${k===sel?"#FFF0B3":"var(--card)"}" stroke="${k===sel?"#E07A1F":"#9AA89A"}" stroke-width="2.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19">${e}</text><text x="${x}" y="${y+34}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${n}</text></g>`});
+   svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9AA89A"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="15" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E07A1F"/></marker></defs>`+s;
+   svg.querySelectorAll(".an").forEach(g=>g.onclick=()=>{const k=g.dataset.k,a=A[k];draw(k);const t=a[4].length?`${a[3]} jede: ${a[4].map(e=>A[e][3]).join(", ")}.`:`${a[3]} – proizvođač, ne jede druge.`;$("webt").textContent=t;say(t)})};
+  draw(null)},0);
+ return `<div class="web"><p class="sub" style="margin:0 0 6px">👆 Dodirni životinju i vidi što jede (strelica pokazuje <b>tko koga jede</b>). Jež i lisica su u više lanaca!</p><svg id="websvg" viewBox="0 -30 340 330" style="color:var(--ink)" role="img" aria-label="Hranidbena mreža"></svg><p class="mmsg" id="webt"></p></div>`;
+}
+/* --- ravnoteža --- */
+function balWidget(){
+ const SC=[["🌱 Naraste puno više biljaka",["↑","↑","↑"],"Više biljaka → zečevi imaju više hrane → više zečeva → lisice imaju više hrane → više lisica."],
+  ["🔫 Čovjek izlovi lisice",["↓","↑","↓"],"Manje lisica → zečeve nitko ne lovi → više zečeva → pojedu više biljaka → manje biljaka."],
+  ["🦠 Bolest uništi zečeve",["↑","↓","↓"],"Manje zečeva → biljke nitko ne jede → više biljaka; lisice nemaju hrane → manje lisica."],
+  ["🏗️ Čovjek posiječe šumu",["↓","↓","↓"],"Manje biljaka → manje hrane za zečeve → manje zečeva → manje lisica. Ravnoteža je narušena!"]];
+ setTimeout(()=>{const box=$("bal");if(!box)return;box.querySelectorAll(".tg").forEach((b,i)=>b.onclick=()=>{box.querySelectorAll(".tg").forEach(x=>x.setAttribute("aria-pressed",x===b));const [,ar,ex]=SC[i];box.querySelectorAll(".ar").forEach((el,j)=>{el.textContent=ar[j];el.className="ar "+(ar[j]==="↑"?"up":"dn")});$("balt").textContent=ex;say(ex)})},0);
+ return `<div id="bal"><p class="sub" style="margin:0 0 6px">👆 Što ako…? Odaberi događaj i vidi kako se mijenja brojnost:</p><div class="row">${SC.map(s=>`<button class="tg" aria-pressed="false">${s[0]}</button>`).join("")}</div>
+ <div class="sc"><div class="pop3"><div class="e">🌿</div>biljke<div class="ar"></div></div><div class="pop3"><div class="e">🐇</div>zečevi<div class="ar"></div></div><div class="pop3"><div class="e">🦊</div>lisice<div class="ar"></div></div></div><p class="mmsg" id="balt" style="font-weight:400"></p></div>`;
+}
+
+/* ======================= PITANJA ======================= */
+let Q=null;
+function quiz(i){
+ let qs;
+ if(i==="fin"){const pool=SEC.flatMap(S=>S.qs.filter(q=>!q.t));qs=shuffle(pool).slice(0,13);qs.push(SEC[5].qs[0],SEC[1].qs.find(q=>q.t==="self"));}
+ else qs=SEC[i].qs.slice();
+ Q={i,queue:(i==="fin"?qs:shuffle(qs)).map(q=>({q,first:true})),total:qs.length,done:0,first:0};
+ view.innerHTML=`<section class="card" style="border-top:6px solid ${i==="fin"?"#F5B800":SEC[i].col}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${i==="fin"?"🏆 Test za 5":SEC[i].ico+" "+SEC[i].t}</h2><button class="btn ghost small" id="back">✕ Izbornik</button></div><p class="sub">Ako pogriješiš, pitanje se vraća na kraju.</p><div id="qz"></div></section>`;
+ $("back").onclick=home;ask();scrollTo({top:$("view").offsetTop-10});
+}
+function ask(){
+ stop();const box=$("qz");if(!Q.queue.length)return finish();
+ const it=Q.queue[0],q=it.q,t=q.t||"mc";let body="";
+ if(t==="mc")body=`<div class="ans">${shuffle([q.a,...q.o]).map(o=>`<button class="a" data-v="${o.replace(/"/g,"&quot;")}">${o}</button>`).join("")}</div>`;
+ if(t==="sort")body=`<div>${shuffle(q.items.map((_,k)=>k)).map(k=>`<div class="srow" id="sr${k}"><span>${q.items[k][0]}</span>${q.labels.map((l,v)=>`<button class="sb" data-k="${k}" data-v="${v}">${l}</button>`).join("")}</div>`).join("")}</div><p class="mmsg" id="smsg"></p>`;
+ if(t==="order")body=`<div class="chain" id="chain"><span class="sub">Dodiruj redom ↓</span></div><div class="ord">${shuffle(q.items.map((_,k)=>k)).map(k=>`<button class="ob" data-k="${k}">${q.items[k]}</button>`).join("")}</div><p class="mmsg" id="omsg"></p>`;
+ if(t==="self")body=`<textarea class="wr" id="wr" placeholder="Napiši svoj odgovor…" aria-label="Tvoj odgovor"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="show">Provjeri</button></div><div id="selfbox"></div>`;
+ box.innerHTML=`<div class="top"><span>Pitanje ${Q.done+1} / ${Q.total}</span><span>iz prve: ${Q.first}</span></div><div class="prog"><i style="width:${Q.done/Q.total*100}%"></i></div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><p class="q">${q.q}</p>${spk("qs")}</div>${body}<div id="fb"></div>`;
+ $("qs").onclick=()=>say(q.q+(t==="mc"?". Ponuđeno: "+[...box.querySelectorAll(".a")].map(b=>b.textContent).join(", "):""));
+ if(t==="mc")box.querySelectorAll(".a").forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;box.querySelectorAll(".a").forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");result(ok,q.a)});
+ if(t==="sort"){let left=q.items.length,err=0;const m=$("smsg");box.querySelectorAll(".sb").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,v=q.items[k][1],row=$("sr"+k);
+  if(+b.dataset.v===v){row.classList.add("ok");row.querySelectorAll(".sb").forEach(x=>{x.disabled=true;if(+x.dataset.v===v)x.classList.add("pick")});ding();left--;m.style.color="var(--good)";m.textContent=left?"Točno!":"Sve razvrstano! 🎉";if(!left)result(err===0,"",true)}
+  else{err++;bump();m.style.color="var(--bad)";m.textContent=`Ne – ${q.items[k][0].replace(/^\S+\s/,"")} je ${q.labels[v].replace(/^[^a-zA-ZčćšžđČĆŠŽĐ]+/,"")}.`}})}
+ if(t==="order"){let pos=0,err=0;const ch=$("chain"),m=$("omsg");box.querySelectorAll(".ob").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(k===pos){if(pos===0)ch.innerHTML="";ch.insertAdjacentHTML("beforeend",`${pos?'<span aria-hidden="true">→</span>':""}<span class="lk">${q.items[k]}</span>`);b.disabled=true;pos++;ding();m.textContent="";if(pos===q.items.length){m.style.color="var(--good)";m.textContent="Lanac je složen! 🎉";result(err===0,"",true)}}
+  else{err++;bump();m.style.color="var(--bad)";m.textContent=pos===0?"Lanac uvijek počinje proizvođačem!":`Ne još. Tko jede ${q.items[pos-1].replace(/^\S+\s/,"")}?`}})}
+ if(t==="self")$("show").onclick=()=>{const v=$("wr").value.toLowerCase(),hit=q.keys.filter(k=>new RegExp(k).test(v)).length;$("wr").disabled=true;$("show").remove();
+  $("selfbox").innerHTML=`<div class="model"><b>Odgovor za peticu:</b> ${q.model}</div>${v.trim()?`<p class="sub">U tvom odgovoru ima ${hit} od ${q.keys.length} važnih dijelova.</p>`:""}<div class="row" style="margin-top:8px" id="selfb"><button class="btn" id="y">✔ Znao sam</button><button class="btn ghost" id="n">↺ Moram ponoviti</button></div>`;
+  say(q.model);$("y").onclick=()=>result(true,"",true);$("n").onclick=()=>result(false,"",true)};
+}
+const PRAISE=["Bravo!","Točno!","Super!","Odlično!","Tako je!"];
+function result(ok,right,quiet){
+ const it=Q.queue.shift();if(ok){Q.done++;if(it.first)Q.first++;ding()}else{it.first=false;Q.queue.push(it);bump()}
+ const sb=$("selfb");if(sb)sb.remove();
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?PRAISE[Math.random()*PRAISE.length|0]+" ✅":quiet?"Bilo je grešaka – ponovit ćemo na kraju.":"Ne baš. Točno je: "+right}</b>${ok?"":`<p class="sub" style="margin:4px 0 0">Ovo pitanje vratit će ti se na kraju.</p>`}</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">${Q.queue.length?"Dalje →":"Po ikonu! 🎁"}</button></div>`;
+ const n=$("nx");n.onclick=ask;n.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function finish(){
+ const fin=Q.i==="fin",S=fin?{k:"fin",ico:"🏆",t:"Test za 5",kw:[]}:SEC[Q.i],isNew=!got.includes(S.k);
+ if(isNew){got.push(S.k);LS("got",got);fresh=S.k}
+ drawMap();showKw(fin?"center":S.k);
+ const pct=Q.first/Q.total,grade=pct>=.9?5:pct>=.75?4:pct>=.6?3:pct>=.45?2:1;
+ $("qz").innerHTML=`<div class="done"><div class="big">${S.ico}</div><h2>${isNew?(fin?"Pehar je u sredini mape!":"Nova grana na tvojoj mapi!"):"Opet riješeno!"}</h2>
+ <p>Iz prve točno: <b>${Q.first} / ${Q.total}</b> ${"⭐".repeat(Math.max(1,Math.round(pct*3)))}</p>${fin?`<p style="font-size:1.3rem">Procjena ocjene: <b>${grade}</b> ${grade===5?"🎉 Spreman si za peticu!":"– ponovi dijelove u kojima si griješio, pa probaj opet."}</p>`:""}
+ <p class="sub">Pogledaj mapu gore – dodirni novu ikonu i ponovi ključne riječi. Onda kratka pauza i vode. 💧</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="mn">Na mapu i dalje</button><button class="btn ghost" id="ag">Ponovi ovaj dio</button></div></div>`;
+ $("mn").onclick=()=>{home();scrollTo({top:0,behavior:"smooth"})};$("ag").onclick=()=>quiz(Q.i);
+ scrollTo({top:0,behavior:"smooth"});confetti();
+}
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:9";document.body.appendChild(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext("2d");
+ const cols=["#F5B800","#2F7D32","#7CB342","#E07A1F","#1E88E5","#8A5A2B"],P=Array.from({length:100},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,c:cols[Math.random()*6|0],a:Math.random()*6}));
+ let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-5,-3,10,6);x.restore()});if(++t<140)requestAnimationFrame(f);else c.remove()})();
+}
+home();
+}
+</script>
+</body>
+</html>
