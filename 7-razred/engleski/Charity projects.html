@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charity projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+/* VOICE: friendly tutor, calm, short steps
+   IDEA: a class notebook page with three friends' stories and a charity box that fills up
+   PICTURE: the three story cards, each sentence tappable (listen, translate, repeat)
+   COLOUR+TYPE: deep teal + textbook orange on white; Lexend for easy reading
+   LAYOUT: tabs on top, one task at a time, big targets */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F4F7F7,#0E1A1C);--card:light-dark(#FFFFFF,#16272A);--ink:light-dark(#14262A,#E7F0F1);--muted:light-dark(#566A6E,#9DB2B5);
+ --line:light-dark(#D5E0E1,#2B4246);--teal:light-dark(#0F5257,#5CC3C9);--teal-ink:light-dark(#FFFFFF,#08201F);--org:light-dark(#D9621C,#F59A5C);
+ --chip:light-dark(#E7EFEF,#1E3539);--good:light-dark(#1E7F4A,#6ED39A);--good-bg:light-dark(#E2F4EA,#16352A);--bad:light-dark(#B83A26,#F28B78);--bad-bg:light-dark(#FBE6E2,#3B1D18);
+ --hl:light-dark(#FFE8A3,#5A4A12);--E:#D9621C;--L:#2F6FD1;--C:#2E9D5B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(16px,3vw) 60px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:6px 0 4px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.btn{background:var(--teal);color:var(--teal-ink);border:0;border-radius:14px;padding:10px 18px;font-weight:600;min-height:48px}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.small{min-height:42px;padding:6px 12px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.box{display:flex;gap:14px;align-items:center;background:var(--teal);color:var(--teal-ink);border-radius:18px;padding:12px 16px;margin:12px 0}
+.box h3{margin:0;font-size:1rem}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.slot{width:46px;height:46px;border-radius:12px;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;font-size:1.5rem}
+.slot.on{background:#fff;border:2px solid #fff;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tab{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px}
+.tab[aria-selected=true]{background:var(--org);border-color:var(--org);color:#fff}
+.tab .ok{color:var(--good)}
+.tab[aria-selected=true] .ok{color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tg{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;min-height:44px;font-size:.95rem}
+.tg[aria-pressed=true]{border-color:var(--teal);background:var(--chip);font-weight:600}
+</style>
+<header>
+ <p class="sub">Engleski, 7. razred · vježba za ispit</p>
+ <h1>Charity projects</h1>
+ <p class="sub">Molly's friends Emily, Luke and Chloe write about how they helped. Slušaj, čitaj, ponavljaj – a kad ne razumiješ, zatraži prijevod.</p>
+</header>
+<div class="box"><div><h3>Kutija dobrih djela · <span id="bcount">0</span>/7</h3><div class="slots" id="slots"></div></div></div>
+<div class="card" style="padding:10px 14px"><div class="opts" style="margin:0">
+ <button class="tg" id="tAll" aria-pressed="false">Prijevod uvijek uključen</button>
+ <button class="tg" id="tSlow" aria-pressed="false">🐢 Sporije čitanje</button>
+</div><p class="sub" id="vnote" hidden style="margin-top:6px;font-size:.9rem">Ovaj uređaj nema engleski ili hrvatski glas za čitanje naglas. Tekst i prijevodi svejedno rade.</p></div>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main id="view"></main>
+
+<style>
+.story{border-left:6px solid var(--who);}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--who);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;flex:none}
+.sen{border-radius:12px;padding:6px 8px;margin:2px -8px}
+.sen.cur{background:var(--hl)}
+.sen.found{background:var(--hl);outline:2px solid var(--org)}
+.st{display:flex;gap:6px;align-items:flex-start}
+.st .tx{flex:1;font-size:1.12rem}
+.ctl{display:flex;gap:4px;flex:none}
+.ic{width:42px;height:42px;border-radius:12px;border:0;background:var(--chip);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.ic.on{background:var(--teal);color:var(--teal-ink)}
+.w{background:none;border:0;padding:0 1px;border-radius:5px;font-size:inherit;line-height:inherit;text-decoration:underline dotted var(--muted);text-underline-offset:4px}
+.w:hover,.w.on{background:var(--hl)}
+.hr{color:var(--teal);font-style:italic;margin:4px 0 2px;font-size:1rem}
+.pop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--chip);border-radius:12px;padding:8px 12px;margin:6px 0}
+.pop b{font-size:1.1rem}
+.rep{background:var(--good-bg);border-radius:14px;padding:12px;margin-top:10px}
+</style>
+
+<style>
+.q{font-size:1.15rem;font-weight:600;margin:0}
+.qhr{color:var(--teal);font-style:italic;margin:4px 0 0}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.a{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:54px;font-size:1.08rem;font-weight:600}
+.a:hover{border-color:var(--teal)}
+.a.right{background:var(--good-bg);border-color:var(--good)}
+.a.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.a:disabled{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px}
+.fb.ok{background:var(--good-bg)}.fb.no{background:var(--bad-bg)}
+.quote{border-left:4px solid var(--org);padding:4px 10px;margin:8px 0 0;font-size:1.02rem}
+.prog{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:var(--org);border-radius:99px;transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.95rem}
+.fill{font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(220px,100%);min-height:48px}
+.done{text-align:center}
+.big{font-size:4rem;line-height:1;margin:6px 0}
+</style>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.vc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 8px;min-height:92px;display:grid;place-items:center;text-align:center;gap:2px}
+.vc b{font-size:1.15rem}
+.vc span{color:var(--teal);font-style:italic}
+.vc.known{border-color:var(--good);background:var(--good-bg)}
+.vtab{width:100%;border-collapse:collapse;font-size:1.02rem}
+.vtab td,.vtab th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.vtab th{color:var(--muted);font-weight:600;font-size:.9rem}
+.vtab button{border:0;background:var(--chip);border-radius:8px;min-width:36px;min-height:36px}
+</style>
+</div>
+<script>
+{
+/* ============ PODACI ============ */
+const STORIES=[
+ {k:"E",name:"Emily",col:"var(--E)",badge:"🎭",bn:"Kostimi za predstavu",s:[
+  ["Our English teacher wanted to organise a school play.","Naša učiteljica engleskog htjela je organizirati školsku predstavu."],
+  ["We wanted to help our school team.","Htjeli smo pomoći našoj školskoj ekipi."],
+  ["The team wanted to go to America.","Ekipa je htjela otići u Ameriku."],
+  ["We needed costumes for the school play.","Trebali su nam kostimi za školsku predstavu."],
+  ["My mum and I helped.","Moja mama i ja smo pomogle."],
+  ["We made costumes for the actors.","Napravile smo kostime za glumce."],
+  ["It took us a week to make the costumes.","Trebalo nam je tjedan dana da napravimo kostime."],
+  ["The play was great, and we helped our school team.","Predstava je bila super i pomogli smo našoj školskoj ekipi."],
+  ["They went to America.","Otišli su u Ameriku."]]},
+ {k:"L",name:"Luke",col:"var(--L)",badge:"🤖",bn:"Roboti za djecu",s:[
+  ["I have always loved playing PC games about robots.","Oduvijek volim igrati računalne igrice o robotima."],
+  ["I am also in our robotics team.","Također sam u našoj ekipi za robotiku."],
+  ["Last year, our school didn't have any toys for the younger students.","Prošle godine naša škola nije imala nikakvih igračaka za mlađe učenike."],
+  ["My friends and I made lots of small robots for the children.","Moji prijatelji i ja napravili smo puno malih robota za djecu."],
+  ["They were really happy.","Bili su jako sretni."],
+  ["We made many teddy bear and doll robots.","Napravili smo mnogo robota medvjedića i robota lutaka."],
+  ["All the children wanted to play with them.","Sva djeca htjela su se igrati s njima."]]},
+ {k:"C",name:"Chloe",col:"var(--C)",badge:"🏆",bn:"Sportsko natjecanje",s:[
+  ["My friend's parents lost their jobs and had to leave their apartment.","Roditelji moje prijateljice ostali su bez posla i morali su napustiti svoj stan."],
+  ["My athletics team helped me organise a school competition.","Moja atletska ekipa pomogla mi je organizirati školsko natjecanje."],
+  ["There were many sports activities, such as football, hurling and cycling.","Bilo je mnogo sportskih aktivnosti, kao što su nogomet, hurling (irski sport s palicom i lopticom) i biciklizam."],
+  ["Many people came.","Došlo je mnogo ljudi."],
+  ["We collected a lot of money and helped my friend's family.","Skupili smo puno novca i pomogli obitelji moje prijateljice."],
+  ["They stayed in their apartment.","Ostali su u svom stanu."]]}
+];
+const GL={our:"naš",english:"engleski",teacher:"učitelj / učiteljica",wanted:"htio je / htjeli su (want = htjeti)",to:"(ispred glagola) da; u, do",organise:"organizirati",school:"škola / školski",play:"predstava (ovdje); igrati se",we:"mi",help:"pomoći",helped:"pomogao / pomogli (help)",team:"ekipa, tim",the:"(član, ne prevodi se)",go:"ići, otići",america:"Amerika",needed:"trebao je / trebali su (need)",costumes:"kostimi",for:"za",my:"moj / moja",mum:"mama",and:"i",i:"ja",made:"napravio / napravili (make – made)",make:"napraviti",actors:"glumci",it:"to (ono)",took:"trebalo je (take – took)",us:"nama, nas",a:"jedan, neki",week:"tjedan",was:"bio je / bila je (be – was)",great:"super, odličan",they:"oni",went:"otišli su (go – went)",have:"imati",always:"uvijek",loved:"volio (love)",playing:"igranje, igrati",pc:"računalo (PC)",games:"igre, igrice",about:"o",robots:"roboti",am:"jesam (I am = ja sam)",also:"također",in:"u",robotics:"robotika",last:"prošli",year:"godina","didn't":"nije (did not)",any:"nikakav, ikakav",toys:"igračke",younger:"mlađi",students:"učenici",friends:"prijatelji",lots:"puno (lots of)",of:"od (lots of = puno)",small:"mali",children:"djeca",were:"bili su (be – were)",really:"stvarno, jako",happy:"sretan, sretni",many:"mnogo",teddy:"medvjedić (teddy bear)",bear:"medvjed",doll:"lutka",all:"svi, sva",with:"s, sa",them:"njima, njih","friend's":"prijateljev / prijateljičin",friend:"prijatelj / prijateljica",parents:"roditelji",lost:"izgubili su (lose – lost)",their:"njihov",jobs:"poslovi",had:"morali su (had to); imali su",leave:"napustiti, otići iz",apartment:"stan",athletics:"atletika",me:"mene, meni",competition:"natjecanje",there:"tamo (there were = bilo je)",sports:"sportski",activities:"aktivnosti",such:"takav (such as = kao što su)",as:"kao",football:"nogomet",hurling:"hurling – irski sport s palicom i lopticom",cycling:"biciklizam",people:"ljudi",came:"došli su (come – came)",collected:"skupili su (collect)",lot:"puno (a lot of)",money:"novac",family:"obitelj",stayed:"ostali su (stay)"};
+const TFQ=[
+ {q:"It took Emily three weeks to make the costumes.",hr:"Emily je trebalo tri tjedna da napravi kostime.",a:false,ref:[0,6],why:"Trebalo im je <b>tjedan dana</b> (a week), ne tri tjedna."},
+ {q:"The school team went to America.",hr:"Školska ekipa otišla je u Ameriku.",a:true,ref:[0,8],why:"Na kraju Emily piše: „They went to America.”"},
+ {q:"Luke has always loved reading books.",hr:"Luke je oduvijek volio čitati knjige.",a:false,ref:[1,0],why:"Luke voli igrati <b>računalne igrice o robotima</b>, ne čitati knjige."},
+ {q:"Luke made teddy bear and doll robots.",hr:"Luke je napravio robote medvjediće i robote lutke.",a:true,ref:[1,5],why:"„We made many teddy bear and doll robots.”"},
+ {q:"Chloe helped her friend.",hr:"Chloe je pomogla svojoj prijateljici.",a:true,ref:[2,4],why:"Skupili su novac i pomogli obitelji njezine prijateljice."},
+ {q:"They played basketball at the school competition.",hr:"Na školskom natjecanju igrali su košarku.",a:false,ref:[2,2],why:"Igrali su <b>nogomet, hurling i biciklizam</b> – košarke nije bilo."}];
+const WHO=[
+ {q:"I made costumes.",hr:"Napravila sam kostime.",a:"E",ref:[0,5]},
+ {q:"I love our school robotics team.",hr:"Volim našu školsku ekipu za robotiku.",a:"L",ref:[1,1]},
+ {q:"The children were happy.",hr:"Djeca su bila sretna.",a:"L",ref:[1,4]},
+ {q:"My friend's parents lost their jobs.",hr:"Roditelji moje prijateljice ostali su bez posla.",a:"C",ref:[2,0]},
+ {q:"My athletics team helped me organise the competition.",hr:"Moja atletska ekipa pomogla mi je organizirati natjecanje.",a:"C",ref:[2,1]}];
+const VOC=[["school play","školska predstava"],["costumes","kostimi"],["actors","glumci"],["team","ekipa, tim"],["robotics team","ekipa za robotiku"],["toys","igračke"],["younger students","mlađi učenici"],["teddy bear","medvjedić"],["doll","lutka"],["parents","roditelji"],["lose a job","ostati bez posla"],["apartment","stan"],["athletics","atletika"],["competition","natjecanje"],["cycling","biciklizam"],["collect money","skupljati novac"],["charity","dobrotvorni rad"],["organise","organizirati"],["a week","tjedan dana"],["happy","sretan"]];
+const VERBS=[["want","wanted","htjeti"],["help","helped","pomoći"],["need","needed","trebati"],["love","loved","voljeti"],["collect","collected","skupiti"],["stay","stayed","ostati"],["make","made","napraviti"],["take","took","uzeti; trajati"],["go","went","ići"],["have","had","imati"],["lose","lost","izgubiti"],["come","came","doći"],["be","was / were","biti"]];
+const MIX=[
+ {q:"What did Emily and her mum make?",hr:"Što su Emily i njezina mama napravile?",a:"costumes",o:["robots","toys","money"]},
+ {q:"Why did Emily's school team need help?",hr:"Zašto je Emilynoj školskoj ekipi trebala pomoć?",a:"They wanted to go to America.",o:["They lost their apartment.","They had no toys.","They needed new robots."]},
+ {q:"Who did Luke make robots for?",hr:"Za koga je Luke napravio robote?",a:"for the younger children",o:["for his teacher","for his parents","for Chloe"]},
+ {q:"What did Luke's school not have last year?",hr:"Što Lukeova škola nije imala prošle godine?",a:"toys for the younger students",o:["a robotics team","PC games","a school play"]},
+ {q:"Why did Chloe organise a competition?",hr:"Zašto je Chloe organizirala natjecanje?",a:"Her friend's parents lost their jobs.",o:["She wanted to go to America.","She loved robots.","Her team needed costumes."]},
+ {q:"Who helped Chloe organise the competition?",hr:"Tko je pomogao Chloe organizirati natjecanje?",a:"her athletics team",o:["her mum","her English teacher","the robotics team"]},
+ {t:"fill",q:"We ____ costumes for the actors. (make)",hr:"Napravile smo kostime za glumce.",a:"made",tip:"make je nepravilan glagol: make – made"},
+ {t:"fill",q:"The team ____ to America. (go)",hr:"Ekipa je otišla u Ameriku.",a:"went",tip:"go – went"},
+ {t:"fill",q:"It ____ us a week. (take)",hr:"Trebalo nam je tjedan dana.",a:"took",tip:"take – took"},
+ {t:"fill",q:"My friend's parents ____ their jobs. (lose)",hr:"Roditelji moje prijateljice ostali su bez posla.",a:"lost",tip:"lose – lost"},
+ {t:"fill",q:"Many people ____. (come)",hr:"Došlo je mnogo ljudi.",a:"came",tip:"come – came"},
+ {t:"fill",q:"We ____ a lot of money. (collect)",hr:"Skupili smo puno novca.",a:"collected",tip:"pravilan glagol: collect + ed"},
+ {t:"fill",q:"They ____ in their apartment. (stay)",hr:"Ostali su u svom stanu.",a:"stayed",tip:"pravilan glagol: stay + ed"},
+ {t:"fill",q:"The children ____ really happy. (be)",hr:"Djeca su bila jako sretna.",a:"were",tip:"they/we/you → were; I/he/she/it → was"}];
+
+/* ============ STANJE ============ */
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem("en7ch-"+k));localStorage.setItem("en7ch-"+k,JSON.stringify(v))}catch(e){return null}};
+const BADGES=[["E","🎭","Emily"],["L","🤖","Luke"],["C","🏆","Chloe"],["voc","📚","Riječi"],["tf","❤️","True/False"],["who","⭐","Tko je rekao?"],["mix","🏅","Mini test"]];
+let got=LS("got")||[], showAll=!!LS("all"), slow=!!LS("slow"), known=LS("known")||[];
+const $=id=>document.getElementById(id), view=$("view");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function drawBox(){$("slots").innerHTML=BADGES.map(b=>`<span class="slot ${got.includes(b[0])?"on":""}" title="${b[2]}">${got.includes(b[0])?b[1]:""}</span>`).join("");$("bcount").textContent=got.length;drawTabs()}
+function earn(k){if(!got.includes(k)){got.push(k);LS("got",got);drawBox();return true}return false}
+
+/* ============ GLAS ============ */
+const TTS="speechSynthesis" in window;let voices=[];
+function loadV(){if(TTS)voices=speechSynthesis.getVoices()}
+if(TTS){loadV();speechSynthesis.onvoiceschanged=loadV}
+function say(text,lang,done){
+ if(!TTS){if(done)done();return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+ const v=voices.find(v=>v.lang.replace("_","-").toLowerCase().startsWith(lang==="en"?"en-gb":"hr"))||voices.find(v=>v.lang.toLowerCase().startsWith(lang));
+ if(v)u.voice=v;else if(voices.length&&lang==="hr")$("vnote").hidden=false;
+ u.lang=lang==="en"?"en-GB":"hr-HR";u.rate=lang==="en"&&slow?.7:.95;if(done)u.onend=done;speechSynthesis.speak(u);
+}
+const stop=()=>{if(TTS)speechSynthesis.cancel()};
+
+/* ============ ZVUK ============ */
+let AC=null;function tone(f,d,t="sine"){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const ding=()=>{tone(880,.15);setTimeout(()=>tone(1320,.25),120)}, bump=()=>tone(160,.25,"square");
+
+/* ============ KARTICE ============ */
+const TABS=[["read","📖 Čitaj i slušaj"],["voc","📚 Riječi"],["tf","✅ a) True / False"],["who","🗣️ b) Tko je rekao?"],["mix","🏅 Mini test"]];
+let tab=LS("tab")||"read";
+function drawTabs(){$("tabs").innerHTML=TABS.map(([k,n])=>{const ok=k==="read"?["E","L","C"].every(x=>got.includes(x)):got.includes(k);return `<button class="tab" role="tab" aria-selected="${k===tab}" data-k="${k}">${n}${ok?' <span class="ok">✓</span>':""}</button>`}).join("");
+ $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.k;LS("tab",tab);stop();drawTabs();render()})}
+function render(){({read:renderRead,voc:renderVoc,tf:()=>quiz("tf"),who:()=>quiz("who"),mix:()=>quiz("mix")})[tab]();}
+
+/* ============ ČITANJE ============ */
+function senHTML(si,i,txt){
+ const words=txt.split(/(\s+)/).map(t=>{if(/^\s+$/.test(t))return t;const m=t.match(/^([^A-Za-z']*)([A-Za-z']+)(.*)$/);if(!m)return esc(t);return `${esc(m[1])}<button class="w" data-w="${esc(m[2])}">${esc(m[2])}</button>${esc(m[3])}`}).join("");
+ const hr=STORIES[si].s[i][1];
+ return `<div class="sen" id="s${si}_${i}"><div class="st"><div class="tx">${words}</div><div class="ctl"><button class="ic play" title="Poslušaj" aria-label="Poslušaj rečenicu">▶</button><button class="ic hrb ${showAll?"on":""}" title="Prijevod" aria-label="Prijevod na hrvatski">HR</button></div></div><p class="hr" ${showAll?"":"hidden"}>${esc(hr)}</p><div class="wpop"></div></div>`;
+}
+function renderRead(){
+ view.innerHTML=`<p class="sub" style="margin:4px 0 0">👆 Dodirni <b>▶</b> da čuješ rečenicu, <b>HR</b> za prijevod, a <u style="text-decoration-style:dotted">riječ</u> za prijevod jedne riječi.</p>`+STORIES.map((S,si)=>`<section class="card story" style="--who:${S.col}"><div class="who"><span class="av">${S.k}</span><div><h2 style="margin:0">${S.name} ${got.includes(S.k)?S.badge:""}</h2><p class="sub">${S.bn}</p></div></div>
+ ${S.s.map((x,i)=>senHTML(si,i,x[0])).join("")}
+ <div class="row" style="margin-top:10px"><button class="btn rep-go" data-s="${si}">🔁 Ponovi za mnom</button><button class="btn ghost all-go" data-s="${si}">▶ Poslušaj cijeli tekst</button></div><div class="repbox"></div></section>`).join("");
+ view.querySelectorAll(".sen").forEach(el=>{const [si,i]=el.id.slice(1).split("_").map(Number),txt=STORIES[si].s[i][0];
+  el.querySelector(".play").onclick=()=>{mark(el);say(txt,"en")};
+  el.querySelector(".hrb").onclick=e=>{const p=el.querySelector(".hr");p.hidden=!p.hidden;e.currentTarget.classList.toggle("on",!p.hidden);if(!p.hidden)say(STORIES[si].s[i][1],"hr")};
+  el.querySelectorAll(".w").forEach(w=>w.onclick=()=>{const k=w.dataset.w.toLowerCase(),tr=GL[k]||GL[k.replace(/'s$/,"")]||"–";view.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));w.classList.add("on");
+   el.querySelector(".wpop").innerHTML=`<div class="pop"><b>${esc(w.dataset.w)}</b><span>= ${esc(tr)}</span><button class="ic" aria-label="Izgovori riječ">▶</button></div>`;el.querySelector(".wpop .ic").onclick=()=>say(w.dataset.w,"en");say(w.dataset.w,"en")})});
+ view.querySelectorAll(".all-go").forEach(b=>b.onclick=()=>{const si=+b.dataset.s;let i=0;const nx=()=>{if(i>=STORIES[si].s.length){mark(null);return}const el=$(`s${si}_${i}`);mark(el);say(STORIES[si].s[i++][0],"en",nx)};nx()});
+ view.querySelectorAll(".rep-go").forEach(b=>b.onclick=()=>repeat(+b.dataset.s));
+}
+function mark(el){view.querySelectorAll(".sen.cur").forEach(x=>x.classList.remove("cur"));if(el){el.classList.add("cur");el.scrollIntoView({block:"center",behavior:"smooth"})}}
+function repeat(si){
+ const S=STORIES[si], box=view.querySelectorAll(".repbox")[si];let i=0;
+ const step=()=>{
+  if(i>=S.s.length){mark(null);const n=earn(S.k);box.innerHTML=`<div class="rep"><b>Bravo! Pročitao si cijeli tekst. ${n?`Nova stvar u kutiji: ${S.badge}`:""}</b></div>`;ding();if(n)confettiLite();return}
+  const el=$(`s${si}_${i}`);mark(el);
+  box.innerHTML=`<div class="rep"><p style="margin:0 0 6px"><b>Rečenica ${i+1} od ${S.s.length}.</b> Poslušaj, a onda je <b>pročitaj naglas</b>.</p><p style="margin:0 0 8px;font-size:1.15rem">${esc(S.s[i][0])}</p><p class="hr" hidden>${esc(S.s[i][1])}</p><div class="row"><button class="btn small ghost r-again">▶ Još jednom</button><button class="btn small ghost r-hr">HR prijevod</button><button class="btn small r-ok">Pročitao sam ✓</button></div></div>`;
+  box.querySelector(".r-again").onclick=()=>say(S.s[i][0],"en");
+  box.querySelector(".r-hr").onclick=()=>{box.querySelector(".hr").hidden=false;say(S.s[i][1],"hr")};
+  box.querySelector(".r-ok").onclick=()=>{i++;step()};
+  say(S.s[i][0],"en");
+ };step();
+}
+
+/* ============ RIJEČI ============ */
+function renderVoc(){
+ view.innerHTML=`<section class="card"><h2>Važne riječi</h2><p class="sub">Dodirni karticu: prvo vidiš engleski, pa hrvatski. Kad je znaš, označi <b>Znam ✓</b>. Kad znaš sve, dobivaš 📚.</p>
+ <p style="margin:8px 0"><b id="kn"></b></p><div class="cards" id="cards"></div></section>
+ <section class="card"><h2>Glagoli iz teksta (prošlo vrijeme)</h2><p class="sub">Pravilni dobiju <b>-ed</b>, nepravilne treba zapamtiti.</p>
+ <table class="vtab"><thead><tr><th>sadašnje</th><th>prošlo (past simple)</th><th>hrvatski</th><th></th></tr></thead><tbody>${VERBS.map(v=>`<tr><td>${v[0]}</td><td><b style="color:${v[1].endsWith("ed")?"var(--good)":"var(--org)"}">${v[1]}</b></td><td>${v[2]}</td><td><button aria-label="Izgovori" data-v="${v[0]}, ${v[1]}">▶</button></td></tr>`).join("")}</tbody></table>
+ <p class="sub" style="margin-top:6px"><b style="color:var(--good)">zeleno</b> = pravilni (-ed), <b style="color:var(--org)">narančasto</b> = nepravilni</p></section>`;
+ const draw=()=>{$("kn").textContent=`Znam ${known.length} od ${VOC.length}`;
+  $("cards").innerHTML=VOC.map((v,i)=>`<div class="vc ${known.includes(i)?"known":""}"><button class="vflip" data-i="${i}" style="border:0;background:none;width:100%"><b>${v[0]}</b><br><span data-h hidden>${v[1]}</span></button><button class="btn small ghost vk" data-i="${i}">${known.includes(i)?"Znam ✓":"Znam?"}</button></div>`).join("");
+  $("cards").querySelectorAll(".vflip").forEach(b=>b.onclick=()=>{const h=b.querySelector("[data-h]");h.hidden=!h.hidden;say(VOC[+b.dataset.i][0],"en")});
+  $("cards").querySelectorAll(".vk").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;known=known.includes(i)?known.filter(x=>x!==i):[...known,i];LS("known",known);if(known.length===VOC.length&&earn("voc")){ding();confettiLite()}draw()})};
+ draw();
+ view.querySelectorAll(".vtab button").forEach(b=>b.onclick=()=>say(b.dataset.v,"en"));
+}
+
+/* ============ KVIZOVI ============ */
+let Q=null;
+function quiz(kind){
+ const src=kind==="tf"?TFQ.map(x=>({...x,t:"tf"})):kind==="who"?WHO.map(x=>({...x,t:"who"})):shuffle(MIX).slice(0,10);
+ Q={kind,queue:(kind==="mix"?src:shuffle(src)).map(q=>({q,first:true})),total:src.length,done:0,first:0};
+ const intro={tf:["a) True or False?","Pročitaj rečenicu i odluči je li točna (True) ili netočna (False). Primjer: <i>0 Emily wanted to help her school team.</i> → <b>True</b>"],
+  who:["b) Who said what?","Tko je to rekao? <b>E</b> = Emily, <b>L</b> = Luke, <b>C</b> = Chloe. Primjer: <i>0 I helped the school team.</i> → <b>E</b>"],
+  mix:["Mini test","10 pitanja o tekstu i glagolima u prošlom vremenu. Svaki put drugačija."]}[kind];
+ view.innerHTML=`<section class="card"><h2>${intro[0]}</h2><p class="sub">${intro[1]}</p><p class="sub" style="margin-top:6px">Ako pogriješiš, pitanje se vraća na kraju.</p><div id="qz"></div></section>`;
+ ask();
+}
+function ask(){
+ const box=$("qz");stop();
+ if(!Q.queue.length)return finish();
+ const it=Q.queue[0],q=it.q;
+ let ans="";
+ if(q.t==="tf")ans=`<div class="ans"><button class="a" data-v="T">True</button><button class="a" data-v="F">False</button></div>`;
+ else if(q.t==="who")ans=`<div class="ans">${["E","L","C"].map(k=>`<button class="a" data-v="${k}"><b>${k}</b> – ${STORIES.find(s=>s.k===k).name}</button>`).join("")}</div>`;
+ else if(q.t==="fill")ans=`<div class="row" style="margin-top:12px"><input class="fill" id="fin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Upiši riječ"><button class="btn" id="fchk">Provjeri</button><button class="btn ghost small" id="ftip">💡 Pomoć</button></div><p class="sub" id="tipt" hidden></p>`;
+ else {const o=shuffle([q.a,...q.o]);ans=`<div class="ans" style="grid-template-columns:1fr">${o.map(x=>`<button class="a" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+ box.innerHTML=`<div class="top"><span>Pitanje ${Q.done+1} / ${Q.total}</span><span>iz prve: ${Q.first}</span></div><div class="prog"><i style="width:${Q.done/Q.total*100}%"></i></div>
+ <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><p class="q" style="flex:1">${esc(q.q)}</p><button class="ic" id="qs" aria-label="Poslušaj">▶</button><button class="ic" id="qh" aria-label="Prijevod">HR</button></div>
+ <p class="qhr" id="qhrt" ${showAll?"":"hidden"}>${esc(q.hr)}</p>${ans}<div id="fb"></div>`;
+ $("qs").onclick=()=>say(q.q.replace("____","blank"),"en");
+ $("qh").onclick=()=>{const p=$("qhrt");p.hidden=!p.hidden;if(!p.hidden)say(q.hr,"hr")};
+ if(q.t==="fill"){const inp=$("fin");inp.focus({preventScroll:true});
+  const go=()=>{const v=inp.value.trim().toLowerCase();if(!v)return;inp.disabled=true;$("fchk").disabled=true;result(v===q.a.toLowerCase(),q.a)};
+  $("fchk").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};$("ftip").onclick=()=>{const t=$("tipt");t.hidden=false;t.textContent="💡 "+q.tip}}
+ else box.querySelectorAll(".a").forEach(b=>b.onclick=()=>{
+  const right=q.t==="tf"?(q.a?"T":"F"):q.a, ok=b.dataset.v===right;
+  box.querySelectorAll(".a").forEach(x=>{x.disabled=true;if(x.dataset.v===right)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  result(ok,q.t==="tf"?(q.a?"True":"False"):q.t==="who"?STORIES.find(s=>s.k===q.a).name:q.a)});
+}
+function result(ok,right){
+ const it=Q.queue.shift(),q=it.q;
+ if(ok){Q.done++;if(it.first)Q.first++;ding()}else{it.first=false;Q.queue.push(it);bump()}
+ let ex="";
+ if(q.ref){const [si,i]=q.ref,s=STORIES[si].s[i];ex=`<div class="quote"><b>${STORIES[si].name}:</b> „${esc(s[0])}”<br><span class="hr" style="margin:0">${esc(s[1])}</span></div>`}
+ if(q.why)ex=`<p style="margin:6px 0 0">${q.why}</p>`+ex;
+ if(q.tip&&!ok)ex=`<p style="margin:6px 0 0">💡 ${esc(q.tip)}</p>`;
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?["Bravo!","Točno!","Super!","Odlično!"][Math.random()*4|0]+" ✅":"Ne baš. Točno je: "+esc(right)}</b>${ex}${ok?"":`<p class="sub" style="margin:6px 0 0">Ovo pitanje vratit će ti se na kraju.</p>`}</div>
+ <div class="row" style="margin-top:10px">${q.ref?`<button class="btn ghost small" id="see">🔊 Poslušaj iz teksta</button>`:""}<button class="btn" id="nx">${Q.queue.length?"Dalje →":"Gotovo! 🎁"}</button></div>`;
+ if(q.ref)$("see").onclick=()=>{const [si,i]=q.ref;const s=STORIES[si].s[i];say(s[0],"en")};
+ const n=$("nx");n.onclick=ask;n.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function finish(){
+ const b=BADGES.find(x=>x[0]===Q.kind), n=earn(Q.kind);
+ $("qz").innerHTML=`<div class="done"><div class="big">${b[1]}</div><h2>${n?"Nova stvar u kutiji dobrih djela!":"Opet riješeno!"}</h2><p>Iz prve točno: <b>${Q.first} / ${Q.total}</b> ${"⭐".repeat(Math.max(1,Math.round(Q.first/Q.total*3)))}</p><p class="sub">Popij vode i protegni se minutu, pa idemo dalje.</p><div class="row" style="justify-content:center"><button class="btn" id="again">Ponovi</button></div></div>`;
+ $("again").onclick=()=>quiz(Q.kind);ding();confettiLite();
+ if(got.length===BADGES.length)$("qz").insertAdjacentHTML("beforeend",`<p style="text-align:center"><b>Kutija je puna – spreman si za ispit! 🎉</b></p>`);
+}
+function confettiLite(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:9";document.body.appendChild(c);c.width=innerWidth;c.height=innerHeight;const x=c.getContext("2d");
+ const cols=["#D9621C","#0F5257","#2F6FD1","#2E9D5B","#F2C21B"],P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,c:cols[Math.random()*5|0],a:Math.random()*6}));
+ let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-5,-3,10,6);x.restore()});if(++t<140)requestAnimationFrame(f);else c.remove()})();
+}
+
+/* ============ POSTAVKE ============ */
+const tA=$("tAll"),tS=$("tSlow");
+tA.setAttribute("aria-pressed",showAll);tS.setAttribute("aria-pressed",slow);
+tA.onclick=()=>{showAll=!showAll;LS("all",showAll);tA.setAttribute("aria-pressed",showAll);if(tab==="read"||tab==="voc")render();else{const p=$("qhrt");if(p)p.hidden=!showAll}};
+tS.onclick=()=>{slow=!slow;LS("slow",slow);tS.setAttribute("aria-pressed",slow);say("This is my reading speed.","en")};
+if(!TTS)$("vnote").hidden=false;
+drawBox();render();
+}
+</script>
+</body>
+</html>
