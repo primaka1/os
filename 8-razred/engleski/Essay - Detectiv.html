@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essay - Detectiv</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#F3F0E8; --card:#FFFFFF; --ink:#1E2230; --muted:#5B6172;
+  --navy:#24304F; --amber:#E0A526; --amber-soft:#FFF4D6;
+  --green:#2F8F5B; --green-soft:#E3F4EA; --red:#C0453A; --red-soft:#FBE6E3;
+  --blue-soft:#E6ECF8; --line:#E2DED3; --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+header{background:var(--navy);color:#fff;padding:28px 20px 70px;text-align:center}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:0;opacity:.85}
+.badge{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;border-radius:999px;padding:3px 14px;font-size:14px;margin-bottom:10px}
+nav{max-width:980px;margin:-46px auto 0;padding:0 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav button.on{background:var(--amber)}
+main{max-width:980px;margin:20px auto 60px;padding:0 12px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tip{background:var(--amber-soft);border-left:5px solid var(--amber);padding:12px 16px;border-radius:10px;margin:12px 0}
+.hr{color:var(--muted);font-style:italic}
+.step{border:2px solid var(--line);border-radius:14px;padding:16px}
+.step .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-right:8px}
+.step h3{display:flex;align-items:center}
+ul.clean{padding-left:20px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--blue-soft);border-radius:999px;padding:5px 12px;font-size:15px;cursor:pointer;border:0;font:inherit;font-size:15px}
+.chip:hover{background:var(--amber-soft)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;background:var(--navy);color:#fff;cursor:pointer}
+.btn.alt{background:var(--amber);color:var(--navy)}
+.btn.ghost{background:var(--blue-soft);color:var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#FDFCF9;color:var(--ink)}
+textarea:focus,input:focus{outline:3px solid var(--amber);border-color:var(--amber)}
+label{font-weight:700;display:block;margin:10px 0 4px}
+.idea{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.idea div{background:var(--blue-soft);border-radius:12px;padding:10px 12px}
+.idea b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.story p{margin:0 0 .8em}
+.story .ps{background:#DCEBFF;border-radius:4px;padding:0 2px}
+.story .pc{background:#FFE2B8;border-radius:4px;padding:0 2px}
+.story .pp{background:#E5D7FA;border-radius:4px;padding:0 2px}
+.story .lk{text-decoration:underline 3px var(--green);font-weight:700}
+.story .vc{background:var(--green-soft);border-radius:4px;padding:0 2px}
+.story.plain .ps,.story.plain .pc,.story.plain .pp,.story.plain .vc{background:none}
+.story.plain .lk{text-decoration:none;font-weight:400}
+.legend span{display:inline-block;padding:2px 10px;border-radius:6px;margin:3px 4px 3px 0;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--blue-soft);border-radius:12px;padding:8px 14px;font-weight:700}
+.stat.good{background:var(--green-soft);color:var(--green)}
+.stat.bad{background:var(--red-soft);color:var(--red)}
+.check label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--green)}
+.q{border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;font:inherit;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.q button.ok{background:var(--green-soft);border-color:var(--green)}
+.q button.no{background:var(--red-soft);border-color:var(--red)}
+.fb{font-weight:700;min-height:1.4em}
+.score{font-size:22px;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+@media print{nav,header .badge,.noprint{display:none}section{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">🔍 Hello, world! 8 · Writing</div>
+  <h1>Essay: A Detective Story</h1>
+  <p>Korak po korak do napete detektivske priče na engleskom</p>
+</header>
+
+<nav id="tabs">
+  <button data-s="s1" class="on">1. Zadatak</button>
+  <button data-s="s2">2. Plan</button>
+  <button data-s="s3">3. Jezik</button>
+  <button data-s="s4">4. Primjer</button>
+  <button data-s="s5">5. Piši!</button>
+  <button data-s="s6">6. Kviz</button>
+</nav>
+
+<main>
+<!-- 1 ZADATAK -->
+<section id="s1" class="on">
+  <div class="card">
+    <h2>🕵️ Što trebaš napisati?</h2>
+    <p>Napiši <b>detektivsku priču</b> (<i>a detective story</i>) na engleskom jeziku. U priči se dogodi <b>misterij ili zločin</b>, detektiv <b>istražuje tragove</b> i na kraju <b>otkrije krivca</b>.</p>
+    <div class="grid">
+      <div class="step"><h3>📏 Duljina</h3><p>oko <b>150 – 180 riječi</b></p></div>
+      <div class="step"><h3>🧱 Odlomci</h3><p><b>4 odlomka</b> + naslov</p></div>
+      <div class="step"><h3>⏳ Vremena</h3><p>prošla vremena: <b>Past Simple, Past Continuous, Past Perfect</b></p></div>
+      <div class="step"><h3>🔗 Veznici</h3><p>riječi za redoslijed: <i>First, Then, Suddenly, Finally…</i></p></div>
+    </div>
+    <div class="tip">💡 <b>Zlatno pravilo detektivske priče:</b> čitatelj mora moći pogoditi krivca – ali tek kad pročita kraj! Ostavi <b>tragove (clues)</b> usput.</div>
+  </div>
+  <div class="card">
+    <h2>🎲 Nemaš ideju? Generator priče</h2>
+    <p>Klikni gumb i dobit ćeš slučajne sastojke za svoju priču. Smiješ ih mijenjati!</p>
+    <div class="idea" id="idea"></div>
+    <div class="row"><button class="btn alt" id="newIdea">🎲 Nova ideja</button><button class="btn ghost" id="useIdea">➡️ Koristi u planu</button></div>
+  </div>
+</section>
+
+<!-- 2 PLAN -->
+<section id="s2">
+  <div class="card">
+    <h2>🗺️ Struktura priče – 4 odlomka</h2>
+    <div class="grid">
+      <div class="step"><h3><span class="num">1</span>Introduction</h3><p><b>Who? Where? When?</b> Predstavi detektiva, mjesto i vrijeme. Opiši atmosferu.</p><p class="hr">It was a dark, rainy night in…</p></div>
+      <div class="step"><h3><span class="num">2</span>The mystery</h3><p><b>What happened?</b> Nešto je nestalo, netko je oštećen ili se dogodilo nešto čudno.</p><p class="hr">Suddenly, someone screamed…</p></div>
+      <div class="step"><h3><span class="num">3</span>The investigation</h3><p><b>Clues & suspects.</b> Detektiv ispituje svjedoke, traži tragove, sumnja na nekoga.</p><p class="hr">Detective Grey found a muddy footprint…</p></div>
+      <div class="step"><h3><span class="num">4</span>The solution</h3><p><b>Who did it and why?</b> Otkrij krivca, motiv i kako je priča završila.</p><p class="hr">In the end, everyone realised that…</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>✍️ Moj plan</h2>
+    <p class="hr">Piši kratke bilješke (ne cijele rečenice). Plan se prenosi u korak 5.</p>
+    <label for="pTitle">Title (naslov)</label><input type="text" id="pTitle" placeholder="The Case of the Missing…">
+    <label for="p1">1 · Detective, place, time</label><textarea id="p1" rows="2" placeholder="Detective Lily Grey, old museum, Saturday evening, storm"></textarea>
+    <label for="p2">2 · The crime / mystery</label><textarea id="p2" rows="2" placeholder="golden key disappeared from the glass case"></textarea>
+    <label for="p3">3 · Clues & suspects</label><textarea id="p3" rows="2" placeholder="wet umbrella, broken button; suspects: guard, cleaner, visitor"></textarea>
+    <label for="p4">4 · Solution (who, why, how)</label><textarea id="p4" rows="2" placeholder="the guard – wanted money; button from his coat"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" data-go="s3">Dalje: jezik ➡️</button></div>
+  </div>
+</section>
+
+<!-- 3 JEZIK -->
+<section id="s3">
+  <div class="card">
+    <h2>🔎 Detective vocabulary</h2>
+    <p class="hr">Klikni riječ da je dodaš u svoj tekst (korak 5).</p>
+    <table>
+      <tr><th>English</th><th>Hrvatski</th><th>English</th><th>Hrvatski</th></tr>
+      <tr><td>detective</td><td>detektiv</td><td>clue</td><td>trag</td></tr>
+      <tr><td>suspect</td><td>osumnjičenik</td><td>evidence</td><td>dokaz(i)</td></tr>
+      <tr><td>witness</td><td>svjedok</td><td>fingerprints</td><td>otisci prstiju</td></tr>
+      <tr><td>culprit / thief</td><td>krivac / lopov</td><td>footprints</td><td>otisci stopala</td></tr>
+      <tr><td>alibi</td><td>alibi</td><td>motive</td><td>motiv</td></tr>
+      <tr><td>to investigate</td><td>istraživati</td><td>to solve a case</td><td>riješiti slučaj</td></tr>
+      <tr><td>to steal (stole, stolen)</td><td>ukrasti</td><td>to disappear</td><td>nestati</td></tr>
+      <tr><td>to arrest</td><td>uhititi</td><td>to admit / confess</td><td>priznati</td></tr>
+      <tr><td>crime scene</td><td>mjesto zločina</td><td>magnifying glass</td><td>povećalo</td></tr>
+    </table>
+    <div class="chips" style="margin-top:12px" id="vocabChips"></div>
+  </div>
+
+  <div class="card">
+    <h2>⏳ Prošla vremena u priči</h2>
+    <table>
+      <tr><th>Vrijeme</th><th>Kada ga koristim?</th><th>Primjer</th></tr>
+      <tr><td><b>Past Simple</b><br><span class="hr">V2 / -ed</span></td><td>glavni događaji, jedan za drugim</td><td>The detective <b>opened</b> the door and <b>saw</b> a broken window.</td></tr>
+      <tr><td><b>Past Continuous</b><br><span class="hr">was/were + -ing</span></td><td>pozadina, radnja u tijeku kad se nešto dogodilo</td><td>It <b>was raining</b> when the lights <b>went</b> out.</td></tr>
+      <tr><td><b>Past Perfect</b><br><span class="hr">had + V3</span></td><td>nešto se dogodilo <b>još prije</b> drugog događaja u prošlosti</td><td>When she arrived, the thief <b>had</b> already <b>escaped</b>.</td></tr>
+    </table>
+    <div class="tip">💡 <b>while</b> + Past Continuous, <b>when</b> + Past Simple:<br><i>While the guests were dancing, someone stole the necklace.</i></div>
+  </div>
+
+  <div class="card">
+    <h2>🔗 Linking words – vezne riječi</h2>
+    <div class="grid">
+      <div><h3>Početak</h3><div class="chips" data-chips="It all started when…|One evening,|First,|At first,"></div></div>
+      <div><h3>Sredina</h3><div class="chips" data-chips="Then|After that,|Next,|Meanwhile,|While|Before|As soon as"></div></div>
+      <div><h3>Napetost</h3><div class="chips" data-chips="Suddenly,|All of a sudden,|Without warning,|To everyone's surprise,"></div></div>
+      <div><h3>Kraj</h3><div class="chips" data-chips="Finally,|In the end,|At last,|Eventually,"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌫️ Atmosfera i osjećaji</h2>
+    <div class="chips" data-chips="dark|foggy|silent|creepy|mysterious|spooky|abandoned|nervous|terrified|suspicious|puzzled|clever|calm|shocked|relieved"></div>
+    <h3 style="margin-top:16px">💬 Direktni govor</h3>
+    <p>"Where were you at nine o'clock?" <b>asked</b> the detective.<br>"I was at home," <b>whispered</b> the cook nervously.</p>
+    <p class="hr">Umjesto <b>said</b> probaj: asked, shouted, whispered, replied, explained, admitted.</p>
+  </div>
+</section>
+
+<!-- 4 PRIMJER -->
+<section id="s4">
+  <div class="card">
+    <h2>📖 Model story</h2>
+    <div class="row noprint" style="margin-bottom:10px"><button class="btn ghost" id="toggleHl">👁️ Sakrij / prikaži oznake</button></div>
+    <div class="legend noprint"><span style="background:#DCEBFF">Past Simple</span><span style="background:#FFE2B8">Past Continuous</span><span style="background:#E5D7FA">Past Perfect</span><span style="text-decoration:underline 3px var(--green);font-weight:700">linking words</span><span style="background:var(--green-soft)">detective vocabulary</span></div>
+    <div class="story" id="story">
+      <h3>The Case of the Missing Trophy</h3>
+      <p>It <span class="pc">was raining</span> heavily on Friday evening when <span class="vc">Detective</span> Lily Grey <span class="ps">arrived</span> at Oakwood School. The headmaster <span class="pc">was waiting</span> for her in the dark corridor. He <span class="ps">looked</span> pale and nervous.</p>
+      <p>"Our football trophy is gone!" he <span class="ps">shouted</span>. Lily <span class="ps">walked</span> into the trophy room. Someone <span class="pp">had broken</span> the glass case, and the golden cup <span class="pp">had disappeared</span>.</p>
+      <p><span class="lk">First</span>, Lily <span class="ps">questioned</span> three <span class="vc">suspects</span>: the caretaker, the coach and a student called Tom. They all <span class="ps">had</span> an <span class="vc">alibi</span>. <span class="lk">Then</span> she <span class="ps">noticed</span> an important <span class="vc">clue</span> – small, muddy <span class="vc">footprints</span> and a few white hairs near the window. <span class="lk">While</span> she <span class="pc">was examining</span> the hairs, she <span class="ps">heard</span> a strange noise from the cupboard.</p>
+      <p><span class="lk">Suddenly</span>, the door <span class="ps">opened</span> and the school dog, Max, <span class="ps">ran</span> out with the trophy in his mouth! He <span class="pp">had jumped</span> through the window and <span class="pp">had hidden</span> his "new toy". <span class="lk">In the end</span>, everyone <span class="ps">laughed</span>, and Lily <span class="ps">solved</span> the strangest case of her career.</p>
+    </div>
+    <div class="tip">🔍 Primijeti: <b>4 odlomka</b>, <b>naslov</b>, <b>tragovi</b> (blatnjavi otisci, bijele dlake) najavljuju rješenje, a kraj je <b>iznenađenje</b> (twist). Priča ima oko 170 riječi.</div>
+  </div>
+</section>
+
+<!-- 5 PIŠI -->
+<section id="s5">
+  <div class="card">
+    <h2>📝 Napiši svoju priču</h2>
+    <div class="row noprint"><button class="btn ghost" id="showPlan">📋 Prikaži moj plan</button></div>
+    <div id="planBox" class="tip" style="display:none"></div>
+    <label for="myTitle">Title</label><input type="text" id="myTitle" placeholder="The Case of…">
+    <label for="essay">Story <span class="hr">(odlomke odvoji praznim redom)</span></label>
+    <textarea id="essay" rows="16" placeholder="It was a dark and stormy night when…"></textarea>
+    <div class="stats" id="stats"></div>
+    <div class="row noprint">
+      <button class="btn" id="copyBtn">📋 Kopiraj</button>
+      <button class="btn alt" id="dlBtn">💾 Spremi kao .txt</button>
+      <button class="btn ghost" onclick="window.print()">🖨️ Ispiši</button>
+    </div>
+  </div>
+  <div class="card check">
+    <h2>✅ Provjeri prije predaje</h2>
+    <label><input type="checkbox">Moja priča ima <b>naslov</b>.</label>
+    <label><input type="checkbox">Ima <b>4 odlomka</b>: uvod, misterij, istraga, rješenje.</label>
+    <label><input type="checkbox">Rekao/la sam <b>tko, gdje i kada</b> u prvom odlomku.</label>
+    <label><input type="checkbox">Ostavio/la sam barem <b>2 traga (clues)</b>.</label>
+    <label><input type="checkbox">Kraj otkriva <b>krivca i motiv</b>.</label>
+    <label><input type="checkbox">Koristio/la sam <b>Past Simple</b> i barem jednom <b>Past Continuous</b> ili <b>Past Perfect</b>.</label>
+    <label><input type="checkbox">Provjerio/la sam <b>nepravilne glagole</b> (went, saw, found, stole, ran…).</label>
+    <label><input type="checkbox">Koristio/la sam <b>linking words</b> i barem jednu rečenicu <b>direktnog govora</b>.</label>
+    <label><input type="checkbox">Svaka rečenica počinje <b>velikim slovom</b> i završava <b>točkom</b>, upitnikom ili uskličnikom.</label>
+  </div>
+</section>
+
+<!-- 6 KVIZ -->
+<section id="s6">
+  <div class="card">
+    <h2>🧠 Mini kviz</h2>
+    <div id="quiz"></div>
+    <p class="score" id="score"></p>
+    <button class="btn alt" id="resetQuiz">🔄 Ponovi kviz</button>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  function $(s){return document.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+
+  /* navigation */
+  function go(id){
+    $$('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+    $$('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===id)});
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(id==='s5'){fillPlan();}
+  }
+  $$('#tabs button').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-s'))})});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'))})});
+
+  /* storage (optional) */
+  function save(k,v){try{localStorage.setItem('detEssay_'+k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem('detEssay_'+k)||''}catch(e){return ''}}
+  ['pTitle','p1','p2','p3','p4','myTitle','essay'].forEach(function(id){
+    var el=document.getElementById(id); el.value=load(id);
+    el.addEventListener('input',function(){save(id,el.value); if(id==='essay'||id==='myTitle'){stats()}});
+  });
+
+  /* idea generator */
+  var parts={
+    'Detective':['Detective Lily Grey','Inspector Mark Stone','young detective Ana','Professor Holmes','a clever cat called Sherlock'],
+    'Place':['an old museum','a school at night','a train to London','a hotel in the mountains','a summer camp','a shopping centre'],
+    'Mystery':['a diamond ring disappeared','the school trophy was stolen','a painting vanished','strange noises came from the attic','a birthday cake was gone','a famous singer lost her voice'],
+    'Clue':['muddy footprints','a broken button','a wet umbrella','a strange smell of chocolate','a torn photo','white dog hair'],
+    'Twist':['the culprit was the quiet librarian','it was the pet dog','the victim hid it himself','it was all a birthday surprise','twin brothers had swapped places','the detective\'s assistant did it']
+  };
+  var current={};
+  function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+  function newIdea(){
+    var h='';
+    Object.keys(parts).forEach(function(k){current[k]=rnd(parts[k]); h+='<div><b>'+k+'</b>'+current[k]+'</div>'});
+    $('#idea').innerHTML=h;
+  }
+  newIdea();
+  $('#newIdea').addEventListener('click',newIdea);
+  $('#useIdea').addEventListener('click',function(){
+    $('#p1').value=current.Detective+', '+current.Place;
+    $('#p2').value=current.Mystery;
+    $('#p3').value=current.Clue;
+    $('#p4').value=current.Twist;
+    ['p1','p2','p3','p4'].forEach(function(id){save(id,document.getElementById(id).value)});
+    go('s2');
+  });
+
+  /* chips */
+  var vocab=['detective','clue','suspect','evidence','witness','fingerprints','footprints','culprit','alibi','motive','investigated','solved the case','stole','disappeared','arrested','admitted','crime scene','magnifying glass'];
+  $('#vocabChips').innerHTML=vocab.map(function(w){return '<button class="chip">'+w+'</button>'}).join('');
+  $$('[data-chips]').forEach(function(d){
+    d.innerHTML=d.getAttribute('data-chips').split('|').map(function(w){return '<button class="chip">'+w+'</button>'}).join('');
+  });
+  var toast=null;
+  $$('.chip').forEach(function(c){c.addEventListener('click',function(){
+    var t=$('#essay'); var v=t.value; var w=c.textContent;
+    t.value=v+(v&&!/\s$/.test(v)?' ':'')+w+' ';
+    save('essay',t.value); stats();
+    c.style.background='var(--green-soft)'; setTimeout(function(){c.style.background=''},600);
+  })});
+
+  /* model story toggle */
+  $('#toggleHl').addEventListener('click',function(){$('#story').classList.toggle('plain')});
+
+  /* plan box */
+  function fillPlan(){
+    var lines=[['Title',$('#pTitle').value],['1 · Intro',$('#p1').value],['2 · Mystery',$('#p2').value],['3 · Clues',$('#p3').value],['4 · Solution',$('#p4').value]];
+    $('#planBox').innerHTML='<b>Moj plan:</b><br>'+lines.map(function(l){return '<b>'+l[0]+':</b> '+(esc(l[1])||'<span class="hr">—</span>')}).join('<br>');
+    if(!$('#myTitle').value&&$('#pTitle').value){$('#myTitle').value=$('#pTitle').value;save('myTitle',$('#pTitle').value)}
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  $('#showPlan').addEventListener('click',function(){fillPlan();var b=$('#planBox');b.style.display=b.style.display==='none'?'block':'none'});
+
+  /* live stats */
+  var linkers=['first','then','after that','next','meanwhile','while','suddenly','all of a sudden','finally','in the end','at last','eventually','before','as soon as','when'];
+  var detWords=['detective','clue','suspect','evidence','witness','fingerprint','footprint','culprit','thief','alibi','motive','investigat','solve','stole','steal','arrest','crime'];
+  function stats(){
+    var t=$('#essay').value; var low=' '+t.toLowerCase()+' ';
+    var words=(t.match(/[A-Za-z'’-]+/g)||[]).length;
+    var paras=t.split(/\n\s*\n/).filter(function(p){return p.trim().length>0}).length;
+    var lk=linkers.filter(function(w){return new RegExp('\\b'+w+'\\b').test(low)});
+    var dw=detWords.filter(function(w){return low.indexOf(w)>-1});
+    var pc=/\b(was|were)\s+\w+ing\b/i.test(t);
+    var pp=/\bhad\s+(\w+ed|been|gone|seen|taken|stolen|broken|hidden|done|left|found|lost|run|escaped|disappeared)\b/i.test(t);
+    var speech=/["“”]/.test(t);
+    var title=$('#myTitle').value.trim().length>0;
+    function s(ok,txt){return '<span class="stat '+(ok?'good':'bad')+'">'+(ok?'✔ ':'✖ ')+txt+'</span>'}
+    var wOk=words>=150&&words<=180;
+    $('#stats').innerHTML=
+      '<span class="stat '+(wOk?'good':(words>0?'bad':''))+'">📏 '+words+' / 150–180 riječi</span>'+
+      s(paras>=4,'Odlomci: '+paras+'/4')+
+      s(title,'Naslov')+
+      s(lk.length>=3,'Linking words: '+lk.length)+
+      s(dw.length>=3,'Detektivske riječi: '+dw.length)+
+      s(pc,'Past Continuous')+
+      s(pp,'Past Perfect')+
+      s(speech,'Direktni govor');
+  }
+  stats();
+
+  $('#copyBtn').addEventListener('click',function(){
+    var txt=$('#myTitle').value+'\n\n'+$('#essay').value;
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){$('#copyBtn').textContent='✔ Kopirano!';setTimeout(function(){$('#copyBtn').textContent='📋 Kopiraj'},1500)})}
+  });
+  $('#dlBtn').addEventListener('click',function(){
+    var txt=$('#myTitle').value+'\n\n'+$('#essay').value;
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+    a.download=($('#myTitle').value.trim()||'detective-story').replace(/[^\w\s-]/g,'')+'.txt';
+    document.body.appendChild(a);a.click();a.remove();
+  });
+
+  /* quiz */
+  var Q=[
+    {q:'"Trag" na engleskom je…',o:['clue','glue','suspect','witness'],a:0},
+    {q:'A person who saw the crime is a…',o:['culprit','witness','detective','motive'],a:1},
+    {q:'It ___ when the lights went out.',o:['rained','has rained','was raining','rains'],a:2},
+    {q:'When the police arrived, the thief ___ .',o:['already escaped','had already escaped','was already escape','has already escaped'],a:1},
+    {q:'___ the guests were dancing, someone stole the necklace.',o:['While','Suddenly','Finally','First'],a:0},
+    {q:'Koji odlomak otkriva krivca?',o:['Introduction','The mystery','The investigation','The solution'],a:3},
+    {q:'Past Simple od "steal" je…',o:['stealed','stole','stolen','stealt'],a:1},
+    {q:'"Alibi" znači…',o:['dokaz da nisi bio na mjestu zločina','otisak prsta','razlog zločina','uhićenje'],a:0}
+  ];
+  var pts=0,done=0;
+  function quiz(){
+    pts=0;done=0;$('#score').textContent='';
+    $('#quiz').innerHTML=Q.map(function(x,i){
+      return '<div class="q" data-i="'+i+'"><b>'+(i+1)+'. '+x.q+'</b>'+x.o.map(function(o,j){return '<button data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="fb"></div></div>';
+    }).join('');
+    $$('.q').forEach(function(box){
+      var x=Q[+box.getAttribute('data-i')]; var answered=false;
+      $$('.q[data-i="'+box.getAttribute('data-i')+'"] button').forEach(function(b){
+        b.addEventListener('click',function(){
+          if(answered)return; answered=true; done++;
+          var j=+b.getAttribute('data-j');
+          var btns=box.querySelectorAll('button');
+          btns[x.a].classList.add('ok');
+          if(j===x.a){pts++;box.querySelector('.fb').textContent='✔ Bravo, detektive!';}
+          else{b.classList.add('no');box.querySelector('.fb').textContent='✖ Točan odgovor: '+x.o[x.a];}
+          if(done===Q.length){$('#score').textContent='🏆 Rezultat: '+pts+' / '+Q.length+(pts===Q.length?' – slučaj riješen!':'')}
+        });
+      });
+    });
+  }
+  quiz();
+  $('#resetQuiz').addEventListener('click',quiz);
+})();
+</script>
+</body>
+</html>
