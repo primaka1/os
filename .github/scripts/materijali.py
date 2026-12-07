@@ -49,28 +49,47 @@ def kratko(t):
     t = bez_emojija(t)
     t = re.sub(r"^\d+\.\s*", "", t)
     t = re.sub(r"(?i)^unit\s*\d+\w*\s*[·:.–-]?\s*", "", t)   # 'Unit 3 · Past Simple' -> 'Past Simple'
+    t = re.sub(r"^\d+[A-Z]\s+", "", t)                 # '2A A Treasure Chest' -> 'A Treasure Chest'
+    t = re.sub(r"\s*\([^)]*\)", "", t)                 # bez objašnjenja u zagradi
+    t = re.sub(r"(?i)\s+imenik$", "", t)
     t = re.split(r"\s+[–—-]\s+|:\s|[!?]", t)[0]
     t = re.sub(r"[^\w)]+$", "", t).strip()
     return t[:1].upper() + t[1:] if t else t
 
 def dodaj(lista, t):
     t = kratko(t)
-    if 2 < len(t) <= 45 and not OPCENITO.match(t) and t.lower() not in [x.lower() for x in lista]:
+    if (2 < len(t) <= 45 and not OPCENITO.match(t) and not NIJE_TEMA.match(t) and t.lower() not in NISU_TEME
+            and t.lower() not in [x.lower() for x in lista]):
         lista.append(t)
+
+# Naslovi koji nemaju logiku oznake: upute i koraci zadatka, dijelovi sučelja, nagrade,
+# naslovi pjesama/priča/zadataka s pričom – takve se oznake ne prikazuju
+NIJE_TEMA = re.compile(r"""(?ix)^(
+    prvo\b.*|zatim\b.*|onda\b.*|sada\b.*|s\ kojim\b.*|ispravi.*|dobro\ do[sš]l?[aoi].*|moj[aei]?\b.*|trening.*|
+    vje[zž]b[aeu]\b.*|zadat(ak|ci)\b.*|gornji\b.*|donji\b.*|bonus.*|zavr[sš]ni\ izazov|izazov.*|vo[dđ]eno.*|
+    umna\ mapa.*|vremenska\ crta|interaktivn.*|.*\ laboratorij|vlak\ rije[cč]i.*|baloni\ .*|listen\b.*|
+    .*\ je\ gotov.*|vrijeme\ je\ .*|nau[cč]i.*|pro[sš]iri\b.*|izra[cč]unaj.*|odredi\b.*|
+    [\wčćžšđ]+(amo|imo|emo)\b.*|          # glagol u 1. licu množine: Množimo, Računamo, proširujemo...
+    .*·.*|.*\b[a-e]\)
+)$""")
+# Pojedinačni naslovi tekstova i zadataka s pričom koji su do sada ušli u oznake
+NISU_TEME = {"boce soka", "jutro u parku", "jesenji put", "more predvečer", "san", "pas koji nije bio ničiji",
+             "vratar", "upitne, odnosne i neodređene"}
 
 # Oznake se svode na osnovni pojam: "Zbrajanje vektora" -> "Vektori", "Množenje razlomaka" -> "Razlomci".
 # Riječi koje opisuju radnju, a ne pojam (miču se s početka oznake)
 RADNJE = (r"zbrajanje|oduzimanje|mno[zž]enje|dijeljenje|djeljenje|pro[sš]irivanje|skra[cć]ivanje|kra[cć]enje|"
           r"uspore[dđ]ivanje|ra[cč]unanje|crtanje|konstrukcija|rje[sš]avanje|[cč]itanje|zapisivanje|zapi[sš]i|"
           r"pretvaranje|primjena|svojstva|vrste|pojam|potenciranje|zaokru[zž]ivanje|vrijednost|nejednakost|"
-          r"pojednostavni|[sš]to\ je|[sš]to\ su")
+          r"pojednostavni|pojednostavnjivanje|[sš]to\ je|[sš]to\ su|[sš]to\ zna[cč]i")
 RADNJA_NA_POCETKU = re.compile(rf"(?ix)^(?:(?:{RADNJE})\b(?:\s*,\s*|\s+i\s+|\s+)?)+(?:(?:s|sa|od|kod|u|na|za|kao)\s+)?")
 # Osnovni pojmovi: početak riječi -> naziv oznake (dodaj nove po potrebi)
 POJMOVI = [("razlom", "Razlomci"), ("vektor", "Vektori"), ("potencij", "Potencije"), ("izraz", "Izrazi"),
            ("zamjenic", "Zamjenice"), ("mje[sš]ovit", "Mješoviti brojevi"), ("racionaln", "Racionalni brojevi"),
            ("jednad[zž]b", "Jednadžbe"), ("dijagram", "Dijagrami"), ("posto[tc]", "Postotci"),
            ("proporcional", "Proporcionalnost"), ("trokut", "Trokut"), ("mnogokut", "Mnogokuti"),
-           ("kru[zž]nic", "Kružnica"), ("klim", "Klima")]
+           ("kru[zž]nic", "Kružnica"), ("klim", "Klima"), ("korijen", "Korijeni"),
+           ("korjenovanj", "Korjenovanje")]
 NEBITNE = {"i", "u", "s", "sa", "od", "do", "na", "za", "kod", "kao", "the", "and", "of", "a", "an"}
 
 def korijen(r):
@@ -98,6 +117,8 @@ def sazmi(teme):
                 novo = next((j for j in jednorijecne if j != t and isti_korijen(j, r)), None)
             if novo:
                 break
+        if not novo and re.match(r"(?i)[sš]to\s+(je|su|zna[cč]i)\s", t):
+            novo = ostatak[:1].upper() + ostatak[1:]   # 'Što je probava' -> 'Probava'
         novo = novo or t
         if novo.lower() not in [x.lower() for x in van]:
             van.append(novo)
