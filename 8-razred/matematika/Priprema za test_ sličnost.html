@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priprema za test: sličnost</title>
+<meta name="claude:search" content="Prilagođena interaktivna priprema za test iz matematike za 8. razred (omjer i razmjer, Talesov poučak, sličnost trokuta, poučci SSS, SKS, SSK, KK) za učenika s disleksijom i diskalkulijom. Zadaci se rješavaju jedan po jedan i korak po korak, uz čitanje naglas, kalkulator, bilježnicu za crtanje i interaktivne prikaze s kockicama, pomičnim paralelama i povećavanjem trokuta. Za svaku cjelinu učenik otključava i slaže granu umne mape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap&subset=latin-ext">
+<style>
+/* VOICE: smiren, ohrabrujući, kratke rečenice – jedan korak u jednom trenutku
+   IDEA: mirna školska bilježnica s velikim slovima, bez gužve na stranici
+   PICTURE: umna mapa koja raste; u cjelinama interaktivni crteži (kockice, paralele, trokuti)
+   COLOUR and TYPE: krem papir, plava za brojeve, crvena za unutarnje članove, žuti marker; Lexend / Atkinson Hyperlegible
+   LAYOUT: postavke, mapa, kartice cjelina, jedan zadatak po zaslonu s alatima ispod */
+body{--tint:#fbf5e4;--bg:light-dark(var(--tint),#15181f);--paper:light-dark(#fffdf8,#1d212b);--ink:light-dark(#22262f,#eceef3);--mute:light-dark(#4b5464,#aeb6c5);--line:light-dark(#d9d2bf,#3a4152);--blue:light-dark(#1d4fc4,#93b3ff);--red:light-dark(#c42626,#ff948a);--hl:light-dark(#ffe873,#5d500f);--ok:light-dark(#0f7139,#79dda7);--fs:19px;--font:Lexend}
+body.bg-white{--tint:#ffffff}body.bg-blue{--tint:#eaf2fb}body.bg-green{--tint:#eef6e8}body.f-atk{--font:'Atkinson Hyperlegible'}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.75 var(--font),system-ui,sans-serif;letter-spacing:.02em;word-spacing:.08em;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0;letter-spacing:0}
+button,input,select{font:inherit;letter-spacing:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.n{font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,transparent);padding:0 .18em;border-radius:5px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:26px 0 6px}
+.top h1{font-size:clamp(30px,4.6vw,44px);color:var(--blue);text-wrap:balance}
+.lead{margin:10px 0 0;max-width:58ch}
+.lead li{margin:2px 0}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .6s}
+.prog b{white-space:nowrap}
+.set{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:10px 14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;font-size:16px}
+.set .g{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sbtn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:44px}
+.sbtn.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line)}
+.sw.on{border-color:var(--blue)}
+.sw[data-bg=cream]{background:#fbf5e4}.sw[data-bg=white]{background:#fff}.sw[data-bg=blue]{background:#eaf2fb}.sw[data-bg=green]{background:#eef6e8}
+.tg{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.tg input{width:24px;height:24px;accent-color:var(--blue)}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 4px;min-height:44px;font-size:16px}
+.ask{display:none;gap:8px;align-items:center;font-size:16px}.ask.on{display:flex}
+</style>
+<header class="top wrap">
+  <h1>Priprema za test: sličnost trokuta</h1>
+  <ul class="lead">
+    <li>Riješi zadatke jedne cjeline.</li>
+    <li>Tada se otvori grana umne mape. Složi je sam.</li>
+    <li>Kad složiš sve 4 grane, čeka te završni izazov.</li>
+  </ul>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 0 zadataka</b>
+    <button class="reset" id="reset">Kreni ispočetka</button>
+    <span class="ask" id="ask">Obrisati sav napredak? <button class="sbtn" id="yes">Da</button><button class="sbtn" id="no">Ne</button></span>
+  </div>
+  <div class="set" aria-label="Postavke čitanja">
+    <div class="g">Slova: <button class="sbtn" data-fs="-1" aria-label="Manja slova">A−</button><button class="sbtn" data-fs="1" aria-label="Veća slova">A+</button></div>
+    <div class="g">Pismo: <button class="sbtn" data-font="lex">Lexend</button><button class="sbtn" data-font="atk">Atkinson</button></div>
+    <div class="g">Pozadina: <button class="sw" data-bg="cream" aria-label="Krem"></button><button class="sw" data-bg="white" aria-label="Bijela"></button><button class="sw" data-bg="blue" aria-label="Plavkasta"></button><button class="sw" data-bg="green" aria-label="Zelenkasta"></button></div>
+    <label class="tg"><input type="checkbox" id="stepmode"> Korak po korak</label>
+    <button class="sbtn" id="calcbtn">Kalkulator</button>
+  </div>
+</header>
+
+<style>
+.mapband{padding:18px 0 6px}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px) minmax(0,1fr);grid-template-areas:"o hub t" "s hub p";gap:24px 64px;padding:18px;background:var(--paper);border:2px solid var(--line);border-radius:18px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.hub{grid-area:hub;align-self:center;position:relative;z-index:1;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--blue);color:#fff;font-weight:700;font-size:22px;line-height:1.2;padding:16px;transition:background .5s}
+.hub small{display:block;font-size:14px;font-weight:400;margin-top:6px}
+.hub.star{background:#f2b705;color:#2a1d00;box-shadow:0 0 0 8px light-dark(#fff1b8,#4a3c08)}
+.br{position:relative;z-index:1;background:var(--paper);border:3px dashed var(--line);border-radius:14px;padding:14px 16px}
+.br h3{font-size:21px;color:var(--mute)}
+.br.open{border-style:solid;border-color:var(--c)}.br.open h3{color:var(--c)}
+.br.done{box-shadow:0 5px 0 var(--c)}
+.lock{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.mini{height:10px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--c)}
+.leaves{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.leaves li{font-size:16px;line-height:1.5;padding:6px 10px 6px 12px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:0 8px 8px 0;animation:pop .45s}
+.build{margin:10px 0 0;font-size:16px}
+.chips{display:grid;gap:6px;margin-top:6px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.45;min-height:44px;text-align:left}
+.chip:hover{border-color:var(--c)}
+.chip.no{animation:shake .4s;border-color:var(--red)}
+.donemsg{margin:8px 0 0;font-weight:700;color:var(--c)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.br[data-b=o]{grid-area:o}.br[data-b=t]{grid-area:t}.br[data-b=s]{grid-area:s}.br[data-b=p]{grid-area:p}
+@media(max-width:780px){
+ .map{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "o" "t" "s" "p";gap:16px;padding:14px 14px 14px 32px}
+ .hub{width:160px;justify-self:center}#wires{display:none}
+ .map::before{content:"";position:absolute;left:15px;top:100px;bottom:40px;border-left:4px solid var(--line)}
+ .br::before{content:"";position:absolute;left:-20px;top:24px;width:18px;border-top:4px solid var(--c)}
+}
+</style>
+<section class="mapband wrap" aria-label="Umna mapa">
+  <div class="map" id="map"><svg id="wires" aria-hidden="true"></svg>
+    <div class="hub" id="hub">Sličnost<small id="hubsub">0 / 4 grane</small></div></div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 0}
+.tab{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px 12px 0 0;padding:10px 16px;min-height:48px;font-weight:700;border-bottom-width:6px}
+.tab.on{border-color:var(--c);color:var(--c)}
+.tab .ok{color:var(--ok);margin-left:6px}
+.tab:disabled{opacity:.55;cursor:not-allowed}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);margin-bottom:30px}
+.sheet h2{font-size:clamp(26px,3.6vw,34px);color:var(--c)}
+.sheet h3.sub{font-size:23px;margin:26px 0 8px;color:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--c) 7%,transparent);border:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.card h4{margin:0 0 4px;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card p{margin:6px 0}
+.big{font-size:1.15em;font-weight:700;white-space:nowrap}
+.rz{display:inline-flex;gap:.3em;align-items:center;font-weight:700;font-size:1.15em;flex-wrap:wrap}
+.rz .v,.rz .u{padding:0 .35em;border-radius:6px;border:2px solid}
+.rz .v{color:var(--blue);border-color:var(--blue)}.rz .u{color:var(--red);border-color:var(--red)}
+.say{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;padding:2px 12px;min-height:36px;font-size:15px;flex:none}
+.no-tts .say{display:none}
+</style>
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Cjeline"></nav>
+  <article class="sheet" id="sheet"></article>
+</main>
+
+<style>
+.wid{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.wid svg{width:100%;height:auto;display:block;max-width:560px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:8px 14px;min-height:46px;background:var(--paper);color:var(--ink);text-align:left}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,transparent);font-weight:700}
+.sl{display:block;margin:12px 0}
+.sl input{width:100%;height:36px;accent-color:var(--c)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.nm{width:4.5em;font-weight:700}
+.blocks{display:flex;flex-wrap:wrap;gap:4px}
+.blocks i{font-style:normal;min-width:44px;height:40px;display:grid;place-items:center;background:var(--c);color:#fff;border-radius:6px;font-weight:700;font-size:16px;padding:0 4px}
+.sumline{font-weight:700;padding:8px 12px;border-radius:10px;background:var(--paper)}
+.sumline.y{color:var(--ok);border:2px solid var(--ok)}
+.ratio{display:grid;gap:6px;margin-top:10px}
+.ratio div{padding:6px 12px;background:var(--paper);border-radius:8px}
+.stepbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.instr{font-weight:700;min-height:3.4em;margin:8px 0}
+table.kt{border-collapse:collapse;margin-top:10px;width:100%;max-width:560px}
+.kt td,.kt th{border:2px solid var(--line);padding:6px 10px;text-align:right}.kt th{text-align:left;font-weight:600}
+</style>
+
+<style>
+.task{border:3px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.task.ok{border-color:var(--ok)}
+.thead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:16px}
+.tq{margin:8px 0;font-size:1.08em}
+.fig{max-width:420px;margin:8px 0}.fig svg{width:100%;height:auto;display:block}
+.bm{margin:8px 0;padding:10px;border:2px dashed var(--line);border-radius:10px}
+.bm .blocks i{background:color-mix(in srgb,var(--c) 75%,#000 0%);}
+.step{margin:10px 0;padding:10px 14px;border-radius:10px;background:var(--paper);border-left:6px solid var(--c)}
+.step.d{border-left-color:var(--ok);color:var(--mute)}
+.step.d b{color:var(--ok)}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ans input{font-size:20px;width:8em;padding:8px 12px;min-height:48px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:700}
+.ans input:focus{border-color:var(--blue)}
+.unit{color:var(--mute)}
+.btn{border:0;border-radius:10px;padding:8px 20px;min-height:48px;background:var(--blue);color:#fff;font-weight:700}
+.fb{min-height:1.6em;margin-top:6px;font-weight:700}.fb.y{color:var(--ok)}.fb.n{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.tool{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 14px;min-height:44px;font-size:16px}
+.tool.on{border-color:var(--c);color:var(--c);font-weight:700}
+.hint,.sol{margin-top:8px;padding:10px 14px;border-radius:10px}
+.hint{background:color-mix(in srgb,var(--hl) 50%,transparent)}
+.sol{border-left:5px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.sol ol{margin:0;padding-left:1.3em}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{outline:3px solid var(--c);outline-offset:2px}
+.btn.next{background:var(--ok)}
+.pad{margin-top:10px}
+.ptools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ptools .tool{min-height:42px;padding:4px 12px}
+.padbox{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(color-mix(in srgb,var(--blue) 14%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--blue) 14%,transparent) 1px,transparent 1px);background-size:24px 24px;touch-action:none}
+.padbox canvas{display:block;width:100%;position:relative;z-index:1;cursor:crosshair}
+.padfig{position:absolute;inset:0;opacity:.55;pointer-events:none}.padfig svg{width:100%;height:100%}
+</style>
+
+<style>
+.calc{position:fixed;right:14px;bottom:14px;z-index:20;width:min(300px,calc(100% - 28px));background:var(--paper);border:3px solid var(--blue);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.calc[hidden]{display:none}
+.ch{display:flex;justify-content:space-between;align-items:center}
+.ch button{border:0;background:none;color:var(--ink);font-size:28px;min-width:44px;min-height:44px}
+.cd{display:block;text-align:right;font-size:28px;font-weight:700;padding:6px 10px;margin:6px 0;background:var(--bg);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keys button{min-height:50px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:21px;font-weight:700}
+.keys .op{color:var(--blue)}.keys .eq{background:var(--blue);color:#fff;border-color:var(--blue)}
+.calc .btn{width:100%;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;max-width:calc(100% - 28px);z-index:30;transition:transform .35s;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.foot{color:var(--mute);font-size:16px;margin:0 0 30px}
+</style>
+<p class="wrap foot">Brojeve upisuj s decimalnim zarezom (2,4) ili kao razlomak (9/8). Kalkulator smiješ koristiti uvijek.</p>
+<div class="calc" id="calc" hidden aria-label="Kalkulator">
+  <div class="ch"><b>Kalkulator</b><button id="cx" aria-label="Zatvori kalkulator">×</button></div>
+  <output class="cd" id="cd">0</output>
+  <div class="keys" id="keys"></div>
+  <button class="btn" id="cins">Upiši u odgovor</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const rz=(a,b,c,d)=>`<span class="rz"><span class="v">${a}</span>:<span class="u">${b}</span>=<span class="u">${c}</span>:<span class="v">${d}</span></span>`;
+const SEC=[
+{id:'o',name:'Omjer i razmjer',c:'#2b59d9',
+th:[['Omjer',`<p>Omjer uspoređuje dva broja.</p><p class="big">a : b = a / b</p><p>Primjer: 12 : 15 = 4 : 5. Oba broja smo podijelili s 3.</p>`],
+['Razmjer',`<p>Razmjer su dva jednaka omjera.</p><p>${rz('2','3','6','x')}</p><p><b style="color:var(--blue)">Plavi</b> su vanjski članovi. <b style="color:var(--red)">Crveni</b> su unutarnji.</p><p class="big">plavi · plavi = crveni · crveni</p><p>2 · x = 3 · 6</p>`],
+['Dijelovi',`<p>Omjer 3 : 4 : 5 znači:</p><p>3 + 4 + 5 = <b>12 dijelova</b>.</p><p>Jedan dio zovemo k.</p><p>Stranice su 3k, 4k i 5k.</p>`]],
+ex:`<p>${rz('x','3','12','15')}</p><p>1. Plavi: 15 · x</p><p>2. Crveni: 3 · 12 = 36</p><p>3. 15 · x = 36</p><p>4. x = 36 : 15 = <b>2,4</b></p>`,
+tasks:[
+{q:'Izračunaj x: 2 : 3 = 6 : x',a:9,h:'Plavi: 2 · x. Crveni: 3 · 6.',st:[['Crveni (unutarnji): 3 · 6 = ?',18],['2 · x = 18. Koliko je x = 18 : 2?',9]]},
+{q:'Izračunaj x: x : 3 = 12 : 15',a:2.4,h:'Plavi: 15 · x. Crveni: 3 · 12.',st:[['Crveni: 3 · 12 = ?',36],['15 · x = 36. Koliko je x = 36 : 15?',2.4]]},
+{q:'Izračunaj x: (2x − 1) : 5 = 7 : 4',a:39/8,h:'Plavi: 4 · (2x − 1). Crveni: 5 · 7. Pomnoži oba člana u zagradi.',st:[['Crveni: 5 · 7 = ?',35],['Plavi: 4 · (2x − 1) = 8x − ?',4],['8x − 4 = 35, pa je 8x = 35 + 4 = ?',39],['x = 39 : 8 = ?',4.875]]},
+{q:'Izračunaj x: 2 : 3 = (x + 2) : (2x − 5)',a:16,h:'Plavi: 2 · (2x − 5). Crveni: 3 · (x + 2).',st:[['Plavi: 2 · (2x − 5) = 4x − ?',10],['Crveni: 3 · (x + 2) = 3x + ?',6],['4x − 10 = 3x + 6. Prebaci: 4x − 3x = 6 + 10. Koliko je x?',16]]},
+{q:'Izračunaj x: (2x − 3) : (x − 3) = 2 : 5',a:9/8,h:'Plavi: 5 · (2x − 3). Crveni: (x − 3) · 2. Pazi: 2 · 3 = 6.',st:[['Plavi: 5 · (2x − 3) = 10x − ?',15],['Crveni: 2 · (x − 3) = 2x − ?',6],['10x − 15 = 2x − 6, pa je 8x = 15 − 6 = ?',9],['x = 9 : 8 = ?',1.125]]},
+{q:'Opseg trokuta je 48 cm. Stranice se odnose kao 3 : 4 : 5. Kolika je najdulja stranica?',a:20,u:'cm',bar:{p:[3,4,5],nm:['a','b','c'],t:'48 cm'},h:'Prebroji sve kockice. Jedna kockica = 48 : 12.',st:[['Koliko je ukupno dijelova? 3 + 4 + 5 = ?',12],['Jedan dio k = 48 : 12 = ?',4],['Najdulja stranica = 5 · 4 = ?',20]]},
+{q:'Opseg pravokutnika je 150 cm. Duljina i širina odnose se kao 3 : 2. Kolika je površina?',a:1350,u:'cm²',bar:{p:[3,2],nm:['a','b'],t:'75 cm'},h:'a + b je pola opsega.',st:[['a + b = 150 : 2 = ?',75],['Dijelova je 3 + 2 = 5. Jedan dio k = 75 : 5 = ?',15],['a = 3 · 15 = ?',45],['b = 2 · 15 = ?',30],['Površina P = 45 · 30 = ?',1350]]},
+{q:'Za 75 kolača treba 600 g brašna. Koliko brašna treba za 90 kolača?',a:720,u:'g',h:'Prvo izračunaj brašno za 1 kolač.',st:[['Brašno za 1 kolač: 600 : 75 = ?',8],['Za 90 kolača: 90 · 8 = ?',720]]},
+{q:'Za 75 kolača trebaju 3 jaja. Marta ima 5 jaja. Koliko najviše kolača može napraviti?',a:125,u:'kolača',h:'Koliko kolača daje 1 jaje?',st:[['Kolača po jednom jajetu: 75 : 3 = ?',25],['Za 5 jaja: 5 · 25 = ?',125]]},
+{q:'Josip je radio 4 sata, a Luka 3 sata. Ujak im je dao 280 €. Koliko pripada Josipu?',a:160,u:'€',bar:{p:[4,3],nm:['Josip','Luka'],t:'280 €'},h:'Jedna kockica = jedan sat rada.',st:[['Ukupno sati: 4 + 3 = ?',7],['Jedan sat vrijedi 280 : 7 = ?',40],['Josip: 4 · 40 = ?',160]]}],
+lv:[['a : b = a / b',1],['a : b = c : d → a · d = b · c',1],['a : b = c : d → a · c = b · d',0],['3 : 4 : 5 → 3k, 4k, 5k',1],['Omjer 2 : 3 jednak je omjeru 3 : 2',0],['Omjer se ne mijenja ako oba člana pomnožimo istim brojem',1]]},
+
+{id:'t',name:'Talesov poučak',c:'#c42626',
+th:[['Što kaže poučak',`<p>Imamo kut s vrhom A.</p><p>Krakove sijeku <b>usporedni pravci</b> (paralele).</p><p>Tada su dijelovi na jednom kraku <b>proporcionalni</b> dijelovima na drugom kraku.</p>`],
+['Formula',`<p class="big">|AD| : |AB| = |AE| : |AC|</p><p>Uvijek kreni od vrha A.</p><p>Za dužine na paralelama: |DE| : |BC| = |AD| : |AB|.</p>`],
+['Dijeljenje dužine',`<p>1. Iz A povuci pomoćni polupravac.</p><p>2. Šestarom nanesi jednake dijelove.</p><p>3. Spoji zadnju točku s B.</p><p>4. Povuci paralele.</p><p>Omjer 6 : 3 → 9 dijelova.</p>`]],
+ex:`<div class="fig">FIG1</div><p>|AE| : |AC| = |DE| : |BC|</p><p>${rz('15','18','3','x')}</p><p>15 · x = 18 · 3 = 54</p><p>x = 54 : 15 = <b>3,6 cm</b></p>`,
+tasks:[
+{q:'Na slici je DB ∥ EC. |AE| = 15 cm, |DE| = 3 cm, |AC| = 18 cm. Koliko je |BC|?',f:1,a:3.6,u:'cm',h:'15 : 18 = 3 : x',st:[['Postavi 15 : 18 = 3 : x. Crveni: 18 · 3 = ?',54],['15 · x = 54. x = 54 : 15 = ?',3.6]]},
+{q:'Ista slika. Koliko je |AD|?',f:1,a:12,u:'cm',h:'|AD| = |AE| − |DE|',st:[['|AD| = 15 − 3 = ?',12]]},
+{q:'Ista slika. Koliko je |AB|?',f:1,a:14.4,u:'cm',h:'|AB| = |AC| − |BC|',st:[['|AB| = 18 − 3,6 = ?',14.4]]},
+{q:'Pravci DK i ML su usporedni. |AM| = 18 cm, |AD| = 8 cm, |AK| = x + 1, |KL| = x + 4. Koliko je x?',f:2,a:11,h:'|AL| = (x + 1) + (x + 4). Onda (2x + 5) : 18 = (x + 1) : 8.',st:[['|AL| = (x + 1) + (x + 4) = 2x + ?',5],['(2x + 5) : 18 = (x + 1) : 8. Plavi: 8 · (2x + 5) = 16x + ?',40],['Crveni: 18 · (x + 1) = 18x + ?',18],['16x + 40 = 18x + 18. Tada je 22 = 2x. Koliko je x?',11]]},
+{q:'DE ∥ BC. |DE| = 30, |BC| = 40, |AD| = x, |DB| = 6. Koliko je x?',f:3,a:18,h:'30 : 40 = x : (x + 6)',st:[['30 : 40 = x : (x + 6). Plavi: 30 · (x + 6) = 30x + ?',180],['Crveni: 40 · x. 30x + 180 = 40x, pa je 180 = 10x. Koliko je x?',18]]},
+{q:'Stup visok 5 m baca sjenu 2,8 m. Stablo u isto vrijeme baca sjenu 6 m. Koliko je stablo visoko? (jedna decimala)',a:300/28,tol:.06,u:'m',h:'Visina : sjena je isti omjer. 5 : 2,8 = x : 6',st:[['5 : 2,8 = x : 6. Plavi: 5 · 6 = ?',30],['2,8 · x = 30. x = 30 : 2,8 ≈ ? (jedna decimala, kalkulator smiješ)',300/28,.06]]},
+{q:'Dužinu |AB| = 5,4 cm točka T dijeli u omjeru |AT| : |TB| = 6 : 3. Koliko je |AT|?',a:3.6,u:'cm',bar:{p:[6,3],nm:['AT','TB'],t:'5,4 cm'},h:'6 + 3 = 9 dijelova.',st:[['Dijelova: 6 + 3 = ?',9],['Jedan dio: 5,4 : 9 = ?',.6],['|AT| = 6 · 0,6 = ?',3.6]]},
+{q:'Dužinu dijelimo točkom T u omjeru 6 : 3. Koliko jednakih dijelova nanosimo na pomoćni polupravac?',o:['3','6','9','18'],a:2,h:'Zbroji članove omjera.',s:'6 + 3 = 9 dijelova. Paralelu povlačimo kroz 6. točku.'}],
+lv:[['Usporedni pravci sijeku krakove kuta proporcionalno',1],['Pravci moraju biti okomiti na krak',0],['|AD| : |AB| = |AE| : |AC|',1],['|DE| : |BC| = |DB| : |AD|',0],['Dužinu dijelimo pomoćnim polupravcem i paralelama',1],['Omjer 6 : 3 → nanosimo 9 jednakih dijelova',1]]},
+
+{id:'s',name:'Sličnost trokuta',c:'#c46a00',
+th:[['Slični trokuti',`<p>Imaju isti oblik. Jedan je povećan ili smanjen.</p><p>Kutovi su <b>jednaki</b>.</p><p>Stranice su <b>proporcionalne</b>.</p>`],
+['Koeficijent k',`<p class="big">k = a′ : a</p><p>k veći od 1 → trokut je veći.</p><p>k manji od 1 → trokut je manji.</p>`],
+['Opseg i površina',`<p class="big">O′ = k · O</p><p class="big">P′ = k · k · P</p><p>Površina raste brže! k = 2 → površina 4 puta veća.</p>`]],
+ex:`<p>a = 36, b = 24, c = 18, c′ = 27 (mm)</p><p>1. k = 27 : 18 = 1,5</p><p>2. a′ = 1,5 · 36 = 54 mm</p><p>3. b′ = 1,5 · 24 = 36 mm</p><p>4. O = 78 mm → O′ = 1,5 · 78 = 117 mm</p>`,
+tasks:[
+{q:'ΔABC ~ ΔA′B′C′. a = 36 mm, b = 24 mm, c = 18 mm, c′ = 27 mm. Koliki je k?',a:1.5,h:'k = c′ : c',st:[['k = 27 : 18 = ? (decimalni broj)',1.5]]},
+{q:'Isti trokuti. Koliko je a′?',a:54,u:'mm',h:'a′ = k · a',st:[['a′ = 1,5 · 36 = ?',54]]},
+{q:'Isti trokuti. Koliki je opseg O′?',a:117,u:'mm',h:'Prvo O = a + b + c.',st:[['O = 36 + 24 + 18 = ?',78],['O′ = 1,5 · 78 = ?',117]]},
+{q:'k = 5/2 = 2,5. Površina manjeg trokuta je 12 cm². Kolika je površina P′?',a:75,u:'cm²',h:'P′ = k · k · P',st:[['k · k = 2,5 · 2,5 = ?',6.25],['P′ = 6,25 · 12 = ?',75]]},
+{q:'Trokut ima stranice 72 mm, 36 mm i 48 mm. Sličan trokut ima opseg 234 mm. Koliko je b′ (b = 36 mm)?',a:54,u:'mm',h:'Prvo izračunaj O, pa k = O′ : O.',st:[['O = 72 + 36 + 48 = ?',156],['k = 234 : 156 = ?',1.5],['b′ = 1,5 · 36 = ?',54]]},
+{q:'Jesu li slični trokuti sa stranicama 5, 9, 12 cm i 30, 55, 72 cm?',o:['Da','Ne'],a:1,h:'Izračunaj sva tri omjera. Moraju biti jednaki.',s:'30 : 5 = 6. 55 : 9 ≈ 6,11. 72 : 12 = 6. Omjeri nisu jednaki → nisu slični.'},
+{q:'Trokuti su slični, k = 3. Koliko je puta površina većeg trokuta veća?',a:9,u:'puta',h:'k · k',st:[['k · k = 3 · 3 = ?',9]]},
+{q:'Trokut 2, 3, 4 sličan je trokutu 3; 4,5; 6. Koliki je k (od manjeg prema većem)?',a:1.5,h:'k = 3 : 2',st:[['k = 3 : 2 = ?',1.5]]}],
+lv:[['Odgovarajući kutovi su jednaki',1],['Odgovarajuće stranice su proporcionalne',1],['Slični trokuti uvijek imaju jednake stranice',0],['k = a′ : a',1],['O′ = k · O, P′ = k · k · P',1],['P′ = k · P',0]]},
+
+{id:'p',name:'Poučci o sličnosti',c:'#0d7f81',
+th:[['SSS',`<p>Sve <b>tri stranice</b> su proporcionalne.</p>`],['SKS',`<p><b>Dvije stranice</b> su proporcionalne.</p><p><b>Kut između njih</b> je jednak.</p>`],['SSK',`<p><b>Dvije stranice</b> su proporcionalne.</p><p>Jednak je <b>kut nasuprot većoj</b> od njih.</p>`],['KK',`<p><b>Dva kuta</b> su jednaka.</p><p>Treći je onda isto jednak (zbroj je 180°).</p>`]],
+ex:`<p>Prvi trokut: 60° i 50°. Drugi: 50° i 70°.</p><p>1. Treći kut prvog: 180 − 60 − 50 = 70°</p><p>2. Oba imaju 50° i 70°.</p><p>3. Slični su po <b>KK</b>.</p>`,
+tasks:[
+{q:'Prvi trokut ima kutove 60° i 50°. Drugi ima 50° i 70°. Po kojem su poučku slični?',o:['SSS','SKS','SSK','KK'],a:3,h:'Izračunaj treći kut prvog trokuta.',s:'180° − 60° − 50° = 70°. Dva para jednakih kutova → KK.'},
+{q:'Trokut ima kutove 35° i 65°. Koliki je treći kut?',a:80,u:'°',h:'Zbroj kutova je 180°.',st:[['180 − 35 = ?',145],['145 − 65 = ?',80]]},
+{q:'Stranice 8 cm i 12 cm zatvaraju kut 50°. U drugom trokutu 12 cm i 18 cm zatvaraju 50°. Koji poučak?',o:['SSS','SKS','SSK','KK'],a:1,h:'Je li kut između stranica?',s:'12 : 8 = 1,5 i 18 : 12 = 1,5. Kut je između njih → SKS.'},
+{q:'Trokuti sa stranicama 20, 18, 12 i 5; 4,5; 3. Koji poučak i koliki je k?',o:['SSS, k = 4','SKS, k = 4','SSS, k = 3','Nisu slični'],a:0,h:'20 : 5, 18 : 4,5, 12 : 3',s:'Sva tri omjera su 4 → SSS, k = 4.'},
+{q:'Pravokutni trokut DEF ima katete 6 i 8. Pravokutni trokut ABC ima katete 9 i 12, hipotenuzu 15. Kolika je hipotenuza x trokuta DEF?',a:10,h:'6 : 9 = 2 : 3. Onda x : 15 = 2 : 3.',st:[['x : 15 = 2 : 3. Crveni: 15 · 2 = ?',30],['3 · x = 30. Koliko je x?',10]]},
+{q:'ΔABC ~ ΔDEF. |AB| = 3, |DE| = 5, |EF| = 4, |BC| = x. Koliko je x?',a:2.4,h:'x : 4 = 3 : 5',st:[['x : 4 = 3 : 5. Crveni: 4 · 3 = ?',12],['5 · x = 12. x = 12 : 5 = ?',2.4]]},
+{q:'Dvije stranice su proporcionalne. Jednak je kut nasuprot većoj od njih. Koji je to poučak?',o:['SSS','SKS','SSK','KK'],a:2,h:'Kut nije između stranica.',s:'SSK'},
+{q:'Jesu li dva jednakostranična trokuta uvijek slična?',o:['Da','Ne'],a:0,h:'Koliki su kutovi jednakostraničnog trokuta?',s:'Da. Svi kutovi su 60° → KK.'}],
+lv:[['SSS – sve tri stranice proporcionalne',1],['SKS – dvije stranice proporcionalne, kut između njih jednak',1],['SK – dovoljni su jedna stranica i jedan kut',0],['SSK – dvije stranice proporcionalne, kut nasuprot većoj jednak',1],['KK – dva para jednakih kutova',1],['SSK – kut nasuprot manjoj stranici',0]]},
+
+{id:'f',name:'Završni izazov',c:'#9a6b00',fin:1,
+th:[['Plan za test',`<p>1. Pročitaj polako. Podcrtaj brojeve.</p><p>2. Nacrtaj skicu.</p><p>3. Zapiši omjer ili razmjer.</p><p>4. Računaj korak po korak.</p><p>5. Provjeri: ima li rezultat smisla?</p>`]],
+ex:`<p>Riješi svih 10 zadataka. Središte mape postat će zlatno.</p>`,
+tasks:[
+{q:'Izračunaj x: 4 : x = 10 : 15',a:6,h:'Plavi: 4 · 15. Crveni: x · 10.',st:[['Plavi: 4 · 15 = ?',60],['10 · x = 60. Koliko je x?',6]]},
+{q:'Izračunaj x: (x + 1) : 3 = 5 : 2',a:6.5,h:'Plavi: 2 · (x + 1). Crveni: 3 · 5.',st:[['Plavi: 2 · (x + 1) = 2x + ?',2],['Crveni: 3 · 5 = ?',15],['2x + 2 = 15 → 2x = 13. Koliko je x?',6.5]]},
+{q:'Opseg trokuta je 60 cm. Stranice su u omjeru 3 : 4 : 5. Kolika je najkraća stranica?',a:15,u:'cm',bar:{p:[3,4,5],nm:['a','b','c'],t:'60 cm'},h:'12 dijelova.',st:[['3 + 4 + 5 = ?',12],['k = 60 : 12 = ?',5],['Najkraća = 3 · 5 = ?',15]]},
+{q:'Podijeli 400 € u omjeru 2 : 3 : 5. Koliki je najveći dio?',a:200,u:'€',bar:{p:[2,3,5],nm:['1.','2.','3.'],t:'400 €'},h:'10 dijelova.',st:[['2 + 3 + 5 = ?',10],['k = 400 : 10 = ?',40],['Najveći = 5 · 40 = ?',200]]},
+{q:'DE ∥ BC. |AD| = 4, |DB| = 6, |AE| = 5. Koliko je |EC|?',f:4,a:7.5,h:'4 : 6 = 5 : x',st:[['4 : 6 = 5 : x. Crveni: 6 · 5 = ?',30],['4 · x = 30. x = 30 : 4 = ?',7.5]]},
+{q:'Osoba visoka 1,6 m baca sjenu 2 m. Zgrada baca sjenu 15 m. Koliko je zgrada visoka?',a:12,u:'m',h:'1,6 : 2 = x : 15',st:[['1,6 : 2 = x : 15. Plavi: 1,6 · 15 = ?',24],['2 · x = 24. Koliko je x?',12]]},
+{q:'ΔABC ~ ΔA′B′C′, k = 3, P = 8 cm². Kolika je P′?',a:72,u:'cm²',h:'P′ = k · k · P',st:[['k · k = 3 · 3 = ?',9],['P′ = 9 · 8 = ?',72]]},
+{q:'Opseg trokuta je 45 cm. Koliki je opseg sličnog trokuta s k = 2/3?',a:30,u:'cm',h:'Prvo 45 : 3, pa puta 2.',st:[['45 : 3 = ?',15],['2 · 15 = ?',30]]},
+{q:'Prvi trokut ima kutove 40° i 75°. Drugi ima 75° i 65°. Jesu li slični?',o:['Da, KK','Ne'],a:0,h:'Izračunaj treći kut prvog.',s:'180° − 40° − 75° = 65° → KK.'},
+{q:'k = 2. Koliko je puta veća površina?',o:['2','4','8'],a:1,h:'k · k',s:'2 · 2 = 4 puta.'}]}
+];
+
+/* skice */
+const A=[30,170],R1=[340,28],R2=[340,196];
+const P=(r,t)=>{const R=r==1?R1:R2;return[A[0]+t*(R[0]-A[0]),A[1]+t*(R[1]-A[1])]};
+const FIG={
+1:{p:{D:[1,.72],E:[1,.9],B:[2,.72],C:[2,.9]},l:[['D','B'],['E','C']],t:[[1,0,.9,'15 cm',30],[1,.72,.9,'3 cm',12],[2,0,.9,'18 cm',30],[2,.72,.9,'?',12]]},
+2:{p:{D:[1,.4],M:[1,.9],K:[2,.4],L:[2,.9]},l:[['D','K'],['M','L']],t:[[1,0,.4,'8 cm',12],[1,0,.9,'18 cm',32],[2,0,.4,'x + 1',14],[2,.4,.9,'x + 4',14]]},
+3:{p:{D:[1,.68],B:[1,.92],E:[2,.68],C:[2,.92]},l:[['D','E'],['B','C']],t:[[1,0,.68,'x',12],[1,.68,.92,'6',12]],par:[['D','E','30'],['B','C','40']]},
+4:{p:{D:[1,.4],B:[1,1],E:[2,.4],C:[2,1]},l:[['D','E'],['B','C']],t:[[1,0,.4,'4',12],[1,.4,1,'6',12],[2,0,.4,'5',14],[2,.4,1,'?',14]]}};
+function fig(n){
+ const F=FIG[n];let s=`<svg viewBox="0 0 380 215" role="img" aria-label="Skica"><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">`;
+ s+=`<path d="M${A}L${P(1,1.06)}M${A}L${P(2,1.06)}"/>`;
+ for(const[a,b]of F.l)s+=`<path d="M${P(...F.p[a])}L${P(...F.p[b])}" stroke="#c42626" stroke-width="3"/>`;
+ s+=`</g><g font-family="Lexend,sans-serif" font-size="16" fill="currentColor"><circle cx="${A[0]}" cy="${A[1]}" r="4"/><text x="${A[0]-22}" y="${A[1]+5}" font-weight="700">A</text>`;
+ for(const k in F.p){const[x,y]=P(...F.p[k]);s+=`<circle cx="${x}" cy="${y}" r="4"/><text x="${x+6}" y="${F.p[k][0]==1?y-10:y+22}" font-weight="700">${k}</text>`}
+ for(const[r,a,b,txt,o]of F.t){const p=P(r,a),q=P(r,b),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);let nx=-dy/L,ny=dx/L;if((r==1&&ny>0)||(r==2&&ny<0)){nx=-nx;ny=-ny}
+  s+=`<text x="${(p[0]+q[0])/2+nx*o}" y="${(p[1]+q[1])/2+ny*o+5}" text-anchor="middle" fill="#1d4fc4" font-weight="700">${txt}</text>`}
+ for(const[a,b,txt]of F.par||[]){const p=P(...F.p[a]),q=P(...F.p[b]);s+=`<text x="${(p[0]+q[0])/2+8}" y="${(p[1]+q[1])/2+5}" fill="#c42626" font-weight="700">${txt}</text>`}
+ return s+`</g></svg>`}
+SEC[1].ex=SEC[1].ex.replace('FIG1',fig(1));
+
+/* stanje */
+const KEY='slicnost-8r-v1',CKEY='slicnost-8r-cfg';
+let st={d:{},lv:{},star:0},cfg={fs:19,font:'lex',bg:'cream',steps:true};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.d)st=r}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(CKEY)||'null');if(r)cfg={...cfg,...r}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem(CKEY,JSON.stringify(cfg))}catch(e){}};
+const tid=(s,i)=>s.id+i;
+const solved=s=>s.tasks.filter((_,i)=>st.d[tid(s,i)]).length;
+const complete=s=>solved(s)===s.tasks.length;
+const branches=SEC.filter(s=>!s.fin);
+const built=s=>(st.lv[s.id]||[]).length===s.lv.filter(x=>x[1]).length;
+let cur='o',sel={},tries={},stepI={},tix={},padOpen={},padData={},hintOpen={},solOpen={};
+const $=id=>document.getElementById(id);
+const fmt=n=>String(+(+n).toFixed(3)).replace('.',',');
+const hl=q=>q.replace(/(\d+(?:,\d+)?)/g,'<span class="n">$1</span>');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3400)};
+
+/* čitanje naglas */
+const TTS='speechSynthesis' in window;if(!TTS)document.body.classList.add('no-tts');
+function speak(txt){if(!TTS)return;try{speechSynthesis.cancel();
+ const t=txt.replace(/\|/g,'').replace(/∥/g,' paralelno s ').replace(/~/g,' slično ').replace(/Δ/g,' trokut ').replace(/′/g,' crtano').replace(/²/g,' kvadratnih').replace(/·/g,' puta ').replace(/−/g,' minus ').replace(/ : /g,' prema ').replace(/→/g,', ').replace(/°/g,' stupnjeva').replace(/\?/g,' koliko? ');
+ const u=new SpeechSynthesisUtterance(t);u.lang='hr-HR';u.rate=.88;const v=speechSynthesis.getVoices().find(v=>/^hr|^sr|^bs/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const readOf=el=>{const c=el.cloneNode(true);c.querySelectorAll('.say,svg,.tools,.nav,.ans,.pad,.thead').forEach(x=>x.remove());return c.innerText};
+
+/* postavke */
+function applyCfg(){const b=document.body;b.style.setProperty('--fs',cfg.fs+'px');b.classList.toggle('f-atk',cfg.font=='atk');
+ b.classList.remove('bg-white','bg-blue','bg-green');if(cfg.bg!='cream')b.classList.add('bg-'+cfg.bg);
+ document.querySelectorAll('[data-font]').forEach(x=>x.classList.toggle('on',x.dataset.font==cfg.font));
+ document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg==cfg.bg));
+ $('stepmode').checked=cfg.steps;setTimeout(wires,50)}
+document.querySelector('.set').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.fs){cfg.fs=Math.min(26,Math.max(16,cfg.fs+ +t.dataset.fs))}
+ if(t.dataset.font)cfg.font=t.dataset.font;if(t.dataset.bg)cfg.bg=t.dataset.bg;
+ if(t.id=='calcbtn'){$('calc').hidden=!$('calc').hidden;return}
+ saveCfg();applyCfg()});
+$('stepmode').onchange=e=>{cfg.steps=e.target.checked;saveCfg();renderTask()};
+
+/* kalkulator */
+let cexp='',lastInput=null;
+const KEYS=['7','8','9','÷','4','5','6','×','1','2','3','−','0',',','(',')','C','⌫','=','+'];
+$('keys').innerHTML=KEYS.map(k=>`<button class="${'÷×−+'.includes(k)?'op':k=='='?'eq':''}" data-k="${k}">${k}</button>`).join('');
+$('keys').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+ if(k=='C')cexp='';else if(k=='⌫')cexp=cexp.slice(0,-1);
+ else if(k=='='){const ex=cexp.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-').replace(/,/g,'.');
+  if(/^[\d+\-*/.() ]+$/.test(ex)){try{const r=Function('return ('+ex+')')();cexp=isFinite(r)?fmt(r):'greška'}catch(er){cexp='greška'}}}
+ else{if(cexp=='greška')cexp='';cexp+=k}
+ $('cd').textContent=cexp||'0'});
+$('cx').onclick=()=>$('calc').hidden=true;
+$('cins').onclick=()=>{if(lastInput&&document.body.contains(lastInput)&&!lastInput.disabled&&cexp&&cexp!='greška'){lastInput.value=cexp;lastInput.focus()}else toast('Prvo klikni u polje za odgovor.')};
+document.addEventListener('focusin',e=>{if(e.target.matches('.ans input'))lastInput=e.target});
+
+function progress(){const all=SEC.reduce((n,s)=>n+s.tasks.length,0),d=SEC.reduce((n,s)=>n+solved(s),0);
+ $('pbar').style.width=(100*d/all)+'%';$('ptxt').textContent=`${d} / ${all} zadataka`}
+
+/* umna mapa */
+function renderMap(){
+ const m=$('map');m.querySelectorAll('.br').forEach(e=>e.remove());
+ for(const s of branches){
+  const el=document.createElement('div');el.className='br';el.dataset.b=s.id;el.style.setProperty('--c',s.c);
+  const have=st.lv[s.id]||[];
+  if(!complete(s))el.innerHTML=`<h3>${s.name}</h3><p class="lock">Zaključano. Riješeno ${solved(s)} od ${s.tasks.length}.</p><div class="mini"><i style="width:${100*solved(s)/s.tasks.length}%"></i></div>`;
+  else{el.classList.add('open');if(built(s))el.classList.add('done');
+   let h=`<h3>${s.name}</h3><ul class="leaves">${have.map(i=>`<li>${s.lv[i][0]}</li>`).join('')}</ul>`;
+   if(built(s))h+=`<p class="donemsg">Grana je složena ✓</p>`;
+   else{const left=s.lv.filter(x=>x[1]).length-have.length;
+    h+=`<p class="build">Složi granu. Klikni još ${left} ${left==1?'točnu tvrdnju':'točne tvrdnje'}.</p><div class="chips">${s.lv.map((x,i)=>have.includes(i)?'':`<button class="chip" data-b="${s.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>`}
+   el.innerHTML=h}
+  m.appendChild(el)}
+ $('hub').classList.toggle('star',!!st.star);
+ $('hubsub').textContent=st.star?'Spreman si za test!':`${branches.filter(built).length} / 4 grane`;
+ wires()}
+function wires(){const m=$('map'),svg=$('wires');if(!m)return;const mr=m.getBoundingClientRect(),hr=$('hub').getBoundingClientRect();
+ const hx=hr.left+hr.width/2-mr.left,hy=hr.top+hr.height/2-mr.top;let s='';
+ m.querySelectorAll('.br').forEach(el=>{const r=el.getBoundingClientRect(),S=SEC.find(x=>x.id==el.dataset.b);
+  const left=r.left+r.width/2<hx+mr.left,x=(left?r.right:r.left)-mr.left,y=Math.min(Math.max(hy,r.top-mr.top+30),r.bottom-mr.top-30),open=complete(S),mx=(hx+x)/2;
+  s+=`<path d="M${hx},${hy} C${mx},${hy} ${mx},${y} ${x},${y}" fill="none" stroke="${open?S.c:'#9aa3b5'}" stroke-width="${built(S)?7:open?4:3}" stroke-linecap="round" ${open?'':'stroke-dasharray="6 8"'}/>`});
+ svg.innerHTML=s}
+const ro=new ResizeObserver(wires);ro.observe($('map'));
+
+function renderTabs(){const all4=branches.every(complete);
+ $('tabs').innerHTML=SEC.map(s=>{const lock=s.fin&&!all4;return`<button class="tab ${s.id==cur?'on':''}" style="--c:${s.c}" data-t="${s.id}" ${lock?'disabled':''}>${s.name}${complete(s)?'<span class="ok">✓</span>':''}${lock?' (zaključano)':''}</button>`}).join('')}
+
+/* interaktivni prikazi */
+const W={};
+W.o=el=>{const PR=[{n:'Trokut: opseg 48 cm, 3 : 4 : 5',p:[3,4,5],nm:['a','b','c'],tot:48,u:'cm'},{n:'Pravokutnik: a + b = 75 cm, 3 : 2',p:[3,2],nm:['a','b'],tot:75,u:'cm'},{n:'280 € u omjeru 4 : 3',p:[4,3],nm:['Josip','Luka'],tot:280,u:'€'}];let pi=0,k=1;
+ el.innerHTML=`<p>Odaberi zadatak. Pomiči klizač dok zbroj ne bude točan.</p><div class="seg">${PR.map((x,i)=>`<button class="opt" data-pi="${i}">${x.n}</button>`).join('')}</div><label class="sl">Jedna kockica k = <b class="kv"></b><input type="range" class="kr" min="1" value="1"></label><div class="rows"></div><p class="sumline"></p>`;
+ const kr=el.querySelector('.kr');
+ const draw=()=>{const x=PR[pi],S=x.p.reduce((a,b)=>a+b,0),tot=S*k;kr.max=Math.ceil(x.tot/S*2);
+  el.querySelectorAll('[data-pi]').forEach(b=>b.classList.toggle('sel',+b.dataset.pi==pi));el.querySelector('.kv').textContent=k;
+  el.querySelector('.rows').innerHTML=x.p.map((n,i)=>`<div class="row"><span class="nm">${x.nm[i]}</span><span class="blocks">${`<i>${k}</i>`.repeat(n)}</span><span>${n} · ${k} = <b>${n*k}</b> ${x.u}</span></div>`).join('');
+  const sl=el.querySelector('.sumline');sl.className='sumline'+(tot==x.tot?' y':'');
+  sl.textContent=`${S} kockica · ${k} = ${tot} ${x.u}. Cilj: ${x.tot} ${x.u}. `+(tot==x.tot?'Točno! ✓':tot<x.tot?'Premalo. Povećaj k.':'Previše. Smanji k.')};
+ el.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;pi=+b.dataset.pi;k=1;kr.value=1;draw()};
+ kr.oninput=()=>{k=+kr.value;draw()};draw()};
+
+W.t=el=>{el.innerHTML=`<p><b>1. Pomakni paralelu.</b> Omjeri ostaju jednaki.</p><svg viewBox="0 0 380 215" class="tl"></svg><label class="sl">Pomakni crtu BC <input type="range" class="tr" min="55" max="100" step="5" value="80"></label><div class="ratio"></div>
+ <p style="margin-top:22px"><b>2. Dijeljenje dužine na jednake dijelove</b></p><div class="stepbtns">Broj dijelova: <button class="tool nm-">−</button><b class="nv"></b><button class="tool nm+">+</button></div><svg viewBox="0 0 380 230" class="cs"></svg><p class="instr"></p><div class="stepbtns"><button class="tool back">← Natrag</button><button class="btn fwd">Sljedeći korak →</button></div>`;
+ const L1=20,L2=15,tl=el.querySelector('.tl'),tr=el.querySelector('.tr');
+ const dt=()=>{const t=tr.value/100,d=.4,pts={D:[1,d],B:[1,t],E:[2,d],C:[2,t]};
+  let s=`<g stroke="currentColor" stroke-width="2" fill="none"><path d="M${A}L${P(1,1.06)}M${A}L${P(2,1.06)}"/><path d="M${P(1,d)}L${P(2,d)}" stroke="#2b59d9" stroke-width="3"/><path d="M${P(1,t)}L${P(2,t)}" stroke="#c42626" stroke-width="3"/></g><g font-size="16" font-weight="700" fill="currentColor"><text x="8" y="175">A</text>`;
+  for(const k in pts){const[x,y]=P(...pts[k]);s+=`<circle cx="${x}" cy="${y}" r="4"/><text x="${x+6}" y="${pts[k][0]==1?y-10:y+22}">${k}</text>`}
+  tl.innerHTML=s+'</g>';const AD=L1*d,AB=L1*t,AE=L2*d,AC=L2*t;
+  el.querySelector('.ratio').innerHTML=`<div>|AD| : |AB| = ${fmt(AD)} : ${fmt(AB)} = <b>${fmt(AD/AB)}</b></div><div>|AE| : |AC| = ${fmt(AE)} : ${fmt(AC)} = <b>${fmt(AE/AC)}</b></div><div>Isti broj! To je Talesov poučak.</div>`};
+ tr.oninput=dt;dt();
+ let n=5,stp=0;const cs=el.querySelector('.cs');
+ const TX=()=>['Zadana je dužina AB.','Iz točke A povuci pomoćni polupravac, pod bilo kojim kutom.',`Šestarom nanesi ${n} jednakih dijelova na polupravac.`,`Spoji zadnju točku (${n}.) s točkom B.`,'Kroz ostale točke povuci paralele. Dužina AB je podijeljena na jednake dijelove.'];
+ const dc=()=>{const a=[30,50],b=[340,50],e=[330,215],pt=i=>[a[0]+i/(n+.5)*(e[0]-a[0]),a[1]+i/(n+.5)*(e[1]-a[1])],q=i=>[a[0]+i/n*(b[0]-a[0]),a[1]];
+  let s=`<g stroke="currentColor" stroke-width="3" fill="none"><path d="M${a}L${b}"/></g>`;
+  if(stp>=1)s+=`<path d="M${a}L${e}" stroke="currentColor" stroke-width="2" fill="none"/>`;
+  if(stp>=2)for(let i=1;i<=n;i++){const p=pt(i);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#2b59d9"/><text x="${p[0]-16}" y="${p[1]+18}" font-size="13" fill="currentColor">${i}</text>`}
+  if(stp>=3)s+=`<path d="M${pt(n)}L${b}" stroke="#c42626" stroke-width="3"/>`;
+  if(stp>=4)for(let i=1;i<n;i++)s+=`<path d="M${pt(i)}L${q(i)}" stroke="#c42626" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${q(i)[0]}" cy="50" r="4" fill="#c42626"/>`;
+  s+=`<g font-size="17" font-weight="700" fill="currentColor"><text x="22" y="38">A</text><text x="334" y="38">B</text></g>`;
+  cs.innerHTML=s;el.querySelector('.nv').textContent=n;el.querySelector('.instr').textContent=`Korak ${stp+1} od 5: `+TX()[stp]};
+ el.querySelector('.nm-').onclick=()=>{n=Math.max(2,n-1);dc()};el.querySelector('.nm\\+').onclick=()=>{n=Math.min(9,n+1);dc()};
+ el.querySelector('.fwd').onclick=()=>{stp=Math.min(4,stp+1);dc()};el.querySelector('.back').onclick=()=>{stp=Math.max(0,stp-1);dc()};dc()};
+
+W.s=el=>{const KS=[.5,1,1.5,2,2.5,3];el.innerHTML=`<p>Pomiči klizač. Plavi trokut ima stranice 3, 4, 5. Narančasti je k puta veći.</p><svg viewBox="0 0 400 232" class="sv"></svg><label class="sl">k = <b class="kv"></b><input type="range" class="kr" min="0" max="5" value="1"></label><table class="kt"></table>`;
+ const kr=el.querySelector('.kr'),sv=el.querySelector('.sv');
+ const d=()=>{const k=KS[kr.value],u=20,y0=212;let g='';for(let x=0;x<=400;x+=u)g+=`<path d="M${x} 0V232"/>`;for(let y=12;y<=232;y+=u)g+=`<path d="M0 ${y}H400"/>`;
+  sv.innerHTML=`<g stroke="currentColor" stroke-opacity=".12">${g}</g><path d="M20 ${y0}h${4*u}L20 ${y0-3*u}Z" fill="#2b59d955" stroke="#2b59d9" stroke-width="3"/><path d="M130 ${y0}h${4*u*k}L130 ${y0-3*u*k}Z" fill="#c46a0055" stroke="#c46a00" stroke-width="3"/>`;
+  el.querySelector('.kv').textContent=fmt(k);
+  el.querySelector('.kt').innerHTML=`<tr><th></th><th>Plavi</th><th>Narančasti</th></tr><tr><th>Stranice</th><td>3, 4, 5</td><td>${fmt(3*k)}, ${fmt(4*k)}, ${fmt(5*k)}</td></tr><tr><th>Opseg</th><td>12</td><td>12 · ${fmt(k)} = <b>${fmt(12*k)}</b></td></tr><tr><th>Površina</th><td>6</td><td>6 · ${fmt(k)} · ${fmt(k)} = <b>${fmt(6*k*k)}</b></td></tr>`};
+ kr.oninput=d;d()};
+
+W.p=el=>{const sm={A:[25,185],B:[135,185],C:[70,111]},lg={A:[195,185],B:[375,185],C:[270,65]};
+ const H={SSS:{s:['AB','AC','BC'],a:[],t:'Sve tri stranice su proporcionalne.'},SKS:{s:['AB','AC'],a:['A'],t:'Dvije stranice i kut između njih (kod A).'},SSK:{s:['AB','AC'],a:['C'],t:'Dvije stranice i kut nasuprot većoj stranici AB (kod C).'},KK:{s:[],a:['A','B'],t:'Dva para jednakih kutova.'}};let cur2='SSS';
+ el.innerHTML=`<p>Klikni poučak. Obojeno je ono što trebamo znati.</p><div class="seg">${Object.keys(H).map(k=>`<button class="opt" data-h="${k}">${k}</button>`).join('')}</div><svg viewBox="0 0 400 210" class="pv"></svg><p class="instr pt"></p>`;
+ const arc=(T,v,o1,o2,r)=>{const V=T[v],a=T[o1],b=T[o2],u1=[a[0]-V[0],a[1]-V[1]],u2=[b[0]-V[0],b[1]-V[1]],l1=Math.hypot(...u1),l2=Math.hypot(...u2),s=[V[0]+u1[0]/l1*r,V[1]+u1[1]/l1*r],e=[V[0]+u2[0]/l2*r,V[1]+u2[1]/l2*r],cr=u1[0]*u2[1]-u1[1]*u2[0];return`M${V}L${s}A${r} ${r} 0 0 ${cr>0?1:0} ${e}Z`};
+ const tri=(T,h,col,pr)=>{let s=`<path d="M${T.A}L${T.B}L${T.C}Z" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>`;
+  const op={A:['B','C'],B:['C','A'],C:['A','B']};for(const v of h.a)s+=`<path d="${arc(T,v,...op[v],28)}" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="2"/>`;
+  for(const sd of h.s)s+=`<path d="M${T[sd[0]]}L${T[sd[1]]}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`;
+  for(const v in T)s+=`<text x="${T[v][0]+(v=='A'?-18:v=='B'?6:-6)}" y="${T[v][1]+(v=='C'?-10:20)}" font-weight="700" font-size="16" fill="currentColor">${v}${pr}</text>`;return s};
+ const d=()=>{const h=H[cur2];el.querySelector('.pv').innerHTML=tri(sm,h,'#0d7f81','')+tri(lg,h,'#0d7f81','′');el.querySelector('.pt').textContent=`${cur2}: ${h.t}`;el.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('sel',b.dataset.h==cur2))};
+ el.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-h]');if(b){cur2=b.dataset.h;d()}};d()};
+
+/* stranica cjeline */
+function renderSheet(){
+ const s=SEC.find(x=>x.id==cur),sh=$('sheet');sh.style.setProperty('--c',s.c);
+ if(tix[s.id]===undefined){const f=s.tasks.findIndex((_,i)=>!st.d[tid(s,i)]);tix[s.id]=f<0?0:f}
+ sh.innerHTML=`<h2>${s.name}</h2>
+ <h3 class="sub">Podsjetnik</h3><div class="cards">${s.th.map(([h,b])=>`<div class="card" data-read><h4>${h}<button class="say">Pročitaj</button></h4>${b}</div>`).join('')}</div>
+ ${W[s.id]?`<h3 class="sub">Istraži</h3><div class="wid" id="wid"></div>`:''}
+ <h3 class="sub">Riješeni primjer</h3><div class="card" data-read><h4>Primjer<button class="say">Pročitaj</button></h4>${s.ex}</div>
+ <h3 class="sub">Zadaci</h3><div id="task"></div>`;
+ if(W[s.id])W[s.id]($('wid'));renderTask()}
+
+function barHTML(b){return`<div class="bm"><b>Model s kockicama</b> (ukupno ${b.t})${b.p.map((n,i)=>`<div class="row"><span class="nm">${b.nm[i]}</span><span class="blocks">${'<i>k</i>'.repeat(n)}</span></div>`).join('')}</div>`}
+
+function renderTask(){
+ const s=SEC.find(x=>x.id==cur),i=tix[s.id],t=s.tasks[i],id=tid(s,i),ok=st.d[id],box=$('task');if(!box)return;
+ const useSteps=cfg.steps&&t.st,si=stepI[id]||0;
+ let body='';
+ if(ok){body=`<div class="fb y">Točno ✓</div><div class="sol"><b>Rješenje:</b> ${t.st?`<ol>${t.st.map(([p,a])=>`<li>${hl(p)} → <b>${fmt(a)}</b></li>`).join('')}</ol>`:t.s}</div>`}
+ else if(t.o){body=`<div class="ans">${t.o.map((o,j)=>`<button class="opt ${sel[id]===j?'sel':''}" data-o="${j}">${o}</button>`).join('')}<button class="btn chk">Provjeri</button></div><div class="fb"></div>`}
+ else if(useSteps){body=t.st.slice(0,si).map(([p,a])=>`<div class="step d">${hl(p)} <b>${fmt(a)} ✓</b></div>`).join('')+
+  `<div class="step" data-read><div class="thead">Korak ${si+1} od ${t.st.length}<button class="say">Pročitaj</button></div>${hl(t.st[si][0])}<div class="ans"><input inputmode="decimal" autocomplete="off" aria-label="Odgovor koraka"><button class="btn chk">Provjeri</button></div><div class="fb"></div></div>`}
+ else body=`<div class="ans"><input inputmode="decimal" autocomplete="off" aria-label="Odgovor">${t.u?`<span class="unit">${t.u}</span>`:''}<button class="btn chk">Provjeri</button></div><div class="fb"></div>`;
+ const tk=`${id}-${useSteps?si:'x'}`;
+ box.innerHTML=`<div class="task ${ok?'ok':''}" data-read>
+  <div class="thead"><span>Zadatak ${i+1} od ${s.tasks.length}</span><button class="say">Pročitaj zadatak</button></div>
+  <p class="tq">${hl(t.q)}</p>${t.f?`<div class="fig">${fig(t.f)}</div>`:''}${t.bar?barHTML(t.bar):''}
+  ${body}
+  ${ok?'':`<div class="hint" ${hintOpen[id]?'':'hidden'}>${t.h}</div><div class="sol solx" ${solOpen[tk]?'':'hidden'}>${useSteps?`Odgovor ovog koraka je <b>${fmt(t.st[si][1])}</b>. Upiši ga i idi dalje.`:t.st?`<ol>${t.st.map(([p,a])=>`<li>${hl(p)} → <b>${fmt(a)}</b></li>`).join('')}</ol>`:t.s}</div>`}
+  <div class="tools">${ok?'':`<button class="tool hb">Savjet</button><button class="tool sb" ${tries[tk]>=2?'':'hidden'}>Pokaži odgovor</button>`}
+   <button class="tool pb ${padOpen[id]?'on':''}">Crtaj i računaj</button><button class="tool cb">Kalkulator</button></div>
+  <div class="pad" ${padOpen[id]?'':'hidden'}></div>
+  <div class="nav"><button class="tool prev" ${i==0?'disabled':''}>← Prethodni</button>
+   <div class="dots">${s.tasks.map((_,j)=>`<button class="dot ${st.d[tid(s,j)]?'done':''} ${j==i?'cur':''}" data-go="${j}" aria-label="Zadatak ${j+1}">${j+1}</button>`).join('')}</div>
+   <button class="${ok&&i<s.tasks.length-1?'btn next':'tool'} nxt" ${i==s.tasks.length-1?'disabled':''}>Sljedeći →</button></div></div>`;
+ if(padOpen[id])mountPad(box.querySelector('.pad'),id,t.f);
+ const inp=box.querySelector('.ans input');if(inp&&document.activeElement&&document.activeElement.closest('#task'))inp.focus()}
+
+/* bilježnica za crtanje */
+function mountPad(host,id,f){
+ host.innerHTML=`<div class="ptools"><button class="tool on" data-m="pen" data-c="#1d4fc4">Plava</button><button class="tool" data-m="pen" data-c="#c42626">Crvena</button><button class="tool" data-m="line" data-c="#1d4fc4">Ravna crta</button><button class="tool" data-m="er">Gumica</button><button class="tool" data-a="undo">Poništi</button><button class="tool" data-a="clr">Obriši sve</button></div><div class="padbox">${f?`<div class="padfig">${fig(f)}</div>`:''}<canvas></canvas></div>`;
+ const cv=host.querySelector('canvas'),box=host.querySelector('.padbox'),W0=box.clientWidth||600,H0=f?Math.round(W0*215/380):Math.max(260,Math.round(W0*.5)),dpr=window.devicePixelRatio||1;
+ cv.width=W0*dpr;cv.height=H0*dpr;cv.style.height=H0+'px';const c=cv.getContext('2d');c.scale(dpr,dpr);c.lineCap=c.lineJoin='round';
+ let mode='pen',col='#1d4fc4',down=false,start=null,snap=null;const undo=[];
+ if(padData[id]){const im=new Image();im.onload=()=>c.drawImage(im,0,0,W0,H0);im.src=padData[id]}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W0/r.width,(e.clientY-r.top)*H0/r.height]};
+ const store=()=>{try{padData[id]=cv.toDataURL()}catch(e){}};
+ cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);down=true;start=pos(e);undo.push(c.getImageData(0,0,cv.width,cv.height));if(undo.length>25)undo.shift();snap=undo[undo.length-1];
+  c.globalCompositeOperation=mode=='er'?'destination-out':'source-over';c.strokeStyle=col;c.lineWidth=mode=='er'?22:3;c.beginPath();c.moveTo(...start)};
+ cv.onpointermove=e=>{if(!down)return;const p=pos(e);if(mode=='line'){c.putImageData(snap,0,0);c.beginPath();c.moveTo(...start);c.lineTo(...p);c.stroke()}else{c.lineTo(...p);c.stroke()}};
+ cv.onpointerup=cv.onpointercancel=()=>{if(down){down=false;c.globalCompositeOperation='source-over';store()}};
+ host.querySelector('.ptools').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a=='undo'){const u=undo.pop();if(u){c.putImageData(u,0,0);store()}return}
+  if(b.dataset.a=='clr'){undo.push(c.getImageData(0,0,cv.width,cv.height));c.clearRect(0,0,W0,H0);store();return}
+  mode=b.dataset.m;if(b.dataset.c)col=b.dataset.c;host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x==b))}}
+
+/* provjera */
+function num(v){v=v.trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[°a-zčćšđž²€]+$/i,'');
+ if(v.includes('/')){const[a,b]=v.split('/').map(Number);return b?a/b:NaN}return v===''?NaN:Number(v)}
+const near=(v,a,tol)=>Math.abs(v-a)<=(tol||Math.max(1e-6,Math.abs(a)*1e-3));
+const PRAISE=['Točno! Bravo!','Odlično!','Super!','Tako je!','Izvrsno!'];
+function check(){
+ const s=SEC.find(x=>x.id==cur),i=tix[s.id],t=s.tasks[i],id=tid(s,i),box=$('task'),fb=box.querySelector('.fb');
+ const useSteps=cfg.steps&&t.st,si=stepI[id]||0,tk=`${id}-${useSteps?si:'x'}`;let good;
+ if(t.o){if(sel[id]===undefined){fb.className='fb n';fb.textContent='Odaberi jedan odgovor.';return}good=sel[id]===t.a}
+ else{const v=num(box.querySelector('.ans input').value);if(isNaN(v)){fb.className='fb n';fb.textContent='Upiši broj. Na primjer 2,4 ili 9/8.';return}
+  good=useSteps?near(v,t.st[si][1],t.st[si][2]):near(v,t.a,t.tol)}
+ if(!good){tries[tk]=(tries[tk]||0)+1;fb.className='fb n';fb.textContent=tries[tk]>=2?'Još nije točno. Možeš pogledati odgovor.':'Nije točno. Pokušaj opet. Možeš pogledati savjet.';box.querySelector('.sb').hidden=tries[tk]<2;return}
+ if(useSteps&&si<t.st.length-1){stepI[id]=si+1;renderTask();const f=$('task').querySelector('.fb');f.className='fb y';f.textContent='Točno! Idemo na sljedeći korak.';return}
+ const was=complete(s);st.d[id]=1;save();progress();renderMap();renderTabs();renderTask();
+ const f=$('task').querySelector('.fb');f.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]+' ✓';
+ if(complete(s)&&!was){if(s.fin){st.star=1;save();renderMap();toast('Završni izazov je riješen! Spreman si za test.')}
+  else toast(`Otvorena je grana „${s.name}”. Složi je na umnoj mapi!`);
+  setTimeout(()=>$('map').scrollIntoView({behavior:'smooth',block:'start'}),900)}}
+
+$('sheet').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('say')){speak(readOf(b.closest('[data-read]')));return}
+ if(!b.closest('#task'))return;
+ const s=SEC.find(x=>x.id==cur),i=tix[s.id],t=s.tasks[i],id=tid(s,i);
+ if(b.dataset.o!==undefined&&!st.d[id]){sel[id]=+b.dataset.o;$('task').querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',+x.dataset.o===sel[id]))}
+ else if(b.classList.contains('chk'))check();
+ else if(b.classList.contains('hb')){hintOpen[id]=1;$('task').querySelector('.hint').hidden=false}
+ else if(b.classList.contains('sb')){const tk=`${id}-${cfg.steps&&t.st?(stepI[id]||0):'x'}`;solOpen[tk]=1;$('task').querySelector('.solx').hidden=false}
+ else if(b.classList.contains('pb')){padOpen[id]=!padOpen[id];renderTask()}
+ else if(b.classList.contains('cb')){$('calc').hidden=false}
+ else if(b.classList.contains('prev')){tix[s.id]=Math.max(0,i-1);renderTask()}
+ else if(b.classList.contains('nxt')){tix[s.id]=Math.min(s.tasks.length-1,i+1);renderTask()}
+ else if(b.dataset.go!==undefined){tix[s.id]=+b.dataset.go;renderTask()}});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ans input'))check()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;cur=b.dataset.t;renderTabs();renderSheet()});
+$('map').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const s=SEC.find(x=>x.id==c.dataset.b),i=+c.dataset.i;
+ if(s.lv[i][1]){(st.lv[s.id]=st.lv[s.id]||[]).push(i);save();renderMap();if(built(s))toast(`Grana „${s.name}” je složena!`)}
+ else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');toast('Ta tvrdnja nije točna. Pokušaj drugu.')}});
+$('reset').onclick=()=>$('ask').classList.add('on');$('no').onclick=()=>$('ask').classList.remove('on');
+$('yes').onclick=()=>{st={d:{},lv:{},star:0};save();sel={};tries={};stepI={};tix={};padData={};cur='o';$('ask').classList.remove('on');renderAll()};
+
+function renderAll(){progress();renderMap();renderTabs();renderSheet()}
+applyCfg();renderAll();
+}
+</script>
+</body>
+</html>
