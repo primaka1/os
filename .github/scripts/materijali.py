@@ -19,7 +19,8 @@ KORIJEN = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # Naslovi koji nisu teme lekcija (izbornici, pauze, testovi...) – ne postaju oznake
 OPCENITO = re.compile(r"""(?ix)^(
     bok|bravo|mini\ pauza|pauza|po[cč]etna|izbornik|odaberi.*|kako\ u[cč]iti.*|upute.*|
-    (probni\ |mje[sš]oviti\ |zavr[sš]ni\ |napredni\ )*(test|kviz|ispit).*|kviz|kartice.*|kalkulator|
+    (probni\ |probna\ |mje[sš]oviti\ |zavr[sš]ni\ |napredni\ |veliki\ |mini\ )*(test|kviz|ispit|provjera).*|kviz|
+    moj\ plan|nema[sš]\ ideju|[sš]to\ treba[sš].*|napi[sš]i.*|model\ story|kartice.*|kalkulator|
     pravil[ao]|pravila\ koja.*|pravilo\ u.*|razred|\d+\ .*|rezultat.*|generalna\ proba|pitanja.*|iz\ [zž]ivota|vje[zž]ba|vo[dđ]ena\ vje[zž]ba|
     tablica.*|klikni.*|moja\ gara[zž]a|veliki\ zavr[sš]ni\ krug|teorija.*|provjeri.*|pripremi.*|
     poredaj.*|spoji.*|to[cč]no\ ili\ neto[cč]no|to[cč]no|neto[cč]no|gotovo.*|nabroji.*|ponavljanje|lekcije?|sadr[zž]aj|kraj|
@@ -47,6 +48,7 @@ def kratko(t):
     """'🔟 Potencije – znanstveni zapis' -> 'Potencije'"""
     t = bez_emojija(t)
     t = re.sub(r"^\d+\.\s*", "", t)
+    t = re.sub(r"(?i)^unit\s*\d+\w*\s*[·:.–-]?\s*", "", t)   # 'Unit 3 · Past Simple' -> 'Past Simple'
     t = re.split(r"\s+[–—-]\s+|:\s|[!?]", t)[0]
     t = re.sub(r"[^\w)]+$", "", t).strip()
     return t[:1].upper() + t[1:] if t else t
@@ -55,6 +57,51 @@ def dodaj(lista, t):
     t = kratko(t)
     if 2 < len(t) <= 45 and not OPCENITO.match(t) and t.lower() not in [x.lower() for x in lista]:
         lista.append(t)
+
+# Oznake se svode na osnovni pojam: "Zbrajanje vektora" -> "Vektori", "Množenje razlomaka" -> "Razlomci".
+# Riječi koje opisuju radnju, a ne pojam (miču se s početka oznake)
+RADNJE = (r"zbrajanje|oduzimanje|mno[zž]enje|dijeljenje|djeljenje|pro[sš]irivanje|skra[cć]ivanje|kra[cć]enje|"
+          r"uspore[dđ]ivanje|ra[cč]unanje|crtanje|konstrukcija|rje[sš]avanje|[cč]itanje|zapisivanje|zapi[sš]i|"
+          r"pretvaranje|primjena|svojstva|vrste|pojam|potenciranje|zaokru[zž]ivanje|vrijednost|nejednakost|"
+          r"pojednostavni|[sš]to\ je|[sš]to\ su")
+RADNJA_NA_POCETKU = re.compile(rf"(?ix)^(?:(?:{RADNJE})\b(?:\s*,\s*|\s+i\s+|\s+)?)+(?:(?:s|sa|od|kod|u|na|za|kao)\s+)?")
+# Osnovni pojmovi: početak riječi -> naziv oznake (dodaj nove po potrebi)
+POJMOVI = [("razlom", "Razlomci"), ("vektor", "Vektori"), ("potencij", "Potencije"), ("izraz", "Izrazi"),
+           ("zamjenic", "Zamjenice"), ("mje[sš]ovit", "Mješoviti brojevi"), ("racionaln", "Racionalni brojevi"),
+           ("jednad[zž]b", "Jednadžbe"), ("dijagram", "Dijagrami"), ("posto[tc]", "Postotci"),
+           ("proporcional", "Proporcionalnost"), ("trokut", "Trokut"), ("mnogokut", "Mnogokuti"),
+           ("kru[zž]nic", "Kružnica"), ("klim", "Klima")]
+NEBITNE = {"i", "u", "s", "sa", "od", "do", "na", "za", "kod", "kao", "the", "and", "of", "a", "an"}
+
+def korijen(r):
+    r = r.lower()
+    return r[:-2] if len(r) >= 7 else r[:-1] if len(r) >= 5 else r
+
+def isti_korijen(a, b):
+    ka, kb = korijen(a), korijen(b)
+    k = min(len(ka), len(kb))
+    return k >= 4 and (ka.startswith(kb) or kb.startswith(ka))
+
+def sazmi(teme):
+    """Svedi oznake na osnovne pojmove i makni ponavljanja."""
+    jednorijecne = [t for t in teme if re.fullmatch(r"[\wČčĆćŽžŠšĐđ]+", t)]
+    van = []
+    for t in teme:
+        ostatak = RADNJA_NA_POCETKU.sub("", t).strip()
+        if not ostatak:            # npr. "Zbrajanje i oduzimanje" – samo radnja, bez pojma
+            continue
+        rijeci = [r for r in re.findall(r"[\wČčĆćŽžŠšĐđ]+", ostatak) if r.lower() not in NEBITNE]
+        novo = None
+        for r in rijeci:
+            novo = next((naziv for pocetak, naziv in POJMOVI if re.match(pocetak, r, re.I)), None)
+            if not novo:
+                novo = next((j for j in jednorijecne if j != t and isti_korijen(j, r)), None)
+            if novo:
+                break
+        novo = novo or t
+        if novo.lower() not in [x.lower() for x in van]:
+            van.append(novo)
+    return van
 
 def teme_lekcija(s, vidljivo, svi, tema):
     """Teme lekcija iz samog HTML-a: naslovi lekcija u podacima skripte i naslovi odjeljaka (h2)."""
@@ -77,7 +124,7 @@ def teme_lekcija(s, vidljivo, svi, tema):
     if not teme:
         for dio in re.split(r"\s+[–—-]\s+", bez_emojija(tema)):
             dodaj(teme, dio)
-    return teme[:12]
+    return sazmi(teme)[:12]
 
 def procitaj(putanja):
     s = open(putanja, encoding="utf-8", errors="ignore").read()
