@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Povijest 8. razred – Umna mapa sličica (1918.–1939.)</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2b2622; --muted:#6f665c; --line:#d9cfbf;
+    --jap:#c0392b; --naz:#5d4037; --pot:#1f6fb2; --kri:#2e7d4f; --gold:#d4a017;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{padding:22px 20px 10px;text-align:center}
+  h1{font-family:Georgia,"Times New Roman",serif;margin:0 0 4px;font-size:clamp(1.5rem,3.5vw,2.3rem)}
+  .sub{color:var(--muted);margin:0}
+  .bar{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+  .progress{flex:1 1 260px;max-width:460px;background:#e7dece;border-radius:999px;height:16px;overflow:hidden;position:relative}
+  .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f0c94a);width:0;transition:width .6s}
+  .count{font-weight:700;min-width:120px;text-align:center}
+  button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:9px 14px;background:var(--ink);color:#fff;font-weight:600}
+  button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  button:hover{filter:brightness(1.12)}
+  main{max-width:1100px;margin:0 auto;padding:10px 16px 40px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;box-shadow:0 2px 0 #e6dccb}
+  .help{font-size:.95rem;color:var(--muted);text-align:center;margin:6px 0 0}
+  svg{width:100%;height:auto;display:block}
+  .slot{cursor:pointer}
+  .slot .ring{fill:#fff;stroke-width:2.5;stroke-dasharray:5 4}
+  .slot.got .ring{stroke-dasharray:none;stroke-width:3.5}
+  .slot:hover .ring{fill:#fff7df}
+  .slot text.q{font-size:20px;font-weight:700;fill:#b9ad9b}
+  .slot text.emo{font-size:24px}
+  .slot text.lbl{font-size:11px;font-weight:600;fill:var(--ink)}
+  .branch{cursor:pointer}
+  .branch text{font-weight:700;fill:#fff;font-size:15px}
+  .pop{animation:pop .6s ease}
+  @keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+  .pop, .slot{transform-box:fill-box;transform-origin:center}
+  h2{font-family:Georgia,serif;margin:4px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:3px solid var(--gold)}
+  .timeline li{margin:0 0 10px;position:relative;padding-left:10px}
+  .timeline li::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--paper)}
+  .yr{font-weight:800;margin-right:6px}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+  .puzzle{border:1px dashed var(--line);border-radius:12px;padding:12px}
+  .puzzle input{font:inherit;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);width:100%;margin:8px 0}
+  .ok{color:var(--kri);font-weight:700}.no{color:var(--jap);font-weight:700}
+
+  .overlay{position:fixed;inset:0;background:rgba(30,24,18,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .overlay.show{display:flex}
+  .modal{background:var(--paper);border-radius:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px 20px 16px;border-top:8px solid var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 4px;font-family:Georgia,serif;font-size:1.25rem}
+  .modal .topic{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .opts{display:grid;gap:8px;margin:14px 0}
+  .opt{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:500}
+  .opt:hover{border-color:var(--ink)}
+  .opt.right{background:#e3f4e9;border-color:var(--kri)}
+  .opt.wrong{background:#fbe5e2;border-color:var(--jap)}
+  .info{background:#fff7df;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin-top:8px}
+  .bigsticker{font-size:64px;text-align:center;margin:6px 0}
+  .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+  .notes{margin:8px 0 0;padding-left:18px}
+  .notes li{margin-bottom:5px}
+  .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .mini span{font-size:1.4rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed var(--line);background:#fff}
+  .mini span.got{border-style:solid}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .35s;z-index:60}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Umna mapa sličica: Svijet od 1918. do 1939.</h1>
+  <p class="sub">Priprema za test iz povijesti – 8. razred</p>
+  <div class="bar">
+    <div class="progress"><span id="pbar"></span></div>
+    <div class="count" id="count">0 / 0 sličica</div>
+    <button id="btnTest">⚡ Brzi test (10 pitanja)</button>
+    <button class="ghost" id="btnReset">↺ Kreni ispočetka</button>
+  </div>
+  <p class="help">Klikni na prazan krug <b>?</b> i točno odgovori – osvojit ćeš sličicu za svoju umnu mapu. Klikni na veliki obojeni krug teme za bilješke.</p>
+</header>
+
+<main>
+  <div class="card"><svg id="map" viewBox="0 0 1000 800" role="img" aria-label="Umna mapa sa sličicama"></svg></div>
+
+  <div class="card">
+    <h2>📅 Vremenska crta – zapamti godine</h2>
+    <ul class="timeline" id="timeline"></ul>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Bonus zagonetke (ispremetana slova)</h2>
+    <div class="grid" id="puzzles"></div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Ispravi netočne tvrdnje</h2>
+    <div class="grid" id="fixes"></div>
+  </div>
+</main>
+
+<footer>Sretno na testu! 🍀 Napredak se sprema u ovom pregledniku.</footer>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOPICS = [
+  { id:"jap", name:"Militarizam u Japanu", short:["Militarizam","u Japanu"], icon:"🗾", color:"#c0392b", x:250, y:200, out:225,
+    notes:[
+      "Nakon Prvoga svjetskog rata Japan je jaka industrijska sila, ali <b>siromašan sirovinama</b> i prenapučen.",
+      "<b>Car Hirohito</b> vlada od <b>1926.</b> – štovan je kao božanstvo (šintoizam, kult cara).",
+      "<b>Militarizam</b> = veličanje vojske i rata; vojni krugovi sve više upravljaju državom.",
+      "Velika gospodarska kriza pogađa Japan → jačaju militaristi koji traže osvajanja.",
+      "<b>1931.</b> Japan zauzima kinesku <b>Mandžuriju</b> (1932. marionetska država Mandžukuo).",
+      "<b>1932.</b> atentat na japanskog premijera (Inukai) → kraj stranačkih vlada.",
+      "<b>1933.</b> Japan izlazi iz Lige naroda; <b>1936.</b> Antikominternski pakt s Njemačkom; <b>1937.</b> rat s Kinom."
+    ],
+    stickers:[
+      {e:"🌸",l:"Car Hirohito",q:"Koje je godine Hirohito postao japanski car?",o:["1926.","1922.","1932.","1918."],i:"Hirohito je postao car 1926. Japanci su ga štovali kao božanstvo, potomka božice Sunca."},
+      {e:"⛩️",l:"Kult cara",q:"Kako su Japanci u to doba gledali na svog cara?",o:["Kao na božanstvo kojem se duguje potpuna poslušnost","Kao na izabranog predsjednika","Kao na običnog službenika bez moći","Kao na stranog vladara"],i:"Kult cara (šintoizam) tražio je potpunu odanost caru i državi – to su militaristi iskorištavali."},
+      {e:"🎖️",l:"Militarizam",q:"Što je militarizam?",o:["Politika koja veliča vojsku i rat te im daje glavnu ulogu u državi","Pokret za mir i razoružanje","Vlast radnika i seljaka","Slobodna trgovina bez carina"],i:"U Japanu 1930-ih vojni krugovi (militaristi) preuzimaju glavnu riječ u politici."},
+      {e:"⛏️",l:"Sirovine",q:"Zašto je Japan želio osvajati nova područja?",o:["Nedostajalo mu je sirovina i prostora za brojno stanovništvo","Imao je previše sirovina pa ih je htio prodati","Želio je širiti demokraciju","Tako mu je naredila Liga naroda"],i:"Japanska industrija trebala je ugljen, željezo i naftu, a stanovništvo je brzo raslo."},
+      {e:"🗺️",l:"Mandžurija",q:"Koje je kinesko područje Japan zauzeo 1931. godine?",o:["Mandžuriju","Tibet","Mongoliju","Indokinu"],i:"1931. Japan zauzima Mandžuriju i 1932. ondje osniva marionetsku državu Mandžukuo."},
+      {e:"🗡️",l:"Atentat 1932.",q:"Što se dogodilo u Japanu 1932. godine?",o:["Atentat na japanskog premijera","Hirohito je postao car","Japan je postao republika","Japan je napao SAD"],i:"Mladi časnici ubili su premijera Inukaija 1932. Nakon toga vojska ima sve veću moć."},
+      {e:"🚪",l:"Izlazak iz Lige",q:"Što je Japan učinio kad je Liga naroda osudila zauzimanje Mandžurije?",o:["Izašao je iz Lige naroda (1933.)","Vratio je Mandžuriju Kini","Raspustio je vojsku","Postao je predsjednik Lige naroda"],i:"Japan 1933. napušta Ligu naroda – pokazuje da ne mari za međunarodni poredak."},
+      {e:"🤝",l:"Savez s Njemačkom",q:"S kojom je državom Japan 1936. sklopio Antikominternski pakt?",o:["S nacističkom Njemačkom","S Velikom Britanijom","Sa SAD-om","Sa Sovjetskim Savezom"],i:"Antikominternski pakt (1936.) bio je usmjeren protiv komunizma. Godinu kasnije (1937.) Japan započinje rat s Kinom."}
+    ]},
+  { id:"naz", name:"Nacizam u Njemačkoj", short:["Nacizam u","Njemačkoj"], icon:"🦅", color:"#5d4037", x:750, y:200, out:315,
+    notes:[
+      "<b>Nacionalsocijalistička njemačka radnička stranka</b> (nacistička stranka) osnovana je nakon Prvoga svjetskog rata; članovi su <b>nacisti</b>.",
+      "Vođa: austrijski Nijemac <b>Adolf Hitler</b>, autor knjige <b>„Mein Kampf”</b> („Moja borba”).",
+      "Stranačka vojska <b>SA</b> (Sturmabteilung, Jurišni odred) – <b>smeđekošuljaši</b> (po uzoru na fašiste).",
+      "<b>Nacistički rasizam</b>: lažna znanost o rasama; Nijemci kao „arijska rasa”; Židovi i Slaveni „manje vrijedni”; <b>antisemitizam</b> = nesnošljivost prema Židovima.",
+      "<b>Uzroci uspona:</b> Versajski ugovor, ratna odšteta, <b>inflacija</b> (vrhunac 1923.), Velika gospodarska kriza.",
+      "<b>1933.</b> predsjednik <b>Paul von Hindenburg</b> imenuje Hitlera <b>kancelarom</b>.",
+      "<b>1934.</b> Hindenburg umire → Hitler preuzima svu vlast, titula <b>führer</b> (vođa); sve stranke osim nacističke zabranjene; država = <b>Treći Reich</b>.",
+      "<b>1935.</b> <b>Nürnberški zakoni</b> – Židovima oduzeta građanska prava."
+    ],
+    stickers:[
+      {e:"📕",l:"Mein Kampf",q:"Kako se zove knjiga koju je napisao Adolf Hitler?",o:["Mein Kampf (Moja borba)","Kapital","Treći Reich","Arijski put"],i:"U knjizi „Mein Kampf” Hitler je iznio svoje rasističke i osvajačke ideje."},
+      {e:"🏛️",l:"Nacistička stranka",q:"Koji je puni naziv nacističke stranke?",o:["Nacionalsocijalistička njemačka radnička stranka","Njemačka demokratska stranka","Socijaldemokratska stranka Njemačke","Fašistička stranka Italije"],i:"Skraćeni naziv: nacistička stranka. Osnovana je nakon Prvoga svjetskog rata."},
+      {e:"🟫",l:"SA",q:"Kako su zvali pripadnike nacističke stranačke vojske SA?",o:["Smeđekošuljaši","Crnokošuljaši","Crvenokošuljaši","Plavokošuljaši"],i:"SA (Sturmabteilung) – Jurišni odred. Crnokošuljaši su bili talijanski fašisti, njima su nacisti bili uzor."},
+      {e:"💸",l:"Inflacija",q:"Što je inflacija?",o:["Brzo opadanje vrijednosti novca","Brzi rast plaća","Prekid rada radnika","Udruženje radnika"],i:"Vrhunac inflacije u Njemačkoj bio je 1923. – novac je gubio vrijednost iz sata u sat."},
+      {e:"📜",l:"Versajski ugovor",q:"Koji su mirovni ugovor nacisti htjeli poništiti?",o:["Versajski ugovor","Londonski ugovor","Rapalski ugovor","Antikominternski pakt"],i:"Nijemci su Versajski ugovor (1919.) smatrali nepravednim – morali su plaćati ogromnu ratnu odštetu."},
+      {e:"🗳️",l:"Kancelar 1933.",q:"Tko je 1933. godine imenovao Hitlera kancelarom (predsjednikom vlade)?",o:["Predsjednik Paul von Hindenburg","Benito Mussolini","Car Hirohito","Njemački narod na referendumu"],i:"Hindenburg je Hitlera imenovao kancelarom 1933. Nakon Hindenburgove smrti 1934. Hitler grabi svu vlast."},
+      {e:"🎌",l:"Führer",q:"Što na njemačkom znači službena Hitlerova titula „führer”?",o:["Vođa","Car","Kralj","Kancelar"],i:"Neformalni naziv države bio je Treći Reich (Treće Carstvo). Sve stranke osim nacističke bile su zabranjene."},
+      {e:"🧬",l:"Rasizam",q:"Što su nacisti tvrdili o germanskim narodima?",o:["Da pripadaju (nepostojećoj) arijskoj rasi nadmoćnoj svima","Da su jednaki svim drugim narodima","Da potječu od Slavena","Da su manje vrijedni od drugih"],i:"To je bila lažna znanost o rasama. Židove i Slavene nacisti su smatrali „manje vrijednima”."},
+      {e:"✡️",l:"Antisemitizam",q:"Što je antisemitizam?",o:["Nesnošljivost i mržnja prema Židovima","Ljubav prema domovini","Borba protiv komunizma","Zabrana svih stranaka"],i:"Nacisti su Židove lažno prikazivali kao krivce za sve nevolje Njemačke, iako Židovi nisu djelovali kao organizirana skupina."},
+      {e:"⚖️",l:"Nürnberški zakoni",q:"Što su odredili Nürnberški zakoni iz 1935.?",o:["Židovima su oduzeta građanska prava i zabranjeni brakovi s Nijemcima","Židovi su dobili pravo glasa","Ukinuta je nacistička stranka","Svi Nijemci morali su postati vojnici"],i:"Židovi više nisu smjeli sudjelovati u političkom životu ni raditi u državnim službama. Krvno podrijetlo (djedovi i bake) određivalo je „tko je Židov” – kršenje jednakosti pred zakonom."}
+    ]},
+  { id:"pot", name:"Potrošačko društvo i radnička prava", short:["Potrošačko društvo","i radnička prava"], icon:"🛍️", color:"#1f6fb2", x:250, y:600, out:135,
+    notes:[
+      "<b>Kapital</b> – novčana zarada, višak vrijednosti ostvaren nekom djelatnošću.",
+      "<b>Kapitalizam</b> – privatno vlasništvo nad tvrtkama i slobodna prodaja robe i usluga (<b>privatno poduzetništvo</b>).",
+      "<b>Tržišno gospodarstvo</b> – poduzetnici nude proizvode na tržištu (mogu se obogatiti ili propasti); najviše se razvija u SAD-u.",
+      "<b>Potrošačko društvo</b> – srednji sloj ima višak novca i kupuje sve više; bankarski krediti → „<b>živi sad, plati poslije</b>”.",
+      "<b>Henry Ford</b> uvodi <b>tekuću vrpcu</b> – pojeftinila i ubrzala proizvodnju automobila.",
+      "<b>Lude, sretne, zlatne dvadesete:</b> ples <b>charleston</b>, glazba <b>jazz</b>, kraće haljine, frizura <b>bubikopf</b>, zvučni film, <b>Hollywood</b>.",
+      "<b>Borba za radnička prava:</b> socijaldemokratske (radničke) stranke, <b>sindikat</b> (udruženje radnika), <b>štrajk</b>, <b>štrajkolomac</b>, <b>generalni štrajk</b> (1926. u UK)."
+    ],
+    stickers:[
+      {e:"💰",l:"Kapital",q:"Što je kapital?",o:["Novčana zarada, višak vrijednosti ostvaren nekom djelatnošću","Glavni grad države","Udruženje radnika","Prekid rada"],i:"Kapitalizam se temelji na privatnom vlasništvu nad tvrtkama i slobodnoj prodaji – to je privatno poduzetništvo."},
+      {e:"🏪",l:"Tržište",q:"U kojoj se zemlji najviše razvilo tržišno gospodarstvo?",o:["U SAD-u","U Japanu","U Sovjetskom Savezu","U Italiji"],i:"U tržišnom gospodarstvu poduzetnici nude proizvode i usluge na tržištu – mogu se obogatiti, ali i propasti."},
+      {e:"💳",l:"Krediti",q:"Koja izreka opisuje kupovanje na kredit u potrošačkom društvu?",o:["„Živi sad, plati poslije”","„Tko rano rani, dvije sreće grabi”","„Bez muke nema nauke”","„Štedi za crne dane”"],i:"Bankarski krediti omogućili su Amerikancima da kupuju automobile, kuće i kućanske aparate."},
+      {e:"🚗",l:"Ford i vrpca",q:"Što je Henry Ford uveo u svoje tvornice?",o:["Tekuću vrpcu","Osmosatno radno vrijeme za sve tvornice svijeta","Parni stroj","Sindikat"],i:"Tekuća vrpca pojeftinila je i ubrzala proizvodnju – automobil (Model T) postao je dostupan srednjem sloju."},
+      {e:"🎷",l:"Jazz i charleston",q:"Koji je ples bio najpopularniji u „ludim dvadesetima”?",o:["Charleston","Valcer","Tango","Kolo"],i:"Glazbeni stil tog doba bio je jazz. Dvadesete se zovu „lude, sretne, zlatne”."},
+      {e:"💇‍♀️",l:"Bubikopf",q:"Kako se zvala kratka ženska frizura 1920-ih?",o:["Bubikopf","Punđa","Pletenica","Perika"],i:"Žene su odbacile steznike i podsuknje, nosile kraće i uže haljine – simbol novih sloboda."},
+      {e:"🎬",l:"Hollywood",q:"Što je postao Hollywood u 1920-ima?",o:["Središte filmske industrije u SAD-u","Najveća tvornica automobila","Burza u New Yorku","Sjedište sindikata"],i:"Počinje era zvučnog filma, a Hollywood postaje filmsko središte svijeta."},
+      {e:"✊",l:"Sindikat",q:"Što je sindikat?",o:["Udruženje radnika","Vrsta bankarskog kredita","Tvornica s tekućom vrpcom","Politička stranka poslodavaca"],i:"Radnici su se udruživali u sindikate i socijaldemokratske (radničke) stranke kako bi se izborili za bolja prava."},
+      {e:"🪧",l:"Štrajk",q:"Kako se zove radnik koji nastavlja raditi za vrijeme štrajka?",o:["Štrajkolomac","Sindikalist","Poduzetnik","Kapitalist"],i:"Štrajk = prekid rada u cilju poboljšanja položaja radnika."},
+      {e:"🇬🇧",l:"Generalni štrajk",q:"Gdje je 1926. bio poznati generalni (opći) štrajk?",o:["U Ujedinjenom Kraljevstvu","U Japanu","U SAD-u","U Njemačkoj"],i:"Generalni štrajk = obustava rada svih radnika u gradu ili državi."}
+    ]},
+  { id:"kri", name:"Velika gospodarska kriza", short:["Velika","gospodarska kriza"], icon:"📉", color:"#2e7d4f", x:750, y:600, out:45,
+    notes:[
+      "Najrazornija gospodarska kriza u povijesti SAD-a počela je krajem <b>listopada 1929.</b> slomom burze u <b>Wall Streetu</b> (New York).",
+      "<b>Dionica</b> – vrijednosni papir koji predstavlja udio u vlasništvu tvrtke; prodaje se i kupuje na <b>burzi</b>.",
+      "<b>24. listopada 1929.</b> cijene dionica naglo padaju – <b>„crni četvrtak”</b>; još veći pad idući tjedan – <b>„crni ponedjeljak”</b>.",
+      "Posljedice: propast tvrtki, <b>mnoštvo nezaposlenih</b>, propast banaka, milijuni izgubili ušteđevine.",
+      "Uzroci: gospodarstvo 1920-ih napredovalo iznad stvarnih mogućnosti, potrošnja na kredit, tvornice previše proizvodile – <b>hiperprodukcija</b>.",
+      "Časopis <i>Variety</i>: „Wall St. Lays an Egg” – „snijeti jaje” = podbaciti.",
+      "Kriza se širi svijetom i u Njemačkoj jača naciste (1930. – 6,4 milijuna glasača, 1932. – 13,7 milijuna)."
+    ],
+    stickers:[
+      {e:"🖤",l:"Crni četvrtak",q:"Kojeg su datuma 1929. naglo pale cijene dionica na njujorškoj burzi („crni četvrtak”)?",o:["24. listopada 1929.","1. rujna 1929.","11. studenoga 1929.","24. prosinca 1929."],i:"Idući tjedan uslijedio je još veći pad – „crni ponedjeljak”."},
+      {e:"🏙️",l:"Wall Street",q:"Gdje je počela Velika gospodarska kriza?",o:["Na burzi u Wall Streetu u New Yorku","Na burzi u Londonu","U tvornicama Henryja Forda","U Berlinu"],i:"Wall Street je ulica u New Yorku u kojoj je burza."},
+      {e:"📄",l:"Dionica",q:"Što je dionica?",o:["Vrijednosni papir koji predstavlja udio u vlasništvu tvrtke","Novčanica od 100 dolara","Bankarski kredit za kuću","Ugovor o radu"],i:"Ako tvrtka dobro posluje, cijena dionica raste. Tvrtke prodajom dionica namiču novac."},
+      {e:"🏭",l:"Hiperprodukcija",q:"Kako se naziva pojava kada tvornice proizvode previše robe?",o:["Hiperprodukcija","Inflacija","Militarizam","Štrajk"],i:"Robe je bilo više nego što su ljudi mogli kupiti – gospodarstvo je raslo iznad stvarnih mogućnosti."},
+      {e:"🏦",l:"Propast banaka",q:"Zašto su se štediše gurale ispred banaka na početku krize?",o:["Htjeli su podići ušteđevinu prije nego banka propadne","Banke su dijelile besplatan novac","Htjeli su kupiti nove dionice","Čekali su posao u banci"],i:"Banke su propadale, a milijuni ljudi izgubili su godinama stjecane ušteđevine."},
+      {e:"👷",l:"Nezaposlenost",q:"Koja je bila jedna od najtežih posljedica krize za obične ljude?",o:["Mnoštvo radnika ostalo je bez posla","Plaće su se udvostručile","Svi su dobili nove automobile","Radno vrijeme je skraćeno uz istu plaću"],i:"Propale su mnoge tvrtke; kriza je trajala godinama."},
+      {e:"📰",l:"Variety",q:"Što u žargonu znači naslov „Wall Street je snio jaje”?",o:["Wall Street je podbacio, učinio nešto pogrešno","Wall Street je zaradio mnogo novca","Na Wall Streetu je otvorena farma","Wall Street je dobio novu zgradu"],i:"Časopis Variety pisao je o kazalištu (Stage), Broadwayu i filmu (Screen) – a vijest o slomu burze stavio je na naslovnicu."},
+      {e:"🌍",l:"Kriza i nacisti",q:"Kako je Velika gospodarska kriza utjecala na Njemačku?",o:["Porasla je nezaposlenost i popularnost nacista","Njemačka se brzo obogatila","Nacisti su izgubili sve glasove","Njemačka je postala kolonija SAD-a"],i:"Nacisti su obećavali posao i uzdizanje Njemačke u velesilu: 1930. imali su oko 6,4 milijuna glasača, a 1932. oko 13,7 milijuna."}
+    ]}
+];
+
+const TIMELINE = [
+  ["1922.","Fašisti (Mussolini) na vlasti u Italiji","naz"],
+  ["1923.","Vrhunac inflacije u Njemačkoj","naz"],
+  ["1926.","Hirohito postaje japanski car","jap"],
+  ["1926.","Generalni štrajk u Ujedinjenom Kraljevstvu","pot"],
+  ["1929.","24. listopada – „crni četvrtak”, slom burze u New Yorku","kri"],
+  ["1931.","Japan zauzima Mandžuriju","jap"],
+  ["1932.","Atentat na japanskog premijera","jap"],
+  ["1933.","Hindenburg imenuje Hitlera kancelarom; Japan izlazi iz Lige naroda","naz"],
+  ["1934.","Smrt predsjednika Hindenburga – Hitler postaje führer","naz"],
+  ["1935.","Nürnberški zakoni","naz"],
+  ["1936.","Antikominternski pakt Njemačke i Japana","jap"],
+  ["1937.","Japan započinje rat s Kinom","jap"]
+];
+
+const PUZZLES = [
+  {h:"„Misli da je bolji od drugih, O, SITNI BOLESNI UM!”",hint:"B _ _ _ _ _   M _ _ _ _ _ _ _ _",a:"benito mussolini",exp:"Benito Mussolini – vođa talijanskih fašista."},
+  {h:"„E moj SLABI INTERNETE, nikako ne mogu naći ime tog znanstvenika koji je zbog nacista morao otići iz Njemačke.”",hint:"A _ _ _ _ _   E _ _ _ _ _ _ _",a:"albert einstein",exp:"Albert Einstein – židovski znanstvenik koji je 1933. napustio Njemačku."}
+];
+
+const FIXES = [
+  {w:"Adolf Hitler imao je titulu führera, što na njemačkom znači car.",r:"…što na njemačkom znači <b>vođa</b>."},
+  {w:"U nacističkoj je Njemačkoj postojao dvostranački sustav, a neslužbeni naziv države bio je „Peti Reich”.",r:"Postojala je <b>samo jedna (nacistička) stranka</b>, a država se zvala <b>Treći Reich</b>."},
+  {w:"Nacisti su se zauzimali za poništenje Londonskog ugovora.",r:"…za poništenje <b>Versajskog ugovora</b>."},
+  {w:"Velika gospodarska kriza počela je slomom burze u Londonu 1933.",r:"…slomom burze u <b>New Yorku (Wall Street) 1929.</b>"}
+];
+
+// ---------- state ----------
+const KEY = "povijest8-umna-mapa-v1";
+let got = {};
+try { got = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { got = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(got)); } catch(e){} }
+
+const ALL = [];
+TOPICS.forEach(t => t.stickers.forEach((s,i) => { s.id = t.id+"-"+i; s.topic = t; ALL.push(s); }));
+
+// ---------- map ----------
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+function el(tag, attrs, parent){ const n=document.createElementNS(NS,tag); for(const k in attrs) n.setAttribute(k,attrs[k]); if(parent) parent.appendChild(n); return n; }
+function txt(parent, x, y, str, attrs={}){ const t=el("text",Object.assign({x,y,"text-anchor":"middle","dominant-baseline":"middle"},attrs),parent); t.textContent=str; return t; }
+
+function slotPos(t, i){
+  const n = t.stickers.length, spread = 240, R = 160;
+  const a = (t.out - spread/2 + spread*(i/(n-1))) * Math.PI/180;
+  return {x: t.x + R*Math.cos(a), y: t.y + R*Math.sin(a)};
+}
+
+function drawMap(){
+  svg.innerHTML = "";
+  const gLines = el("g",{},svg);
+  TOPICS.forEach(t => {
+    el("path",{d:`M500 400 Q ${(500+t.x)/2} ${t.y<400?400:400} ${t.x} ${t.y}`,stroke:t.color,"stroke-width":10,fill:"none","stroke-linecap":"round",opacity:.85},gLines);
+    t.stickers.forEach((s,i)=>{ const p=slotPos(t,i); el("line",{x1:t.x,y1:t.y,x2:p.x,y2:p.y,stroke:t.color,"stroke-width":2.5,opacity:.45},gLines); });
+  });
+  // centre
+  const c = el("g",{},svg);
+  el("circle",{cx:500,cy:400,r:88,fill:"#2b2622"},c);
+  el("circle",{cx:500,cy:400,r:80,fill:"none",stroke:"#d4a017","stroke-width":3,"stroke-dasharray":"3 5"},c);
+  txt(c,500,372,"SVIJET",{fill:"#fff","font-size":20,"font-weight":800});
+  txt(c,500,398,"1918. – 1939.",{fill:"#f0c94a","font-size":17,"font-weight":700});
+  const done = Object.keys(got).length;
+  txt(c,500,428,`${done}/${ALL.length} ⭐`,{fill:"#fff","font-size":15});
+
+  TOPICS.forEach(t=>{
+    const b = el("g",{class:"branch",tabindex:0},svg);
+    el("circle",{cx:t.x,cy:t.y,r:66,fill:t.color,stroke:"#fff","stroke-width":4},b);
+    txt(b,t.x,t.y-26,t.icon,{"font-size":26});
+    txt(b,t.x,t.y+2,t.short[0]);
+    txt(b,t.x,t.y+21,t.short[1]);
+    const n = t.stickers.filter(s=>got[s.id]).length;
+    txt(b,t.x,t.y+44,`${n}/${t.stickers.length}`,{"font-size":12,opacity:.9});
+    b.addEventListener("click",()=>openNotes(t));
+    b.addEventListener("keydown",e=>{ if(e.key==="Enter") openNotes(t); });
+
+    t.stickers.forEach((s,i)=>{
+      const p = slotPos(t,i), has = !!got[s.id];
+      const g = el("g",{class:"slot"+(has?" got":""),tabindex:0,"data-id":s.id},svg);
+      el("circle",{class:"ring",cx:p.x,cy:p.y,r:26,stroke:t.color},g);
+      if(has){
+        txt(g,p.x,p.y+1,s.e,{class:"emo"});
+        const words = s.l.split(" ");
+        if(words.length>1 && s.l.length>11){
+          const mid = Math.ceil(words.length/2);
+          txt(g,p.x,p.y+38,words.slice(0,mid).join(" "),{class:"lbl"});
+          txt(g,p.x,p.y+51,words.slice(mid).join(" "),{class:"lbl"});
+        } else txt(g,p.x,p.y+38,s.l,{class:"lbl"});
+      } else txt(g,p.x,p.y+1,"?",{class:"q"});
+      g.addEventListener("click",()=> has ? openFact(s) : openQuestion(s));
+      g.addEventListener("keydown",e=>{ if(e.key==="Enter") (has?openFact(s):openQuestion(s)); });
+    });
+  });
+  document.getElementById("count").textContent = `${done} / ${ALL.length} sličica`;
+  document.getElementById("pbar").style.width = (100*done/ALL.length)+"%";
+}
+
+// ---------- modal ----------
+const overlay = document.getElementById("overlay"), modal = document.getElementById("modal");
+function show(html, color){ modal.innerHTML = html; modal.style.borderTopColor = color||"#2b2622"; overlay.classList.add("show"); }
+function close(){ overlay.classList.remove("show"); testState=null; }
+overlay.addEventListener("click",e=>{ if(e.target===overlay) close(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+function award(s){
+  if(got[s.id]) return false;
+  got[s.id]=1; save(); drawMap();
+  const g = svg.querySelector(`[data-id="${s.id}"]`); if(g) g.classList.add("pop");
+  if(Object.keys(got).length===ALL.length) setTimeout(celebrate,500);
+  return true;
+}
+
+function questionHTML(s, extraTop=""){
+  const opts = shuffle(s.o.map((o,i)=>({o,ok:i===0})));
+  return {opts, html:`${extraTop}<div class="topic" style="color:${s.topic.color}">${s.topic.icon} ${s.topic.name}</div>
+    <h3>${s.q}</h3>
+    <div class="opts">${opts.map((x,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${x.o}</button>`).join("")}</div>
+    <div id="fb"></div><div class="actions" id="act"></div>`};
+}
+
+function bindQuestion(s, opts, onDone){
+  modal.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    const pick = opts[+b.dataset.i];
+    modal.querySelectorAll(".opt").forEach((bb,i)=>{ bb.disabled=true; if(opts[i].ok) bb.classList.add("right"); });
+    const fb = document.getElementById("fb");
+    if(pick.ok){
+      const isNew = award(s);
+      fb.innerHTML = `<div class="bigsticker pop">${s.e}</div><p class="ok" style="text-align:center">Točno! ${isNew?"Osvojila/osvojio si sličicu „"+s.l+"”.":"Ovu sličicu već imaš."}</p><div class="info">💡 ${s.i}</div>`;
+    } else {
+      b.classList.add("wrong");
+      fb.innerHTML = `<p class="no">Nije točno. Pogledaj zeleno označen odgovor.</p><div class="info">💡 ${s.i}</div>`;
+    }
+    onDone(pick.ok);
+  }));
+}
+
+function openQuestion(s){
+  const {opts,html} = questionHTML(s);
+  show(html, s.topic.color);
+  bindQuestion(s, opts, ok=>{
+    document.getElementById("act").innerHTML = ok
+      ? `<button id="nx">Sljedeća sličica ➜</button><button class="ghost" id="cl">Zatvori</button>`
+      : `<button id="again">Pokušaj ponovno</button><button class="ghost" id="cl">Zatvori</button>`;
+    document.getElementById("cl").onclick = close;
+    const a=document.getElementById("again"); if(a) a.onclick=()=>openQuestion(s);
+    const nx=document.getElementById("nx"); if(nx) nx.onclick=()=>{ const next=ALL.find(x=>!got[x.id]&&x.topic===s.topic)||ALL.find(x=>!got[x.id]); next?openQuestion(next):close(); };
+  });
+}
+
+function openFact(s){
+  show(`<div class="topic" style="color:${s.topic.color}">${s.topic.icon} ${s.topic.name}</div>
+    <div class="bigsticker">${s.e}</div><h3 style="text-align:center">${s.l}</h3>
+    <p><b>Pitanje:</b> ${s.q}<br><b>Odgovor:</b> ${s.o[0]}</p><div class="info">💡 ${s.i}</div>
+    <div class="actions"><button id="cl">Zatvori</button></div>`, s.topic.color);
+  document.getElementById("cl").onclick = close;
+}
+
+function openNotes(t){
+  const n = t.stickers.filter(s=>got[s.id]).length;
+  show(`<div class="topic" style="color:${t.color}">Bilješke</div><h3>${t.icon} ${t.name}</h3>
+    <ul class="notes">${t.notes.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p style="margin:12px 0 0"><b>Sličice ove teme: ${n}/${t.stickers.length}</b></p>
+    <div class="mini">${t.stickers.map(s=>`<span class="${got[s.id]?"got":""}" style="border-color:${t.color}" title="${got[s.id]?s.l:"još nije osvojeno"}">${got[s.id]?s.e:"?"}</span>`).join("")}</div>
+    <div class="actions">${n<t.stickers.length?`<button id="go" style="background:${t.color}">Skupljaj sličice ove teme</button>`:""}<button class="ghost" id="cl">Zatvori</button></div>`, t.color);
+  document.getElementById("cl").onclick = close;
+  const go=document.getElementById("go"); if(go) go.onclick=()=>openQuestion(t.stickers.find(s=>!got[s.id]));
+}
+
+// ---------- quick test ----------
+let testState=null;
+function startTest(){ testState={qs:shuffle(ALL).slice(0,10),i:0,score:0}; nextTest(); }
+function nextTest(){
+  const st=testState; if(!st) return;
+  if(st.i>=st.qs.length){
+    const p=st.score, msg = p>=9?"Odlično! 🏆":p>=7?"Vrlo dobro! 👏":p>=5?"Dobro – ponovi bilješke. 📚":"Ponovi gradivo pa pokušaj opet. 💪";
+    show(`<h3>Rezultat brzog testa</h3><div class="bigsticker">${p>=9?"🏆":p>=7?"🥈":p>=5?"📘":"🔁"}</div>
+      <p style="text-align:center;font-size:1.3rem"><b>${p} / ${st.qs.length}</b> točnih</p><p style="text-align:center">${msg}</p>
+      <div class="actions"><button id="again">Novi test</button><button class="ghost" id="cl">Zatvori</button></div>`);
+    document.getElementById("again").onclick=startTest; document.getElementById("cl").onclick=close; return;
+  }
+  const s=st.qs[st.i];
+  const {opts,html}=questionHTML(s,`<p style="margin:0 0 6px;color:#6f665c">⚡ Brzi test – pitanje ${st.i+1}/${st.qs.length} · bodovi: ${st.score}</p>`);
+  show(html,s.topic.color);
+  bindQuestion(s,opts,ok=>{
+    if(ok) st.score++;
+    document.getElementById("act").innerHTML=`<button id="nx">${st.i+1<st.qs.length?"Dalje ➜":"Pogledaj rezultat"}</button>`;
+    document.getElementById("nx").onclick=()=>{ st.i++; nextTest(); };
+  });
+}
+
+function celebrate(){
+  show(`<div class="bigsticker">🎉🏆🎉</div><h3 style="text-align:center">Umna mapa je potpuna!</h3>
+    <p style="text-align:center">Skupila/skupio si svih ${ALL.length} sličica. Spreman/spremna si za test!</p>
+    <div class="actions"><button id="cl">Super!</button></div>`,"#d4a017");
+  document.getElementById("cl").onclick=close;
+}
+
+// ---------- extra sections ----------
+const tcol = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+document.getElementById("timeline").innerHTML = TIMELINE.map(([y,e,t])=>`<li><span class="yr">${y}</span>${e}<span class="tag" style="background:${tcol[t].color}">${tcol[t].icon}</span></li>`).join("");
+
+document.getElementById("puzzles").innerHTML = PUZZLES.map((p,i)=>`<div class="puzzle"><p style="margin:0"><i>${p.h}</i></p>
+  <p style="margin:6px 0 0;font-family:monospace;font-size:1.05rem">${p.hint}</p>
+  <input id="pz${i}" placeholder="Upiši ime i prezime"><button data-p="${i}">Provjeri</button> <span id="pr${i}"></span></div>`).join("");
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
+  const i=+b.dataset.p, v=document.getElementById("pz"+i).value.trim().toLowerCase().replace(/\s+/g," ");
+  document.getElementById("pr"+i).innerHTML = v===PUZZLES[i].a ? `<span class="ok">✔ ${PUZZLES[i].exp}</span>` : `<span class="no">✘ Pokušaj ponovno.</span>`;
+}));
+
+document.getElementById("fixes").innerHTML = FIXES.map((f,i)=>`<div class="puzzle"><p style="margin:0">❌ ${f.w}</p>
+  <button class="ghost" style="margin-top:8px" data-f="${i}">Prikaži ispravak</button><p id="fx${i}" style="display:none;margin:8px 0 0" class="ok">✔ ${f.r}</p></div>`).join("");
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{ document.getElementById("fx"+b.dataset.f).style.display="block"; b.remove(); }));
+
+document.getElementById("btnTest").onclick=startTest;
+document.getElementById("btnReset").onclick=()=>{
+  show(`<h3>Kreni ispočetka?</h3><p>Sve osvojene sličice bit će uklonjene s umne mape.</p>
+    <div class="actions"><button id="yes" style="background:#c0392b">Da, obriši</button><button class="ghost" id="cl">Odustani</button></div>`);
+  document.getElementById("yes").onclick=()=>{ got={}; save(); drawMap(); close(); toast("Umna mapa je prazna – kreni skupljati!"); };
+  document.getElementById("cl").onclick=close;
+};
+
+drawMap();
+</script>
+</body>
+</html>
