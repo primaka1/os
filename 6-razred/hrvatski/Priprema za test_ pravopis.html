@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priprema za test: pravopis</title>
+<meta name="claude:search" content="Interaktivna priprema za test iz hrvatskog jezika za 6. razred: pravopis č i ć, đ i dž, ije i je te veliko početno slovo, prilagođena za učenike s disleksijom. Učenik bira slova u riječima, klikom označava riječi s velikim slovom, lovi pravopisne pogreške, igra brzu igru i piše diktat, a za svaku riješenu cjelinu slaže granu umne mape. Mirna kremasta bilježnica s velikim slovima i čitanjem naglas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap&subset=latin-ext">
+<style>
+/* VOICE: smiren i ohrabrujući; kratke rečenice, jedno pravilo u jednoj kartici
+   IDEA: bilježnica za pravopis u kojoj umna mapa raste s naučenim pravilima
+   PICTURE: umna mapa na vrhu; u zadacima kućice sa slovima koje se klikom mijenjaju
+   COLOUR and TYPE: krem papir, plava za č/ć, zelenoplava za đ/dž, narančasta za ije/je, crvena za veliko slovo; Lexend / Atkinson
+   LAYOUT: postavke, mapa, kartice cjelina, jedan zadatak na zaslonu */
+body{--tint:#fbf5e4;--bg:light-dark(var(--tint),#15181f);--paper:light-dark(#fffdf8,#1d212b);--ink:light-dark(#22262f,#eceef3);--mute:light-dark(#4b5464,#aeb6c5);--line:light-dark(#d9d2bf,#3a4152);--blue:light-dark(#1d4fc4,#93b3ff);--red:light-dark(#c42626,#ff948a);--hl:light-dark(#ffe873,#5d500f);--ok:light-dark(#0f7139,#79dda7);--fs:19px;--font:Lexend}
+body.bg-white{--tint:#ffffff}body.bg-blue{--tint:#eaf2fb}body.bg-green{--tint:#eef6e8}body.f-atk{--font:'Atkinson Hyperlegible'}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.75 var(--font),system-ui,sans-serif;letter-spacing:.02em;word-spacing:.08em;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.2;margin:0;letter-spacing:0}
+button,input{font:inherit;letter-spacing:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+mark{background:var(--hl);color:inherit;padding:0 .12em;border-radius:4px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:26px 0 6px}
+.top h1{font-size:clamp(30px,4.6vw,44px);color:var(--blue);text-wrap:balance}
+.lead{margin:10px 0 0;max-width:58ch}.lead li{margin:2px 0}
+.prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .6s}
+.prog b{white-space:nowrap}
+.set{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:10px 14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;font-size:16px}
+.set .g{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sbtn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:44px}
+.sbtn.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--line)}.sw.on{border-color:var(--blue)}
+.sw[data-bg=cream]{background:#fbf5e4}.sw[data-bg=white]{background:#fff}.sw[data-bg=blue]{background:#eaf2fb}.sw[data-bg=green]{background:#eef6e8}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 4px;min-height:44px;font-size:16px}
+.ask{display:none;gap:8px;align-items:center;font-size:16px}.ask.on{display:flex}
+</style>
+<header class="top wrap">
+  <h1>Priprema za test: pravopis</h1>
+  <ul class="lead">
+    <li>Č i Ć, Đ i DŽ, IJE i JE, veliko početno slovo.</li>
+    <li>Riješi zadatke jedne cjeline. Tada se otvori grana umne mape. Složi je sam.</li>
+    <li>Kad složiš svih 5 grana, čeka te Lovac na pogreške i diktat.</li>
+  </ul>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 0 zadataka</b>
+    <button class="reset" id="reset">Kreni ispočetka</button>
+    <span class="ask" id="ask">Obrisati sav napredak? <button class="sbtn" id="yes">Da</button><button class="sbtn" id="no">Ne</button></span>
+  </div>
+  <div class="set" aria-label="Postavke čitanja">
+    <div class="g">Slova: <button class="sbtn" data-fs="-1" aria-label="Manja slova">A−</button><button class="sbtn" data-fs="1" aria-label="Veća slova">A+</button></div>
+    <div class="g">Pismo: <button class="sbtn" data-font="lex">Lexend</button><button class="sbtn" data-font="atk">Atkinson</button></div>
+    <div class="g">Pozadina: <button class="sw" data-bg="cream" aria-label="Krem"></button><button class="sw" data-bg="white" aria-label="Bijela"></button><button class="sw" data-bg="blue" aria-label="Plavkasta"></button><button class="sw" data-bg="green" aria-label="Zelenkasta"></button></div>
+  </div>
+</header>
+
+<style>
+.mapband{padding:18px 0 6px}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px) minmax(0,1fr);grid-template-areas:"cc hub dz" "ij hub vs" "v2 v2 v2";gap:24px 64px;padding:18px;background:var(--paper);border:2px solid var(--line);border-radius:18px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.hub{grid-area:hub;align-self:center;position:relative;z-index:1;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--blue);color:#fff;font-weight:700;font-size:22px;line-height:1.2;padding:16px;transition:background .5s}
+.hub small{display:block;font-size:14px;font-weight:400;margin-top:6px}
+.hub.star{background:#f2b705;color:#2a1d00;box-shadow:0 0 0 8px light-dark(#fff1b8,#4a3c08)}
+.br{position:relative;z-index:1;background:var(--paper);border:3px dashed var(--line);border-radius:14px;padding:14px 16px}
+.br h3{font-size:21px;color:var(--mute)}
+.br.open{border-style:solid;border-color:var(--c)}.br.open h3{color:var(--c)}.br.done{box-shadow:0 5px 0 var(--c)}
+.lock{margin:4px 0 0;font-size:16px;color:var(--mute)}
+.mini{height:10px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--c)}
+.leaves{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.leaves li{font-size:16px;line-height:1.5;padding:6px 10px 6px 12px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:0 8px 8px 0;animation:pop .45s}
+.build{margin:10px 0 0;font-size:16px}
+.chips{display:grid;gap:6px;margin-top:6px}
+.chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.45;min-height:44px;text-align:left}
+.chip:hover{border-color:var(--c)}.chip.no{animation:shake .4s;border-color:var(--red)}
+.donemsg{margin:8px 0 0;font-weight:700;color:var(--c)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.br[data-b=cc]{grid-area:cc}.br[data-b=dz]{grid-area:dz}.br[data-b=ij]{grid-area:ij}.br[data-b=vs]{grid-area:vs}.br[data-b=v2]{grid-area:v2;justify-self:center;width:min(100%,560px)}
+@media(max-width:780px){
+ .map{grid-template-columns:minmax(0,1fr);grid-template-areas:"hub" "cc" "dz" "ij" "vs" "v2";gap:16px;padding:14px 14px 14px 32px}
+ .hub{width:160px;justify-self:center}#wires{display:none}.br[data-b=v2]{width:auto;justify-self:stretch}
+ .map::before{content:"";position:absolute;left:15px;top:100px;bottom:40px;border-left:4px solid var(--line)}
+ .br::before{content:"";position:absolute;left:-20px;top:24px;width:18px;border-top:4px solid var(--c)}
+}
+</style>
+<section class="mapband wrap" aria-label="Umna mapa">
+  <div class="map" id="map"><svg id="wires" aria-hidden="true"></svg>
+    <div class="hub" id="hub">Pravopis<small id="hubsub">0 / 5 grana</small></div></div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 0}
+.tab{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px 12px 0 0;padding:10px 16px;min-height:48px;font-weight:700;border-bottom-width:6px}
+.tab.on{border-color:var(--c);color:var(--c)}.tab .ok{color:var(--ok);margin-left:6px}.tab:disabled{opacity:.55;cursor:not-allowed}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:0 16px 16px 16px;padding:clamp(16px,3vw,32px);margin-bottom:30px}
+.sheet h2{font-size:clamp(26px,3.6vw,34px);color:var(--c)}
+.sheet h3.sub{font-size:23px;margin:26px 0 8px;color:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--c) 7%,transparent);border:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.card h4{margin:0 0 4px;font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card p{margin:6px 0}.card ul{margin:4px 0;padding-left:1.1em}.card li{margin:3px 0}
+.say{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;padding:2px 12px;min-height:36px;font-size:15px;flex:none}
+.no-tts .say{display:none}
+</style>
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Cjeline"></nav>
+  <article class="sheet" id="sheet"></article>
+</main>
+
+<style>
+.wid{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.gword{font-size:clamp(30px,6vw,44px);font-weight:700;text-align:center;margin:10px 0;letter-spacing:.04em}
+.gword .hole{display:inline-block;min-width:1.3em;border-bottom:4px solid var(--c);color:var(--c)}
+.gopts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.gopts button{min-width:90px;min-height:60px;font-size:26px;font-weight:700;border-radius:14px;border:3px solid var(--c);background:var(--paper);color:var(--ink)}
+.gfb{text-align:center;min-height:3.2em;margin-top:10px;font-weight:700}
+.gfb.y{color:var(--ok)}.gfb.n{color:var(--red)}
+.gtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:16px}
+.dict{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+.dict input{font-size:24px;padding:8px 12px;min-height:52px;border:3px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(100%,14em)}
+</style>
+
+<style>
+.task{border:3px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.task.ok{border-color:var(--ok)}
+.thead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:16px}
+.tq{margin:8px 0;font-weight:700}
+.txt{font-size:1.15em;line-height:2.3;margin:8px 0;word-spacing:.15em}
+.gap{display:inline-grid;place-items:center;min-width:1.6em;min-height:1.5em;padding:0 .2em;margin:0 1px;border:2px dashed var(--c);border-radius:8px;background:var(--paper);color:var(--c);font-weight:700;vertical-align:baseline;line-height:1.3}
+.gap.set{border-style:solid;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.gap.y{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.gap.n{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.w{border:2px solid transparent;background:none;color:var(--ink);border-radius:8px;padding:0 .2em;margin:0 -.05em;line-height:1.5;min-height:40px}
+.w:hover{border-color:var(--line)}
+.w.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);font-weight:700}
+.w.x{text-decoration:line-through 3px var(--red);border-color:var(--red)}
+.w.y{border-color:var(--ok);color:var(--ok)}.w.n{border-color:var(--red);color:var(--red)}
+.fix{color:var(--ok);font-weight:700;background:color-mix(in srgb,var(--ok) 12%,transparent);padding:0 .2em;border-radius:6px}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:8px 14px;min-height:48px;background:var(--paper);color:var(--ink);text-align:left}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,transparent);font-weight:700}
+.btn{border:0;border-radius:10px;padding:8px 20px;min-height:48px;background:var(--blue);color:#fff;font-weight:700}
+.fb{min-height:1.6em;margin-top:8px;font-weight:700}.fb.y{color:var(--ok)}.fb.n{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.tool{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 14px;min-height:44px;font-size:16px}
+.hint,.sol{margin-top:8px;padding:10px 14px;border-radius:10px}
+.hint{background:color-mix(in srgb,var(--hl) 50%,transparent)}
+.sol{border-left:5px solid var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}.dot.cur{outline:3px solid var(--c);outline-offset:2px}
+.btn.next{background:var(--ok)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;max-width:calc(100% - 28px);z-index:30;transition:transform .35s;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.foot{color:var(--mute);font-size:16px;margin:0 0 30px}
+</style>
+<p class="wrap foot">Pravila i primjeri usklađeni su s gradivom 6. razreda i Hrvatskim pravopisom. Kad nisi siguran, potraži srodnu riječ.</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SEC=[
+{id:'cc',name:'Č i Ć',c:'#2b59d9',
+th:[['Kako zvuče',`<p><b>Č</b> je tvrđi glas: <mark>č</mark>okolada, <mark>č</mark>ovjek.</p><p><b>Ć</b> je mekši glas: ku<mark>ć</mark>a, no<mark>ć</mark>.</p><p>Uho ponekad prevari. Zato pamti pravila.</p>`],
+['Č pišemo',`<ul><li>imenice na <b>-ač</b>: igrač, pisač, kupač, kolač</li><li>pridjevi na <b>-čki</b>: junački, đački</li><li>kad se <b>k</b> promijeni u <b>č</b>: ruka → ručni, junak → junače!</li><li><b>-čić</b>: kamenčić, lančić (prvo č, pa ć)</li><li>k → č: ruka → ručetina, majka → majčin</li><li>zapamti: čovjek, čaša, čitati, čarapa, mačka</li></ul>`],
+['Ć pišemo',`<ul><li>infinitiv na <b>-ći</b>: peći, reći, doći, ići, moći</li><li><b>ću, ćeš, će, ćemo, ćete</b></li><li>glagolski prilog sadašnji: pjevajući, čitajući</li><li>pridjevi za namjenu: kupaći kostim, pisaći stol</li><li>na <b>-ić</b>: stolić, Horvatić</li><li><b>t + j → ć</b>: brat → braća, cvijet → cvijeće</li><li><b>-oća</b>: hladnoća, vrućina</li><li><b>šć</b>: radošću, lišće</li><li>plemić, kamenčić</li></ul>`],
+['Pazi na parove',`<p>kupa<mark>č</mark> (osoba) – kupa<mark>ć</mark>i (kostim)</p><p>pisa<mark>č</mark> (uređaj) – pisa<mark>ć</mark>i (stol)</p><p>brija<mark>č</mark> – brija<mark>ć</mark>i aparat</p><p>Osoba ili stvar → <b>č</b>. Za što služi → <b>ć</b>.</p>`]],
+ex:`<p><b>Sutra ćemo ići na izlet.</b></p><p>ćemo → oblik pomoćnog glagola htjeti → <b>ć</b></p><p>ići → infinitiv na -ći → <b>ć</b></p>`,
+game:{o:['č','ć'],it:[['igra_','č','igrač – imenica na -ač'],['pe_i','ć','peći – infinitiv na -ći'],['_emo','ć','ćemo – uvijek ć'],['kupa_i kostim','ć','kupaći – za što služi'],['ru_ni sat','č','ruka → ručni (k → č)'],['bra_a','ć','brat → braća (t + j → ć)'],['juna_ki','č','junački – pridjev na -čki'],['čitaju_i','ć','čitajući – glagolski prilog sadašnji'],['stoli_','ć','stolić – na -ić'],['_ovjek','č','zapamti: čovjek'],['hladno_a','ć','hladnoća – na -oća'],['plemi_','ć','plemić – na -ić']]},
+tasks:[
+{k:'gap',q:'Klikni kućicu i odaberi č ili ć.',t:'igra[č|ć],  pe[ć|č]i,  [č|ć]ovjek,  ku[ć|č]a,  pisa[č|ć],  do[ć|č]i',e:'igrač, pisač – imenice na -ač. peći, doći – infinitiv na -ći. Čovjek i kuća – zapamti.'},
+{k:'gap',q:'Odaberi č ili ć.',t:'Sutra [ć|č]emo i[ć|č]i na izlet. Mama [ć|č]e ispe[ć|č]i kola[č|ć].',e:'ćemo, će – uvijek ć. ići, ispeći – infinitiv na -ći. kolač – imenica na -ač.'},
+{k:'gap',q:'Osoba ili namjena? Odaberi č ili ć.',t:'Kupa[č|ć] je obukao kupa[ć|č]i kostim. Pisa[ć|č]i stol stoji pokraj pisa[č|ć]a.',e:'kupač, pisač – osoba ili stvar (-ač). kupaći, pisaći – za što služi (-aći).'},
+{k:'gap',q:'Odaberi č ili ć.',t:'Pjevaju[ć|č]i, djeca su išla ku[ć|č]i. Juna[č|ć]e, pomozi nam!',e:'pjevajući – glagolski prilog sadašnji. kući – zapamti. junače – junak → junače (k → č).'},
+{k:'mc',q:'Koja je riječ točno napisana?',o:['šećer','šečer'],a:0,e:'Pišemo šećer s ć.'},
+{k:'mc',q:'Zašto u riječi „reći” pišemo ć?',o:['Infinitiv završava na -ći','To je imenica na -ač','Glas k promijenio se u č'],a:0,e:'reći, peći, doći, ići – infinitivi na -ći.'},
+{k:'gap',q:'Kako se riječ promijenila? Odaberi č ili ć.',t:'brat → bra[ć|č]a,  cvijet → cvije[ć|č]e,  ruka → ru[č|ć]ica,  vuk → vu[č|ć]e!',e:'t + j → ć (braća, cvijeće). k → č (ručica, vuče).'},
+{k:'gap',q:'Odaberi č ili ć.',t:'Ivan Horvati[ć|č] ima mali stoli[ć|č] i nove [č|ć]arape.',e:'Horvatić, stolić – na -ić. čarape – zapamti.'},
+{k:'mc',q:'Koja je rečenica točna?',o:['Sutra ću čitati knjigu.','Sutra ču čitati knjigu.','Sutra ću ćitati knjigu.'],a:0,e:'ću – uvijek ć. čitati – zapamti s č.'},
+{k:'gap',q:'Odaberi č ili ć.',t:'Vo[ć|č]e je zdravo. Popij [č|ć]ašu mlijeka i pojedi komadi[ć|č] [č|ć]okolade.',e:'voće, komadić (-ić) – ć. čaša, čokolada – č.'},
+{k:'gap',q:'Odaberi č ili ć.',t:'kamen[č|ć]i[ć|č],  lan[č|ć]i[ć|č],  ru[č|ć]etina,  radoš[ć|č]u,  plemi[ć|č],  hladno[ć|č]a',e:'kamenčić, lančić – na -čić. ručetina – ruka (k → č). radošću – šć. plemić – na -ić. hladnoća – na -oća.'},
+{k:'gap',q:'Rečenica s vježbe. Odaberi č ili ć.',t:'Prisje[ć|č]am se sun[č|ć]anih dana kad smo uz maj[č|ć]ino dopuštenje naru[č|ć]ivali vo[ć|č]ne sokove u bo[č|ć]icama.',e:'prisjećam (sjetiti, t + j → ć), sunčanih (sunce), majčino (majka, k → č), naručivali (naručiti), voćne (voće), bočicama (boca).'},
+{k:'gap',q:'Nastavak rečenice. Odaberi č ili ć.',t:'Na rije[č|ć]noj obali drve[ć|č]e je pružalo zaklon od vru[ć|č]ine, a dje[č|ć]ji smijeh ispunjao je plažu.',e:'riječnoj (rijeka, k → č), drveće (t + j → ć), vrućine (vruć), dječji (č).'}],
+lv:[['Imenice na -ač pišemo s č (igrač)',1],['Infinitiv na -ći pišemo s ć (peći)',1],['ću, ćeš, će, ćemo, ćete – uvijek ć',1],['Riječ igrač pišemo s ć',0],['Pridjevi za namjenu: kupaći, pisaći – ć',1],['Riječ ću pišemo s č',0]]},
+
+{id:'dz',name:'Đ i DŽ',c:'#0d7f81',
+th:[['Dva različita slova',`<p><b>Đ</b> je jedno slovo: <mark>đ</mark>ak.</p><p><b>DŽ</b> pišemo dvama znakovima, ali je to jedan glas i jedno slovo abecede: <mark>dž</mark>ep.</p><p>Ne piši dj umjesto đ: <b>đak</b>, a ne djak.</p>`],
+['Đ pišemo',`<ul><li><b>d + j → đ</b>: mlad → mlađi, tvrd → tvrđi, sladak → slađi</li><li>vidjeti → viđati</li><li>ozlijediti → ozlijeđen, zagladiti → zaglađen</li><li>zapamti: đak, rođendan, rođak, događaj, gospođa, anđeo, lađa, smeđ, žeđ, grožđe, između, vođa</li></ul>`],
+['DŽ pišemo',`<ul><li>riječi iz turskog: džep, džamija, patlidžan, džezva</li><li>riječi iz engleskog: džem, džemper, džungla, džudo, džip</li><li>zapamti: pidžama</li><li><b>č ispred b → dž</b>: naručiti → narudžba, svjedočiti → svjedodžba</li></ul>`],
+['Pazi',`<p>Kad se spoje predmetak i riječ, pišemo d + ž: <b>pod + župan → podžupan</b>, nad + živjeti → nadživjeti.</p>`]],
+ex:`<p><b>Mlađi brat jede džem.</b></p><p>mlađi ← mlad (d + j → đ)</p><p>džem ← engleska riječ jam → <b>dž</b></p>`,
+game:{o:['đ','dž'],it:[['_ak','đ','zapamti: đak'],['_ep','dž','džep – turska riječ'],['mla_i','đ','mlad → mlađi (d + j → đ)'],['naru_ba','dž','naručiti → narudžba (č + b → dž)'],['_ungla','dž','engleska riječ jungle'],['ro_endan','đ','zapamti: rođendan'],['an_eo','đ','zapamti: anđeo'],['_emper','dž','engleska riječ jumper'],['svjedo_ba','dž','svjedočiti → svjedodžba'],['vi_ati','đ','vidjeti → viđati (d + j → đ)'],['gospo_a','đ','zapamti: gospođa'],['pi_ama','dž','zapamti: pidžama']]},
+tasks:[
+{k:'gap',q:'Klikni kućicu i odaberi đ ili dž.',t:'[đ|dž]ak,  [dž|đ]ep,  ro[đ|dž]endan,  [dž|đ]emper,  an[đ|dž]eo,  [dž|đ]amija',e:'đak, rođendan, anđeo – zapamti s đ. džep, džamija (turske) i džemper (engleska) – dž.'},
+{k:'gap',q:'d + j → đ. Odaberi slovo.',t:'mlad → mla[đ|dž]i,  tvrd → tvr[đ|dž]i,  sladak → sla[đ|dž]i,  vidjeti → vi[đ|dž]ati',e:'Kad se d spoji s j, nastaje đ.'},
+{k:'gap',q:'č ispred b → dž. Odaberi slovo.',t:'naručiti → naru[dž|đ]ba,  svjedočiti → svjedo[dž|đ]ba',e:'Glas č ispred b postaje dž: narudžba, svjedodžba.'},
+{k:'gap',q:'Odaberi đ ili dž.',t:'Za ro[đ|dž]endan sam dobio [dž|đ]emper i sme[đ|dž]u loptu.',e:'rođendan, smeđu – đ. džemper – engleska riječ, dž.'},
+{k:'mc',q:'Koja je riječ točno napisana?',o:['grožđe','grozdje','grožde'],a:0,e:'Pišemo grožđe.'},
+{k:'mc',q:'Zašto u riječi „narudžba” pišemo dž?',o:['Glas č ispred b postaje dž','To je turska riječ','d + j daje dž'],a:0,e:'naručiti → narudžba: č ispred b → dž.'},
+{k:'gap',q:'Odaberi đ ili dž.',t:'U [dž|đ]ungli je bilo vruće, a [đ|dž]aci su osjećali že[đ|dž].',e:'džungla – engleska riječ. đaci, žeđ – đ.'},
+{k:'mc',q:'Kako pišemo kad spojimo pod + župan?',o:['podžupan','pođupan'],a:0,e:'Na granici predmetka i riječi pišemo d + ž: podžupan.'},
+{k:'gap',q:'Odaberi đ ili dž.',t:'Izme[đ|dž]u stolova stoji [dž|đ]udo strunjača, a na tanjuru je patli[dž|đ]an.',e:'između – đ. džudo (iz japanskog preko engleskog), patlidžan (turska) – dž.'},
+{k:'mc',q:'Koja je rečenica točna?',o:['Vođa je stavio ruke u džepove.','Vodža je stavio ruke u đepove.','Vođa je stavio ruke u đepove.'],a:0,e:'vođa – đ, džepovi – dž.'},
+{k:'gap',q:'Riječi s vježbe. Odaberi đ ili dž.',t:'ro[đ|dž]endanu,  mla[đ|dž]eg,  ro[đ|dž]aka,  doga[đ|dž]aji,  [dž|đ]ip,  zagla[đ|dž]ena,  pi[dž|đ]amu,  gospo[đ|dž]a,  [dž|đ]emper,  grož[đ|dž]a',e:'đ: rođendan, mlađi, rođak, događaj, zaglađen, gospođa, grožđe. dž: džip, pidžama, džemper.'},
+{k:'mc',q:'Koja je riječ točno napisana?',o:['ozlijeđenih','ozlijedženih','ozlijedjenih'],a:0,e:'ozlijediti → ozlijeđen: d + j → đ.'},
+{k:'gap',q:'Odaberi đ ili dž.',t:'Svjedo[dž|đ]bu sam spremio u [dž|đ]ep i ukrcao se na la[đ|dž]u.',e:'svjedodžba (č + b → dž), džep (turska riječ), lađa (zapamti).'}],
+lv:[['d + j → đ (mlad → mlađi)',1],['č ispred b → dž (narudžba)',1],['Umjesto đ smijemo pisati dj (djak)',0],['DŽ u stranim riječima: džep, džem, džungla',1],['Pišemo đep i đem',0],['DŽ je jedno slovo abecede',1]]},
+
+{id:'ij',name:'IJE i JE',c:'#b86200',
+th:[['Dugo i kratko',`<p><b>Dugi slog → ije</b>: cv<mark>ije</mark>t, ml<mark>ije</mark>ko, d<mark>ije</mark>te, l<mark>ije</mark>p, sn<mark>ije</mark>g</p><p><b>Kratki slog → je</b>: cv<mark>je</mark>tić, ml<mark>je</mark>kar, d<mark>je</mark>ca, l<mark>je</mark>pota, sn<mark>je</mark>gović</p>`],
+['Savjet',`<p>Kad riječ produžiš ili promijeniš, slog se često skrati.</p><p>Tada ije postaje je:</p><p>cijena → cjenik</p><p>svijet → svjetski</p><p>zvijezda → zvjezdica</p>`],
+['Kada pišemo E',`<p>Iza <b>suglasnika + r</b> kratki slog pišemo s <b>e</b>:</p><p>vrijeme → vr<mark>e</mark>mena</p><p>strijela → str<mark>e</mark>lica</p><p>brijeg → br<mark>e</mark>govi</p>`],
+['Kada pišemo I',`<p>Ispred <b>o</b> pišemo <b>i</b>:</p><p>vidjeti → vid<mark>i</mark>o</p><p>voljeti → vol<mark>i</mark>o</p><p>letjeti → let<mark>i</mark>o</p>`]],
+ex:`<p><b>Cvijet ima mnogo cvjetića.</b></p><p>cvijet → dugi slog → <b>ije</b></p><p>cvjetić → riječ je produžena, slog je kratki → <b>je</b></p>`,
+game:{o:['ije','je','e','i'],it:[['cv_t','ije','cvijet – dugi slog'],['cv_tić','je','cvjetić – kratki slog'],['d_ca','je','djeca – kratki slog'],['vr_mena','e','vremena – iza vr kratko → e'],['vid_o','i','vidio – ispred o → i'],['l_pota','je','ljepota – kratki slog'],['sn_g','ije','snijeg – dugi slog'],['str_lica','e','strelica – iza str kratko → e'],['vol_o','i','volio – ispred o → i'],['ml_ko','ije','mlijeko – dugi slog']]},
+tasks:[
+{k:'gap',q:'Dugo ili kratko? Odaberi ije ili je.',t:'cv[ije|je]t → cv[je|ije]tić,  ml[ije|je]ko → ml[je|ije]kar,  d[ije|je]te → d[je|ije]ca',e:'cvijet, mlijeko, dijete – dugi slog (ije). cvjetić, mljekar, djeca – kratki slog (je).'},
+{k:'gap',q:'Odaberi ije ili je.',t:'l[ije|je]p → l[je|ije]pota,  sn[ije|je]g → sn[je|ije]gović,  r[ije|je]ka → r[je|ije]čica',e:'Kad se riječ produži, ije postaje je.'},
+{k:'gap',q:'Iza suglasnika + r. Odaberi ije, je ili e.',t:'vr[ije|e]me → vr[e|je]mena,  str[ije|e]la → str[e|je]lica,  br[ije|e]g → br[e|je]govi',e:'Dugi slog: vrijeme, strijela, brijeg. Kratki iza suglasnika + r: vremena, strelica, bregovi (e).'},
+{k:'gap',q:'Ispred o. Odaberi je ili i.',t:'vidjeti → vid[i|je]o,  voljeti → vol[i|je]o,  letjeti → let[i|je]o',e:'Ispred o pišemo i: vidio, volio, letio.'},
+{k:'gap',q:'Odaberi ije ili je.',t:'Na sn[ije|je]gu su d[je|ije]ca napravila velikog sn[je|ije]govića.',e:'snijegu – dugi slog. djeca, snjegovića – kratki slog.'},
+{k:'mc',q:'Koja je riječ točno napisana?',o:['cjenik','cijenik'],a:0,e:'cijena → cjenik: slog se skratio, pa pišemo je.'},
+{k:'mc',q:'Zašto pišemo „vremena”, a ne „vrjemena”?',o:['Iza suglasnika + r kratki slog pišemo s e','Zato što je slog dug','To je strana riječ'],a:0,e:'vr + kratki slog → e: vremena.'},
+{k:'gap',q:'Odaberi ije ili je.',t:'sv[ije|je]t → sv[je|ije]tski,  zv[ije|je]zda → zv[je|ije]zdica,  l[ije|je]k → l[je|ije]karna',e:'Dugi slog: svijet, zvijezda, lijek. Kratki: svjetski, zvjezdica, ljekarna.'},
+{k:'mc',q:'Koja je rečenica točna?',o:['Djeca su vidjela lijepu zvijezdu.','Dijeca su vidila ljepu zvjezdu.','Djeca su vidjela ljepu zvijezdu.'],a:0,e:'djeca (kratko), vidjela, lijepu (dugo), zvijezdu (dugo).'},
+{k:'gap',q:'Odaberi ije ili je.',t:'M[je|ije]sec je sjao, a v[je|ije]tar je tiho p[je|ije]vao.',e:'Mjesec, vjetar, pjevao – kratki slog (je).'},
+{k:'gap',q:'Odaberi ije ili je.',t:'d[je|ije]tinjstvo,  d[je|ije]čji smijeh,  c[ije|je]na → c[je|ije]nik,  pris[je|ije]ćam se,  najl[je|ije]pša ulica',e:'djetinjstvo, dječji, cjenik, prisjećam, najljepša – kratki slog (je). cijena – dugi slog (ije).'}],
+lv:[['Dugi slog → ije (cvijet)',1],['Kratki slog → je (cvjetić)',1],['Uvijek pišemo ije (cvijetić)',0],['Suglasnik + r + kratki slog → e (vremena)',1],['Ispred o → i (vidio)',1],['Točno je napisati vrjemena',0]]},
+
+{id:'vs',name:'Veliko slovo: ljudi i mjesta',c:'#c42626',
+th:[['Početak rečenice',`<p>Prva riječ u rečenici piše se velikim slovom.</p><p>Isto vrijedi iza točke, upitnika i uskličnika.</p>`],
+['Ljudi, nadimci, narodi',`<ul><li>imena: <b>I</b>van <b>H</b>orvat, pas <b>Ž</b>ućko</li><li>vladari i nadimci: <b>F</b>ilip <b>T</b>reći, <b>B</b>rzi</li><li>posvojni pridjevi od imena: <b>A</b>nina knjiga</li><li>narodi i stanovnici: <b>K</b>inezi, <b>N</b>ijemci, <b>H</b>rvat, <b>I</b>stranin, <b>Z</b>agorci, <b>K</b>arlovčani, <b>V</b>araždinci</li></ul>`],
+['Naselja – svaka riječ',`<p>Gradovi i sela: svaka riječ velikim, osim prijedloga:</p><p><b>K</b>aštel <b>N</b>ovi, <b>B</b>eli <b>M</b>anastir, <b>V</b>elika <b>G</b>orica, <b>N</b>ovi <b>M</b>arof, <b>S</b>tubičke <b>T</b>oplice, <b>D</b>onja <b>S</b>tubica, <b>S</b>veti <b>J</b>uraj na <b>B</b>regu, <b>S</b>veti <b>M</b>artin na <b>M</b>uri</p>`],
+['Države i kontinenti – svaka riječ',`<p><b>R</b>epublika <b>H</b>rvatska, <b>R</b>epublika <b>S</b>lovenija, <b>D</b>ubrovačka <b>R</b>epublika, <b>M</b>letačka <b>R</b>epublika, <b>H</b>absburška <b>M</b>onarhija, <b>U</b>jedinjeno <b>K</b>raljevstvo <b>V</b>elike <b>B</b>ritanije, <b>J</b>užna <b>A</b>merika</p>`],
+['Zemljopisni pojmovi – samo prva riječ',`<p>krajevi, otoci, planine, gorja, jezera, mora, oceani, močvare, županije:</p><p><b>R</b>avni kotari, <b>G</b>orski kotar, <b>K</b>opački rit, <b>H</b>rvatsko zagorje, <b>Ž</b>umberačko gorje, <b>D</b>ugi otok, <b>V</b>ransko jezero, <b>I</b>ndijski ocean, <b>K</b>rapinsko-zagorska županija</p>`],
+['Malim slovom',`<ul><li>dani i mjeseci: ponedjeljak, siječanj</li><li>jezici: latinski jezik, hrvatski jezik</li><li>pridjevi na -ski, -čki: zagrebački</li></ul>`]],
+ex:`<p><b>KAŠTEL NOVI → Kaštel Novi</b></p><p>Naselje: svaka riječ velikim.</p><p><b>DUGI OTOK → Dugi otok</b></p><p>Otok je zemljopisni pojam: samo prva riječ velikim.</p><p><b>HABSBURŠKA MONARHIJA → Habsburška Monarhija</b></p><p>Država: svaka riječ velikim.</p>`,
+game:{o:['Veliko','malo'],caps:1,it:[['zagreb','Veliko','ime grada'],['ponedjeljak','malo','dani u tjednu – malim slovom'],['istranin','Veliko','stanovnik Istre'],['kinezi','Veliko','narod'],['latinski jezik','malo','jezici – malim slovom'],['siječanj','malo','mjeseci – malim slovom'],['rit (Kopački rit)','malo','zemljopisni pojam – samo prva riječ'],['novi (Kaštel Novi)','Veliko','naselje – svaka riječ'],['otok (Dugi otok)','malo','otok – samo prva riječ'],['monarhija (Habsburška Monarhija)','Veliko','država – svaka riječ']]},
+tasks:[
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^ivan i ^ana žive u ^zagrebu.',e:'Ivan – početak rečenice i ime. Ana – ime. Zagrebu – ime grada.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^iako su ^kinezi izumili papir, ^nijemci su izumili tiskarski stroj.',e:'Kinezi, Nijemci – narodi: veliko slovo.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^prva otisnuta knjiga bila je ^biblija na latinskom jeziku.',e:'Biblija – ime knjige. latinskom jeziku – jezici malim slovom.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^marko je ^istranin, a ^ana je ^slavonka.',e:'Istranin, Slavonka – stanovnici: veliko slovo.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^zagorci iz ^marije ^bistrice i ^stubičkih ^toplica došli su u ^veliku ^goricu.',e:'Zagorci – stanovnici. Marija Bistrica, Stubičke Toplice, Velika Gorica – naselja: svaka riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^sveti ^juraj na ^bregu i ^sveti ^martin na ^muri su naselja.',e:'Naselja: svaka riječ velikim, osim prijedloga na.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^kaštel ^novi i ^beli ^manastir naselja su, a ^vukovarsko-srijemska županija je županija.',e:'Naselja – svaka riječ. Županija – samo prva riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^ravni kotari, ^kopački rit i ^samoborsko gorje zemljopisni su pojmovi.',e:'Zemljopisni pojmovi: samo prva riječ velikim slovom.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^ljeti idemo na ^dugi otok i ^vransko jezero, a zimi u ^gorski kotar.',e:'Dugi otok, Vransko jezero, Gorski kotar – samo prva riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^krapinsko-zagorska županija graniči s ^republikom ^slovenijom.',e:'Županija – samo prva riječ. Republika Slovenija – država: svaka riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^ljudevit ^gaj bio je poznat u ^hrvatskoj i u ^habsburškoj ^monarhiji.',e:'Habsburška Monarhija – ime države: svaka riječ velikim.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'UJEDINJENO KRALJEVSTVO VELIKE BRITANIJE',a:'Ujedinjeno Kraljevstvo Velike Britanije',e:'Država: svaka riječ velikim slovom.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'JUŽNA AMERIKA',a:'Južna Amerika',e:'Kontinent: svaka riječ velikim slovom.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'ŽUMBERAČKO GORJE',a:'Žumberačko gorje',e:'Zemljopisni pojam: samo prva riječ.'},
+{k:'write',q:'Napiši pravilno. Broj napiši riječju.',t:'FILIP III.',a:'Filip Treći',e:'Redni broj uz ime vladara dio je imena: Filip Treći.'},
+{k:'write',q:'Dopuni riječ u zagradi. Pazi na padež i veliko slovo.',t:'Središte ____ (ČAKOVEC) čini Franjevački trg.',a:'Čakovca',e:'Središte koga, čega? Čakovca. Ime grada – veliko slovo.'}],
+lv:[['Naselja: svaka riječ (Sveti Juraj na Bregu)',1],['Države: svaka riječ (Habsburška Monarhija)',1],['Pišemo Dugi Otok',0],['Zemljopisni pojmovi: samo prva riječ (Dugi otok)',1],['Narodi i stanovnici velikim (Kinezi, Zagorci)',1],['Pišemo Latinski jezik',0]]},
+
+{id:'v2',name:'Veliko slovo: ulice i naslovi',c:'#7a3db8',
+th:[['Ulice, trgovi, parkovi, četvrti',`<p>Prva riječ velikim. Ostale malim, osim imena:</p><p><b>T</b>rg republike, <b>C</b>vjetni trg, <b>R</b>iječka ulica, <b>U</b>trinska ulica, <b>U</b>lica trešanja, <b>P</b>ark mladosti, <b>M</b>ost slobode, <b>G</b>lavni kolodvor, <b>T</b>rg hrvatskih velikana, <b>C</b>vjetno naselje, <b>D</b>onji grad</p><p>Ime u nazivu ostaje veliko: <b>U</b>lica grada <b>V</b>ukovara, <b>A</b>venija <b>M</b>arina <b>D</b>ržića</p>`],
+['Titule malim slovom',`<p>kralj, car, papa, knez, ban, barun, biskup, kardinal, sveti:</p><p>Ulica <mark>k</mark>ralja Tomislava, Ulica <mark>p</mark>ape Franje, Prilaz <mark>b</mark>aruna Trenka, Trg <mark>k</mark>neza Domagoja, Trg <mark>s</mark>vetog Marka, <mark>s</mark>plitski <mark>b</mark>iskup Grgur</p><p>Pazi: u imenu naselja Sveti je velikim (Sveti Juraj na Bregu).</p>`],
+['Ustanove i parkovi prirode',`<p>Prva riječ i imena:</p><p><b>O</b>snovna škola <b>M</b>arka <b>M</b>arulića, <b>P</b>rva gimnazija <b>V</b>araždin, <b>H</b>rvatsko narodno kazalište, <b>P</b>ark prirode <b>L</b>onjsko polje</p>`],
+['Naslovi, blagdani, vjera',`<p>Prva riječ i imena:</p><p><b>P</b>riče iz davnine, <b>D</b>nevnik <b>A</b>ne <b>F</b>rank, <b>T</b>rojica u <b>T</b>rnju, <b>S</b>trah u <b>U</b>lici lipa (ime ulice ostaje veliko)</p><p><b>B</b>ožić, <b>N</b>ova godina, <b>B</b>iblija, <b>M</b>ajka <b>B</b>ožja <b>B</b>istrička</p>`]],
+ex:`<p><b>ULICA KRALJA TOMISLAVA → Ulica kralja Tomislava</b></p><p>Ulica – prva riječ. kralja – titula, malo. Tomislava – ime.</p><p><b>PARK MLADOSTI → Park mladosti</b></p><p>Samo prva riječ: mladost nije ime.</p>`,
+game:{o:['Veliko','malo'],caps:1,it:[['kralj (Ulica kralja Tomislava)','malo','titula – malim slovom'],['papa (Ulica pape Franje)','malo','titula – malim slovom'],['mladosti (Park mladosti)','malo','samo prva riječ'],['hrvatskih (Trg hrvatskih velikana)','malo','samo prva riječ'],['naselje (Cvjetno naselje)','malo','samo prva riječ'],['varaždin (Prva gimnazija Varaždin)','Veliko','ime grada u nazivu škole'],['ane (Dnevnik Ane Frank)','Veliko','ime osobe u naslovu'],['božić','Veliko','blagdan'],['ulici (Strah u Ulici lipa)','Veliko','ime ulice u naslovu'],['biskup (splitski biskup Grgur)','malo','titula – malim slovom']]},
+tasks:[
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^središte ^čakovca čine ^franjevački trg i ^trg republike.',e:'Čakovca – grad. Franjevački trg, Trg republike – trgovi: samo prva riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^cvjetni trg nalazi se između ^riječke ulice i ^trga kneza ^domagoja.',e:'Cvjetni trg, Riječka ulica – prva riječ. kneza – titula. Domagoja – ime.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^ušao sam u ^utrinsku ulicu i zaobišao ^park mladosti.',e:'Utrinska ulica, Park mladosti – samo prva riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^gornji grad i ^donji grad gradske su četvrti.',e:'Gornji grad, Donji grad – imena četvrti: prva riječ velikim.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^stanujem u ^cvjetnom naselju, blizu ^trga hrvatskih velikana.',e:'Cvjetno naselje, Trg hrvatskih velikana – samo prva riječ.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^šetali smo ^ulicom kralja ^tomislava do ^trga svetog ^marka.',e:'kralja, svetog – titule malim slovom. Tomislava, Marka – imena.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^maja živi u ^ulici pape ^franje, a ^ivan na ^prilazu baruna ^trenka.',e:'pape, baruna – titule malim slovom.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^moja prijateljica ide u ^prvu gimnaziju ^varaždin.',e:'Prva gimnazija Varaždin – ime škole: prva riječ i ime grada.'},
+{k:'caps',q:'Klikni riječi koje se pišu velikim slovom.',t:'^pročitala sam lektire ^strah u ^ulici lipa i ^trojica u ^trnju.',e:'Naslovi: prva riječ i imena. Ulica lipa i Trnje su imena, zato Ulici i Trnju velikim.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'ULICA KRALJA TOMISLAVA',a:'Ulica kralja Tomislava',e:'kralja – titula, malim slovom.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'ULICA BAŠĆANSKE PLOČE',a:'Ulica Bašćanske ploče',e:'Bašćanska ploča je ime spomenika: prva riječ imena velikim.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'PARK PRIRODE LONJSKO POLJE',a:'Park prirode Lonjsko polje',e:'Prva riječ i ime Lonjsko polje (samo prva riječ imena).'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'SPLITSKI BISKUP GRGUR',a:'splitski biskup Grgur',e:'splitski – pridjev, biskup – titula: malo. Grgur – ime.'},
+{k:'write',q:'Napiši pravilno, pazi na veliko i malo slovo.',t:'DNEVNIK ANE FRANK',a:'Dnevnik Ane Frank',e:'Naslov: prva riječ i ime osobe.'},
+{k:'mc',q:'Kako je točno?',o:['Ulica kardinala Franje Kuharića','Ulica Kardinala Franje Kuharića','Ulica kardinala franje Kuharića'],a:0,e:'kardinal – titula, malim slovom. Franje Kuharića – ime i prezime.'}],
+lv:[['Ulice i trgovi: prva riječ i imena (Trg hrvatskih velikana)',1],['Titule malim slovom (Ulica pape Franje)',1],['Pišemo Park Mladosti',0],['Naslovi: prva riječ i imena (Dnevnik Ane Frank)',1],['Ustanove: prva riječ i imena (Prva gimnazija Varaždin)',1],['Pišemo Splitski Biskup Grgur',0]]},
+
+{id:'fin',name:'Lovac na pogreške',c:'#9a6b00',fin:1,
+th:[['Kako loviti pogreške',`<ul><li>Čitaj polako, riječ po riječ.</li><li>Kod č/ć i đ/dž: sjeti se pravila ili srodne riječi.</li><li>Kod ije/je: je li slog dug ili kratak?</li><li>Je li to ime, grad ili početak rečenice?</li></ul>`]],
+ex:`<p>Klikni pogrešno napisane riječi. Svaka rečenica ima jednu do tri pogreške. Riješi svih 12 i središte mape postaje zlatno.</p>`,
+tasks:[
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Sutra {ču=ću} ići u kino s bratom.',e:'ću – uvijek ć.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'{Djak=Đak} je stavio ruke u {đepove=džepove}.',e:'Đak – đ, ne dj. džepovi – turska riječ, dž.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'{Dijeca=Djeca} su napravila velikog {snijegovića=snjegovića}.',e:'djeca, snjegović – kratki slog, je.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Ljeto provodim u {slavonskom=Slavonskom} {brodu=Brodu}, a zimi idem na {velebit=Velebit}.',e:'Slavonski Brod – svaka riječ velikim. Velebit – ime planine.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'{Kupać=Kupač} je stavio {kupači=kupaći} kostim u torbu.',e:'kupač – osoba (-ač). kupaći – za što služi (-aći).'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Moj {mladji=mlađi} brat voli {đem=džem} od jagoda.',e:'mlađi – d + j → đ. džem – engleska riječ, dž.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'U {Siječnju=siječnju} smo {vidili=vidjeli} {zvjezdu=zvijezdu} padalicu.',e:'siječanj – malo slovo. vidjeli – je. zvijezda – dugi slog, ije.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Moj prijatelj je {istranin=Istranin}, a ljeti posjećuje Kopački {Rit=rit}.',e:'Istranin – stanovnik, veliko. Kopački rit – zemljopisni pojam, samo prva riječ.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Stanujem u Ulici {Kralja=kralja} Tomislava, blizu {donjeg=Donjeg} grada.',e:'kralja – titula, malo. Donji grad – ime četvrti, prva riječ velikim.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Živim u Cvjetnom {Naselju=naselju}, blizu Trga {Hrvatskih=hrvatskih} velikana.',e:'Cvjetno naselje, Trg hrvatskih velikana – samo prva riječ.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'Ljeti idemo na Dugi {Otok=otok} i pijemo {vočne=voćne} sokove.',e:'Dugi otok – samo prva riječ. voćne – od voće, ć.'},
+{k:'err',q:'Klikni pogrešno napisane riječi.',t:'{Pjevajuči=Pjevajući}, djeca su stigla u {zagreb=Zagreb} na {bozić=Božić}.',e:'pjevajući – glagolski prilog, ć. Zagreb, Božić – veliko slovo; Božić se piše sa ž i ć.'}]}
+];
+const ORD=['č','ć','đ','dž','ije','je','e','i'];
+
+/* stanje */
+const KEY='pravopis-6r-v1',CKEY='pravopis-6r-cfg';
+let st={d:{},lv:{},star:0},cfg={fs:19,font:'lex',bg:'cream'};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.d)st=r}catch(e){}
+try{const r=JSON.parse(localStorage.getItem(CKEY)||'null');if(r)cfg={...cfg,...r}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem(CKEY,JSON.stringify(cfg))}catch(e){}};
+const tid=(s,i)=>s.id+i;
+const solved=s=>s.tasks.filter((_,i)=>st.d[tid(s,i)]).length;
+const complete=s=>solved(s)===s.tasks.length;
+const branches=SEC.filter(s=>!s.fin);
+const built=s=>(st.lv[s.id]||[]).length===s.lv.filter(x=>x[1]).length;
+let cur='cc',tix={},UI={},tries={},hintOpen={},solOpen={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3400)};
+
+/* čitanje naglas */
+const TTS='speechSynthesis' in window;if(!TTS)document.body.classList.add('no-tts');
+const hrVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^hr/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^(sr|bs)/i.test(v.lang))}catch(e){return null}};
+function speak(txt){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/→/g,', ').replace(/←/g,', ').replace(/–/g,', '));u.lang='hr-HR';u.rate=.85;const v=hrVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const readOf=el=>{const c=el.cloneNode(true);c.querySelectorAll('.say,.tools,.nav,.ans,.thead,.gopts').forEach(x=>x.remove());return c.innerText};
+
+/* postavke */
+function applyCfg(){const b=document.body;b.style.setProperty('--fs',cfg.fs+'px');b.classList.toggle('f-atk',cfg.font=='atk');
+ b.classList.remove('bg-white','bg-blue','bg-green');if(cfg.bg!='cream')b.classList.add('bg-'+cfg.bg);
+ document.querySelectorAll('[data-font]').forEach(x=>x.classList.toggle('on',x.dataset.font==cfg.font));
+ document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x.dataset.bg==cfg.bg));setTimeout(wires,60)}
+document.querySelector('.set').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.fs)cfg.fs=Math.min(26,Math.max(16,cfg.fs+ +t.dataset.fs));if(t.dataset.font)cfg.font=t.dataset.font;if(t.dataset.bg)cfg.bg=t.dataset.bg;saveCfg();applyCfg()});
+
+function progress(){const all=SEC.reduce((n,s)=>n+s.tasks.length,0),d=SEC.reduce((n,s)=>n+solved(s),0);
+ $('pbar').style.width=(100*d/all)+'%';$('ptxt').textContent=`${d} / ${all} zadataka`}
+
+/* umna mapa */
+function renderMap(){const m=$('map');m.querySelectorAll('.br').forEach(e=>e.remove());
+ for(const s of branches){const el=document.createElement('div');el.className='br';el.dataset.b=s.id;el.style.setProperty('--c',s.c);const have=st.lv[s.id]||[];
+  if(!complete(s))el.innerHTML=`<h3>${s.name}</h3><p class="lock">Zaključano. Riješeno ${solved(s)} od ${s.tasks.length}.</p><div class="mini"><i style="width:${100*solved(s)/s.tasks.length}%"></i></div>`;
+  else{el.classList.add('open');if(built(s))el.classList.add('done');
+   let h=`<h3>${s.name}</h3><ul class="leaves">${have.map(i=>`<li>${s.lv[i][0]}</li>`).join('')}</ul>`;
+   if(built(s))h+=`<p class="donemsg">Grana je složena ✓</p>`;
+   else{const left=s.lv.filter(x=>x[1]).length-have.length;h+=`<p class="build">Složi granu. Klikni još ${left} ${left==1?'točno pravilo':'točna pravila'}.</p><div class="chips">${s.lv.map((x,i)=>have.includes(i)?'':`<button class="chip" data-b="${s.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>`}
+   el.innerHTML=h}
+  m.appendChild(el)}
+ $('hub').classList.toggle('star',!!st.star);$('hubsub').textContent=st.star?'Spreman si za test!':`${branches.filter(built).length} / ${branches.length} grana`;wires()}
+function wires(){const m=$('map'),svg=$('wires');const mr=m.getBoundingClientRect(),hr=$('hub').getBoundingClientRect();
+ const hx=hr.left+hr.width/2-mr.left,hy=hr.top+hr.height/2-mr.top;let s='';
+ m.querySelectorAll('.br').forEach(el=>{const r=el.getBoundingClientRect(),S=SEC.find(x=>x.id==el.dataset.b);
+  const open=complete(S),st2=`stroke="${open?S.c:'#9aa3b5'}" stroke-width="${built(S)?7:open?4:3}" fill="none" stroke-linecap="round" ${open?'':'stroke-dasharray="6 8"'}`;
+  if(r.top>hr.bottom){s+=`<path d="M${hx},${hr.bottom-mr.top} L${hx},${r.top-mr.top}" ${st2}/>`;return}
+  const left=r.left+r.width/2<hx+mr.left,x=(left?r.right:r.left)-mr.left,y=Math.min(Math.max(hy,r.top-mr.top+30),r.bottom-mr.top-30),mx=(hx+x)/2;
+  s+=`<path d="M${hx},${hy} C${mx},${hy} ${mx},${y} ${x},${y}" fill="none" stroke="${open?S.c:'#9aa3b5'}" stroke-width="${built(S)?7:open?4:3}" stroke-linecap="round" ${open?'':'stroke-dasharray="6 8"'}/>`});svg.innerHTML=s}
+const ro=new ResizeObserver(wires);ro.observe($('map'));
+
+function renderTabs(){const all4=branches.every(complete);
+ $('tabs').innerHTML=SEC.map(s=>{const lock=s.fin&&!all4;return`<button class="tab ${s.id==cur?'on':''}" style="--c:${s.c}" data-t="${s.id}" ${lock?'disabled':''}>${s.name}${complete(s)?'<span class="ok">✓</span>':''}${lock?' (zaključano)':''}</button>`}).join('')}
+
+/* brza igra */
+function game(el,G){const items=[...G.it].sort(()=>Math.random()-.5);let i=0,score=0,busy=false;
+ const full=(it)=>G.caps?(it[1]=='Veliko'?cap(it[0]):it[0]):it[0].replace('_',it[1]);
+ const draw=()=>{if(i>=items.length){el.innerHTML=`<p class="gword">${score} / ${items.length}</p><p class="gfb y">${score==items.length?'Savršeno!':score>=7?'Odlično!':'Dobro je. Igraj još jednom!'}</p><div class="gopts"><button class="again">Igraj ponovo</button></div>`;el.querySelector('.again').onclick=()=>game(el,G);return}
+  const it=items[i],word=G.caps?esc(it[0]):esc(it[0]).replace('_','<span class="hole">?</span>');
+  el.innerHTML=`<div class="gtop"><span>Riječ ${i+1} od ${items.length}</span><span>Točno: ${score}</span></div><p class="gword">${word}</p><div class="gopts">${G.o.map(o=>`<button data-g="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="gfb"></p>`;busy=false};
+ el.onclick=e=>{const b=e.target.closest('[data-g]');if(!b||busy)return;busy=true;const it=items[i],ok=b.dataset.g==it[1];if(ok)score++;
+  const fb=el.querySelector('.gfb');fb.className='gfb '+(ok?'y':'n');fb.innerHTML=(ok?'Točno! ':'Nije. ')+`<b>${esc(full(it))}</b> – ${esc(it[2])}`;
+  el.querySelector('.gword').textContent=full(it);setTimeout(()=>{i++;draw()},ok?1300:2600)};draw()}
+
+/* diktat */
+function dictation(el){const W=['cvijeće','djeca','svjedodžba','mlađi','ćemo','kupaći','vremena','Slavonski Brod','džemper','vidio'];let i=0,score=0;
+ const draw=()=>{const v=TTS&&hrVoice();
+  if(i>=W.length){el.innerHTML=`<p class="gword">${score} / ${W.length}</p><div class="gopts"><button class="again">Ponovi diktat</button></div>`;el.querySelector('.again').onclick=()=>{i=0;score=0;draw()};return}
+  el.innerHTML=`<div class="gtop"><span>Riječ ${i+1} od ${W.length}</span><span>Točno: ${score}</span></div>
+  ${v?`<div class="dict"><button class="btn play">Poslušaj riječ</button></div>`:`<p>Na ovom uređaju nema hrvatskog glasa. Neka ti netko pročita riječ. <button class="tool peek">Pokaži riječ roditelju</button> <b class="pw" hidden>${esc(W[i])}</b></p>`}
+  <div class="dict"><input aria-label="Napiši riječ" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn chkd">Provjeri</button></div><p class="gfb"></p>`;
+  const inp=el.querySelector('input');
+  el.querySelector('.play')?.addEventListener('click',()=>speak(W[i]));
+  el.querySelector('.peek')?.addEventListener('click',()=>{const p=el.querySelector('.pw');p.hidden=!p.hidden});
+  const go=()=>{const ok=inp.value.trim()===W[i];if(ok)score++;const fb=el.querySelector('.gfb');fb.className='gfb '+(ok?'y':'n');fb.innerHTML=ok?'Točno!':`Točno se piše: <b>${esc(W[i])}</b>`;el.querySelector('.chkd').disabled=true;setTimeout(()=>{i++;draw()},ok?1200:3000)};
+  el.querySelector('.chkd').onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()}};
+ draw();if(TTS)try{speechSynthesis.onvoiceschanged=()=>{if(i==0&&!el.querySelector('.play'))draw()}}catch(e){}}
+
+function renderSheet(){const s=SEC.find(x=>x.id==cur),sh=$('sheet');sh.style.setProperty('--c',s.c);
+ if(tix[s.id]===undefined){const f=s.tasks.findIndex((_,i)=>!st.d[tid(s,i)]);tix[s.id]=f<0?0:f}
+ sh.innerHTML=`<h2>${s.name}</h2><h3 class="sub">Pravila</h3><div class="cards">${s.th.map(([h,b])=>`<div class="card" data-read><h4>${h}<button class="say">Pročitaj</button></h4>${b}</div>`).join('')}</div>
+ <h3 class="sub">Primjer</h3><div class="card" data-read><h4>Pogledaj<button class="say">Pročitaj</button></h4>${s.ex}</div>
+ <h3 class="sub">${s.fin?'Diktat':'Brza igra'}</h3><div class="wid" id="wid"></div>
+ <h3 class="sub">Zadaci</h3><div id="task"></div>`;
+ if(s.fin)dictation($('wid'));else game($('wid'),s.game);renderTask()}
+
+/* zadaci */
+function parse(t){const s=SEC.find(x=>x.id==cur),i=tix[s.id],id=tid(s,i),task=s.tasks[i];
+ if(!UI[id]){
+  if(task.k=='gap'){const parts=task.t.split(/(\[[^\]]+\])/).filter(Boolean).map(p=>{if(p[0]!='[')return{txt:p};const o=p.slice(1,-1).split('|');const opts=[...o].sort((a,b)=>ORD.indexOf(a.toLowerCase())-ORD.indexOf(b.toLowerCase()));return{opts,right:o[0],ch:-1}});UI[id]={parts}}
+  if(task.k=='caps')UI[id]={words:task.t.split(' ').map(w=>({w:w.replace('^',''),m:w[0]=='^',on:false}))};
+  if(task.k=='err'){const toks=[];task.t.replace(/(\{[^}]+\})|([^\s{]+)|(\s+)/g,(m,b,w,sp)=>{if(b){const[x,y]=b.slice(1,-1).split('=');toks.push({w:x,fix:y,on:false})}else if(w){if(/[\p{L}]/u.test(w))toks.push({w,on:false});else toks.push({p:w})}else toks.push({p:' '})});UI[id]={toks}}
+  if(task.k=='write')UI[id]={val:''};
+  if(task.k=='mc')UI[id]={sel:-1,perm:task.o.map((_,j)=>j).sort(()=>Math.random()-.5)}}
+ return UI[id]}
+
+function bodyHTML(task,u,ok){
+ if(task.k=='gap')return`<p class="txt">${u.parts.map((p,j)=>p.txt!==undefined?esc(p.txt):ok?`<span class="gap y">${esc(p.right)}</span>`:`<button class="gap ${p.ch>=0?'set':''} ${p.st||''}" data-gp="${j}" aria-label="Odaberi slovo">${p.ch>=0?esc(p.opts[p.ch]):'?'}</button>`).join('')}</p>${ok?'':`<p style="font-size:16px;color:var(--mute);margin:0">Klikni kućicu više puta da promijeniš slovo.</p>`}`;
+ if(task.k=='caps')return`<p class="txt">${u.words.map((w,j)=>ok?(w.m?`<b>${esc(cap(w.w))}</b>`:esc(w.w)):`<button class="w ${w.on?'on':''} ${w.st||''}" data-cw="${j}">${esc(w.on?cap(w.w):w.w)}</button>`).join(' ')}</p>`;
+ if(task.k=='err')return`<p class="txt">${u.toks.map((t,j)=>t.p!==undefined?esc(t.p):ok?(t.fix?`<span class="fix">${esc(t.fix)}</span>`:esc(t.w)):`<button class="w ${t.on?'x':''} ${t.st||''}" data-ew="${j}">${esc(t.w)}</button>`).join('')}</p>`;
+ if(task.k=='write')return`<p class="txt"><b>${esc(task.t)}</b></p>`+(ok?`<p class="txt" style="color:var(--ok);font-weight:700">${esc(task.a)}</p>`:`<div class="dict" style="justify-content:flex-start"><input class="wr" value="${esc(u.val)}" aria-label="Napiši odgovor" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:min(100%,22em)"></div><p style="font-size:16px;color:var(--mute);margin:4px 0 0">Na mobitelu za č, ć, š, ž, đ drži slovo c, s, z ili d.</p>`);
+ if(task.k=='mc')return ok?`<p class="txt"><b>${esc(task.o[task.a])}</b></p>`:`<div class="ans">${u.perm.map(j=>`<button class="opt ${u.sel===j?'sel':''}" data-o="${j}">${esc(task.o[j])}</button>`).join('')}</div>`}
+
+function hintOf(task){return{gap:'Za svaku kućicu sjeti se pravila iz kartica gore.',caps:'Traži početak rečenice, imena ljudi, životinja, gradova, rijeka, blagdana i naslova.',err:'Čitaj polako, riječ po riječ. Pazi na č/ć, đ/dž, ije/je i veliko slovo.',write:'Je li to naselje, država, zemljopisni pojam, ulica ili titula? Pogledaj pravila gore.',mc:'Pročitaj pravila u karticama gore.'}[task.k]}
+
+function renderTask(){const s=SEC.find(x=>x.id==cur),i=tix[s.id],task=s.tasks[i],id=tid(s,i),ok=st.d[id],u=parse(),box=$('task');
+ box.innerHTML=`<div class="task ${ok?'ok':''}" data-read>
+  <div class="thead"><span>Zadatak ${i+1} od ${s.tasks.length}</span><button class="say">Pročitaj</button></div>
+  <p class="tq">${esc(task.q)}</p>${bodyHTML(task,u,ok)}
+  ${ok?`<div class="fb y">Točno ✓</div><div class="sol"><b>Zašto:</b> ${esc(task.e)}</div>`:`<div class="ans"><button class="btn chk">Provjeri</button></div><div class="fb"></div>
+  <div class="hint" ${hintOpen[id]?'':'hidden'}>${hintOf(task)}</div><div class="sol solx" ${solOpen[id]?'':'hidden'}><b>Rješenje:</b> ${esc(solText(task,u))}<br>${esc(task.e)}</div>
+  <div class="tools"><button class="tool hb">Savjet</button><button class="tool sb" ${tries[id]>=2?'':'hidden'}>Pokaži rješenje</button></div>`}
+  <div class="nav"><button class="tool prev" ${i==0?'disabled':''}>← Prethodni</button>
+   <div class="dots">${s.tasks.map((_,j)=>`<button class="dot ${st.d[tid(s,j)]?'done':''} ${j==i?'cur':''}" data-go="${j}" aria-label="Zadatak ${j+1}">${j+1}</button>`).join('')}</div>
+   <button class="${ok&&i<s.tasks.length-1?'btn next':'tool'} nxt" ${i==s.tasks.length-1?'disabled':''}>Sljedeći →</button></div></div>`}
+
+function solText(task,u){
+ if(task.k=='gap')return u.parts.map(p=>p.txt!==undefined?p.txt:p.right).join('');
+ if(task.k=='caps')return u.words.map(w=>w.m?cap(w.w):w.w).join(' ');
+ if(task.k=='err')return u.toks.map(t=>t.p!==undefined?t.p:(t.fix||t.w)).join('');
+ if(task.k=='write')return task.a;
+ return task.o[task.a]}
+
+const PRAISE=['Točno! Bravo!','Odlično!','Super!','Tako je!','Izvrsno!'];
+function check(){const s=SEC.find(x=>x.id==cur),i=tix[s.id],task=s.tasks[i],id=tid(s,i),u=UI[id];let good=true,msg='';
+ if(task.k=='gap'){if(u.parts.some(p=>p.opts&&p.ch<0)){setFb('n','Popuni sve kućice.');return}
+  let bad=0;u.parts.forEach(p=>{if(p.opts){const y=p.opts[p.ch]===p.right;p.st=y?'y':'n';if(!y)bad++}});good=!bad;msg=`Netočnih kućica: ${bad}. Crvene popravi.`}
+ if(task.k=='caps'){let miss=0,extra=0;u.words.forEach(w=>{w.st='';if(w.m&&!w.on){miss++}if(!w.m&&w.on){extra++;w.st='n'}if(w.m&&w.on)w.st='y'});good=!miss&&!extra;
+  msg=[miss?`Još ${miss} ${miss==1?'riječ treba':'riječi trebaju'} veliko slovo.`:'',extra?`Crvene riječi pišu se malim slovom.`:''].join(' ')}
+ if(task.k=='err'){let miss=0,extra=0;u.toks.forEach(t=>{if(t.p!==undefined)return;t.st='';if(t.fix&&!t.on)miss++;if(!t.fix&&t.on){extra++;t.st='n'}if(t.fix&&t.on)t.st='y'});good=!miss&&!extra;
+  msg=[miss?`Ima još ${miss} ${miss==1?'pogreška':'pogreške'}.`:'',extra?'Crvene riječi su točno napisane.':''].join(' ')}
+ if(task.k=='write'){const v=u.val.trim().replace(/\s+/g,' ').replace(/\s*[–—-]\s*/g,'-');if(!v){setFb('n','Napiši odgovor.');return}good=v===task.a;
+  if(!good){const A=task.a.split(' '),V=v.split(' ');const bad=V.filter((w,j)=>w!==A[j]);msg=V.length!==A.length?`Provjeri broj riječi (treba ${A.length}).`:`Provjeri: ${bad.join(', ')}`}}
+ if(task.k=='mc'){if(u.sel<0){setFb('n','Odaberi jedan odgovor.');return}good=u.sel===task.a;msg='Nije točno. Pokušaj opet.'}
+ if(!good){tries[id]=(tries[id]||0)+1;renderTask();setFb('n',msg+(tries[id]>=2?' Možeš pogledati rješenje.':''));return}
+ const was=complete(s);st.d[id]=1;save();progress();renderMap();renderTabs();renderTask();setFb('y',PRAISE[Math.floor(Math.random()*PRAISE.length)]+' ✓');
+ if(complete(s)&&!was){if(s.fin){st.star=1;save();renderMap();toast('Lovac na pogreške je riješen! Spreman si za test.')}else toast(`Otvorena je grana „${s.name}”. Složi je na umnoj mapi!`);
+  setTimeout(()=>$('map').scrollIntoView({behavior:'smooth',block:'start'}),900)}}
+function setFb(c,m){const f=$('task').querySelector('.fb');if(f){f.className='fb '+c;f.textContent=m}}
+
+$('sheet').addEventListener('input',e=>{if(e.target.matches('.wr')){const s=SEC.find(x=>x.id==cur);UI[tid(s,tix[s.id])].val=e.target.value}});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.wr'))check()});
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('say')){speak(readOf(b.closest('[data-read]')));return}
+ if(!b.closest('#task'))return;
+ const s=SEC.find(x=>x.id==cur),i=tix[s.id],id=tid(s,i),u=UI[id];
+ if(b.dataset.gp!==undefined){const p=u.parts[+b.dataset.gp];p.ch=(p.ch+1)%p.opts.length;p.st='';b.textContent=p.opts[p.ch];b.className='gap set'}
+ else if(b.dataset.cw!==undefined){const w=u.words[+b.dataset.cw];w.on=!w.on;w.st='';b.textContent=w.on?cap(w.w):w.w;b.className='w'+(w.on?' on':'')}
+ else if(b.dataset.ew!==undefined){const t=u.toks[+b.dataset.ew];t.on=!t.on;t.st='';b.className='w'+(t.on?' x':'')}
+ else if(b.dataset.o!==undefined){u.sel=+b.dataset.o;$('task').querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('sel',+x.dataset.o===u.sel))}
+ else if(b.classList.contains('chk'))check();
+ else if(b.classList.contains('hb')){hintOpen[id]=1;$('task').querySelector('.hint').hidden=false}
+ else if(b.classList.contains('sb')){solOpen[id]=1;$('task').querySelector('.solx').hidden=false}
+ else if(b.classList.contains('prev')){tix[s.id]=Math.max(0,i-1);renderTask()}
+ else if(b.classList.contains('nxt')){tix[s.id]=Math.min(s.tasks.length-1,i+1);renderTask()}
+ else if(b.dataset.go!==undefined){tix[s.id]=+b.dataset.go;renderTask()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;cur=b.dataset.t;renderTabs();renderSheet()});
+$('map').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const s=SEC.find(x=>x.id==c.dataset.b),i=+c.dataset.i;
+ if(s.lv[i][1]){(st.lv[s.id]=st.lv[s.id]||[]).push(i);save();renderMap();if(built(s))toast(`Grana „${s.name}” je složena!`)}
+ else{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');toast('To pravilo nije točno. Pokušaj drugo.')}});
+$('reset').onclick=()=>$('ask').classList.add('on');$('no').onclick=()=>$('ask').classList.remove('on');
+$('yes').onclick=()=>{st={d:{},lv:{},star:0};save();UI={};tries={};tix={};cur='cc';$('ask').classList.remove('on');renderAll()};
+function renderAll(){progress();renderMap();renderTabs();renderSheet()}
+applyCfg();renderAll();
+}
+</script>
+</body>
+</html>
