@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naglasni sustav i glasovne promjene – vježba za test (7. razred)</title>
+<style>
+:root{--bg:#f4f7ff;--ink:#1f2340;--muted:#646a8a;--pri:#3d5af1;--ok:#12906a;--bad:#d63b52;--line:#dde3f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#3d5af1,#7b4cf1 60%,#e64c8a);color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px rgba(30,40,120,.25)}
+header h1{margin:0;font-size:1.15rem;flex:1;min-width:220px;cursor:pointer}
+.nb{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:6px 13px;font-weight:600;cursor:pointer;font-size:.92rem}
+.nb.on,.nb:hover{background:#fff;color:var(--pri)}
+main{max-width:920px;margin:0 auto;padding:18px 14px 80px}
+.card{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(40,50,140,.08)}
+.hero h2{margin:0 0 6px;font-size:1.6rem}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sec{background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(40,50,140,.08);font:inherit;color:inherit;display:flex;gap:12px;align-items:flex-start;transition:transform .12s,border-color .12s}
+.sec:hover{transform:translateY(-2px);border-color:#b9c4ff}
+.sec .ic{font-size:1.8rem;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#eef1ff;flex:none}
+.sec b{display:block;line-height:1.25}
+.sec small{color:var(--muted);display:block;margin-top:3px}
+.sec .best{font-size:.8rem;color:var(--ok);font-weight:700;margin-top:4px}
+.sec.test{grid-column:1/-1;background:linear-gradient(90deg,#fff3d6,#ffe6b3)}
+h3{margin:0 0 8px}
+table{border-collapse:collapse;width:100%;margin:8px 0 4px;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef1ff}
+.big{font-size:1.25em}
+.qq{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 3px 12px rgba(40,50,140,.07);border-left:6px solid #c9d2ff}
+.qq.okq{border-left-color:var(--ok)}
+.qq.badq{border-left-color:var(--bad)}
+.qn{font-weight:800;color:var(--pri);margin-right:6px}
+.qt{font-size:1.15rem;margin:4px 0 8px}
+.hint{color:var(--muted);font-size:.92rem;margin-bottom:6px}
+.tx{font:inherit;font-size:1.05rem;padding:4px 8px;border:2px solid #c9d2ff;border-radius:9px;min-width:150px;width:170px;color:var(--ink);background:#fbfcff}
+.tx:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #dfe5ff}
+.tx.good{border-color:var(--ok);background:#e6f7f0}.tx.bad{border-color:var(--bad);background:#fdeaee}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0}
+.chips.inl{display:inline-flex;margin:0 4px;vertical-align:middle}
+.chip{font:inherit;font-size:.98rem;padding:6px 12px;border-radius:999px;border:2px solid #c9d2ff;background:#fff;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--pri)}
+.chip.sel{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through}
+.words .w{cursor:pointer;padding:1px 3px;border-radius:6px;border-bottom:2px dashed transparent}
+.words .w:hover{background:#eef1ff}
+.words .w.sel{border-bottom:3px solid var(--pri);background:#e3e8ff}
+.words .w.good{border-bottom:3px solid var(--ok);background:#dff5ec}
+.words .w.bad{border-bottom:3px solid var(--bad);background:#fde3e8}
+.fixrow{padding:8px 0;border-bottom:1px dashed var(--line)}
+.fixrow:last-of-type{border-bottom:none}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:#e6f7f0;color:#0b6b4e}.fb.bad{background:#fdeaee;color:#9e1b30}
+.accw{font-size:2.2rem;font-weight:700;letter-spacing:.03em;margin:4px 0 8px;font-family:"Times New Roman",Georgia,serif}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:11px 20px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #2a3fb8}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a3fb8}
+.btn.sec2{background:#e8ecff;color:var(--pri);box-shadow:0 3px 0 #c9d2ff}
+.btn.go{background:#e8893a;box-shadow:0 3px 0 #b8641c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.score{font-size:1.3rem;font-weight:800;text-align:center;padding:14px;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(40,50,140,.08);margin-bottom:12px}
+.kbd{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 6px 20px rgba(30,40,120,.25);display:flex;gap:6px;z-index:30}
+.kbd button{font:inherit;font-weight:700;font-size:1.1rem;width:40px;height:36px;border-radius:10px;border:2px solid #c9d2ff;background:#fff;cursor:pointer;color:var(--ink)}
+.kbd button:hover{background:#eef1ff}
+.back{background:none;border:none;color:var(--pri);font:inherit;font-weight:700;cursor:pointer;padding:2px 0;margin-bottom:8px}
+@media (max-width:560px){.qt{font-size:1.05rem}.accw{font-size:1.8rem}}
+@media print{header,.kbd,.actions{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="hl">🗣️ Naglasni sustav i glasovne promjene</h1>
+<button class="nb" id="nHome">🏠 Početna</button>
+<button class="nb" id="nTeo">📖 Ponovi gradivo</button>
+<button class="nb" id="nTest">📝 Probni test</button>
+</header>
+<main id="app"></main>
+<div class="kbd" id="kbd" title="Klikni slovo da ga upišeš u polje">
+<button>č</button><button>ć</button><button>đ</button><button>š</button><button>ž</button><button>dž</button>
+</div>
+<script>
+"use strict";
+/* ===================== PODACI ===================== */
+const PROM=['nepostojani a','palatalizacija','sibilarizacija','jotacija','jednačenje po zvučnosti','jednačenje po mjestu tvorbe','ispadanje suglasnika','prijeglas'];
+
+// 1. Dopuni rečenicu traženim oblikom
+const FILL=[
+{q:'Izgledao je (ljut, komparativ) ___ od njega.',a:['ljući'],e:'Jotacija: t + j → ć (ljut → ljući).'},
+{q:'Znao je često (posjetiti, nesvršeni vid) ___ baku.',a:['posjećivati'],e:'Jotacija: t + j → ć (posjetiti → posjećivati).'},
+{q:'Nije prihvatila (učiteljica, posvojni pridjev) ___ savjet.',a:['učiteljičin'],e:'Palatalizacija: c → č (učiteljica → učiteljičin).'},
+{q:'Bila je (važan, ženski rod) ___.',a:['važna'],e:'Nepostojani a: važan → važna (a se gubi).'},
+{q:'Bila je to večer (momak, G mn.) ___ i djevojaka.',a:['momaka'],e:'Nepostojani a: momak → momka → momaka (u G mn. se a pojavljuje).'},
+{q:'Moja je sestra (mlad, komparativ) ___ od mene.',a:['mlađa'],e:'Jotacija: d + j → đ (mlad → mlađa).'},
+{q:'Budi (tih, komparativ, muški rod) ___ od miša!',a:['tiši'],e:'Jotacija: h + j → š (tih → tiši).'},
+{q:'Zec je (brz, komparativ) ___ od kornjače.',a:['brži'],e:'Jotacija: z + j → ž (brz → brži).'},
+{q:'Lav je (jak, komparativ) ___ od mačke.',a:['jači'],e:'Jotacija: k + j → č (jak → jači).'},
+{q:'Ovaj je put (dug, komparativ) ___ od onoga.',a:['duži'],e:'Jotacija: g + j → ž (dug → duži).'},
+{q:'Ovaj je mobitel (skup, komparativ) ___ od moga.',a:['skuplji'],e:'Jotacija: p + j → plj (skup → skuplji).'},
+{q:'Kamen je (tvrd, komparativ) ___ od drveta.',a:['tvrđi'],e:'Jotacija: d + j → đ (tvrd → tvrđi).'},
+{q:'Ja svaki dan (pisati, prezent, 1. lice jd.) ___ zadaću.',a:['pišem'],e:'Jotacija: s + j → š (pisati → pišem).'},
+{q:'On uvijek (kazati, prezent, 3. lice jd.) ___ istinu.',a:['kaže'],e:'Jotacija: z + j → ž (kazati → kaže).'},
+{q:'Hvala ti, (junak, vokativ) ___!',a:['junače'],e:'Palatalizacija: k → č ispred e (junak → junače).'},
+{q:'(Bog, vokativ) ___, pomozi nam!',a:['Bože'],e:'Palatalizacija: g → ž ispred e (Bog → Bože).'},
+{q:'Dobri (duh, vokativ) ___, ispuni mi želju!',a:['duše'],e:'Palatalizacija: h → š ispred e (duh → duše).'},
+{q:'Ovo je (majka, posvojni pridjev) ___ kaput.',a:['majčin'],e:'Palatalizacija: k → č (majka → majčin).'},
+{q:'Ovo je (Ivica, posvojni pridjev) ___ lopta.',a:['Ivičina'],e:'Palatalizacija: c → č (Ivica → Ivičina).'},
+{q:'U šumi žive (vuk, N mn.) ___.',a:['vuci'],e:'Sibilarizacija: k → c ispred i (vuk → vuci).'},
+{q:'Svi (vojnik, N mn.) ___ stajali su u redu.',a:['vojnici'],e:'Sibilarizacija: k → c ispred i (vojnik → vojnici).'},
+{q:'Boli me u (trbuh, L mn.) ___? Ne – boljeli su ga (trbuh, N mn.) ___ od smijeha.',a:['trbusi'],e:'Sibilarizacija: h → s ispred i (trbuh → trbusi).',single:true},
+{q:'Sat nosim na lijevoj (ruka, L jd.) ___.',a:['ruci'],e:'Sibilarizacija: k → c ispred i (ruka → ruci).'},
+{q:'Imam žulj na (noga, L jd.) ___.',a:['nozi'],e:'Sibilarizacija: g → z ispred i (noga → nozi).'},
+{q:'(peći, imperativ, 2. lice jd.) ___ kolače za Božić!',a:['peci'],e:'Sibilarizacija: k → c ispred i (peći, pekao → peci).'},
+{q:'Jagoda je bila (sladak, ženski rod) ___.',a:['slatka'],e:'Nepostojani a + jednačenje po zvučnosti: sladak → sladka → slatka (d → t ispred k).'},
+{q:'Torba je bila (težak, ženski rod) ___.',a:['teška'],e:'Nepostojani a + jednačenje po zvučnosti: težak → težka → teška (ž → š ispred k).'},
+{q:'Na krovu sjede (vrabac, N mn.) ___.',a:['vrapci'],e:'Nepostojani a + jednačenje po zvučnosti: vrabac → vrabci → vrapci (b → p ispred c).'},
+{q:'Juha je bila (dobar, ženski rod) ___.',a:['dobra'],e:'Nepostojani a: dobar → dobra.'},
+{q:'Nisam vidio (otac, G jd.) ___ cijeli dan.',a:['oca'],e:'Nepostojani a + ispadanje suglasnika: otac → otca → oca (t ispada ispred c).'},
+{q:'Jahao je zajedno s (konj, I jd.) ___.',a:['konjem'],e:'Prijeglas: iza nj nastavak -om prelazi u -em (konj → konjem).'},
+{q:'Baka nosi narodnu (nositi → imenica, A jd.) ___.',a:['nošnju'],e:'Jednačenje po mjestu tvorbe: s → š ispred nj (nositi → nošnja).'}
+].filter(x=>!x.single);
+
+// 2. Imenuj glasovnu promjenu
+const NAME=[
+{q:'<b>Grana</b> je ostala bez lišća pa smo <b>granje</b> skupili za ogrjev.',a:'jotacija',e:'n + j → nj (gran + je → granje).'},
+{q:'<b>Tanka</b> je bila slamka u soku koji je bio <b>tanak</b> po slatkoći.',a:'nepostojani a',e:'tanak – tanka: a se pojavljuje i gubi.'},
+{q:'<b>Kruše</b>, hraniš me. <b>Kruh</b> je svet.',a:'palatalizacija',e:'h → š ispred e (kruh → kruše).'},
+{q:'<b>Peci</b> fine kolače za Božić kao što si <b>pekao</b> lani.',a:'sibilarizacija',e:'k → c ispred i (pek- → peci).'},
+{q:'„Hvala ti, <b>junače</b>!” rekao je kralj hrabrom <b>junaku</b>.',a:'palatalizacija',e:'k → č ispred e (junak → junače).'},
+{q:'Jedan <b>vuk</b> zavija, a ostali <b>vuci</b> šute.',a:'sibilarizacija',e:'k → c ispred i (vuk → vuci).'},
+{q:'Podigni <b>ruku</b> i drži olovku u desnoj <b>ruci</b>.',a:'sibilarizacija',e:'k → c ispred i (ruka → ruci).'},
+{q:'Moj je brat <b>mlad</b>, a sestra je još <b>mlađa</b>.',a:'jotacija',e:'d + j → đ (mlad → mlađa).'},
+{q:'Ana voli <b>pisati</b>, a ja <b>pišem</b> samo pisma.',a:'jotacija',e:'s + j → š (pisati → pišem).'},
+{q:'<b>Brz</b> je vlak, ali avion je <b>brži</b>.',a:'jotacija',e:'z + j → ž (brz → brži).'},
+{q:'<b>Rob</b> je sanjao o slobodi jer je <b>ropstvo</b> bilo teško.',a:'jednačenje po zvučnosti',e:'Zvučni b ispred bezvučnog s postaje bezvučni p (rob → ropstvo).'},
+{q:'Svaki je <b>svat</b> plesao na <b>svadbi</b>.',a:'jednačenje po zvučnosti',e:'Bezvučni t ispred zvučnog b postaje zvučni d (svat → svadba).'},
+{q:'<b>Pod</b> + pisati → <b>potpisati</b>',a:'jednačenje po zvučnosti',e:'Zvučni d ispred bezvučnog p postaje bezvučni t.'},
+{q:'<b>Iz</b> + pisati → <b>ispisati</b>',a:'jednačenje po zvučnosti',e:'Zvučni z ispred bezvučnog p postaje bezvučni s.'},
+{q:'Imamo novi <b>stan</b> u <b>stambenoj</b> zgradi.',a:'jednačenje po mjestu tvorbe',e:'n ispred b prelazi u m (stan → stambeni).'},
+{q:'Ne smijemo <b>mrziti</b> jer <b>mržnja</b> rađa zlo.',a:'jednačenje po mjestu tvorbe',e:'z ispred nj prelazi u ž (mrziti → mržnja).'},
+{q:'Baka voli <b>nositi</b> narodnu <b>nošnju</b>.',a:'jednačenje po mjestu tvorbe',e:'s ispred nj prelazi u š (nositi → nošnja).'},
+{q:'<b>Bolest</b> je prošla i <b>bolesni</b> je dječak ozdravio.',a:'ispadanje suglasnika',e:'bolest + ni → bolestni → bolesni (t ispada).'},
+{q:'<b>Radost</b> nas je obuzela, a <b>radosni</b> navijači pjevali su.',a:'ispadanje suglasnika',e:'radost + ni → radostni → radosni (t ispada).'},
+{q:'Volim svoga <b>konja</b> i često jašem s <b>konjem</b> po livadi.',a:'prijeglas',e:'Iza nj nastavak -om prelazi u -em (konjom → konjem).'},
+{q:'Ovo je moj <b>muž</b>, a ovo sam ja s <b>mužem</b> na moru.',a:'prijeglas',e:'Iza ž nastavak -om prelazi u -em (mužom → mužem).'},
+{q:'<b>Pas</b> laje, a dječak se igra sa <b>psom</b>.',a:'nepostojani a',e:'pas – psa – psom: a se gubi.'},
+{q:'<b>Bog</b> je velik. <b>Bože</b>, pomozi!',a:'palatalizacija',e:'g → ž ispred e (Bog → Bože).'},
+{q:'Na <b>nozi</b> ima flaster jer ga je <b>noga</b> boljela.',a:'sibilarizacija',e:'g → z ispred i (noga → nozi).'},
+{q:'Zid je <b>tvrd</b>, a kamen je još <b>tvrđi</b>.',a:'jotacija',e:'d + j → đ (tvrd → tvrđi).'},
+{q:'Juha je <b>dobra</b>, a ručak je bio <b>dobar</b>.',a:'nepostojani a',e:'dobar – dobra: a se pojavljuje i gubi.'}
+];
+
+// 3. Pronađi i ispravi pogrešku (w = pogrešno, r = ispravno)
+const FIXW=[
+{s:'Moj brat igra u rukometnoj lizi.',w:'lizi',r:'ligi',e:'U nekim se imenicama sibilarizacija ne provodi: liga → ligi.'},
+{s:'Tetki Branci nosim dar za rođendan.',w:'Branci',r:'Branki',e:'U osobnim imenima sibilarizacija se ne provodi: Branka → Branki.'},
+{s:'Dala sam knjigu Zrinci.',w:'Zrinci',r:'Zrinki',e:'U osobnim imenima sibilarizacija se ne provodi: Zrinka → Zrinki.'},
+{s:'Pisao sam pismo baci.',w:'baci',r:'baki',e:'U imenicama od milja sibilarizacija se ne provodi: baka → baki.'},
+{s:'Sutra idemo k seci.',w:'seci',r:'seki',e:'U imenicama od milja sibilarizacija se ne provodi: seka → seki.'},
+{s:'Poklon nosim Mirci.',w:'Mirci',r:'Mirki',e:'U osobnim imenima sibilarizacija se ne provodi: Mirka → Mirki.'},
+{s:'Paket je donešen na vrijeme.',w:'donešen',r:'donesen',e:'Pravilan je oblik donesen (bez promjene s → š).'},
+{s:'Moj mladji brat ide u treći razred.',w:'mladji',r:'mlađi',e:'Jotacija: d + j → đ (mlad → mlađi).'},
+{s:'Na grani su sjedili vrabci.',w:'vrabci',r:'vrapci',e:'Jednačenje po zvučnosti: b ispred bezvučnog c postaje p.'},
+{s:'Izpisao je zadatak u bilježnicu.',w:'Izpisao',r:'Ispisao',e:'Jednačenje po zvučnosti: z ispred bezvučnog p postaje s.'},
+{s:'Na dnu pisma je njegov podpis.',w:'podpis',r:'potpis',e:'Jednačenje po zvučnosti: d ispred bezvučnog p postaje t.'},
+{s:'Na svatbi su svi plesali.',w:'svatbi',r:'svadbi',e:'Jednačenje po zvučnosti: t ispred zvučnog b postaje d.'},
+{s:'Slavicin crtež je najbolji.',w:'Slavicin',r:'Slavičin',e:'Palatalizacija u posvojnom pridjevu: c → č (Slavica → Slavičin).'},
+{s:'Budi tišji od miša!',w:'tišji',r:'tiši',e:'Jotacija: h + j → š (tih → tiši), bez j.'}
+];
+const FIXR=[
+{s:'Točki je mjesto na kraju rečenice.',e:'Točka → točki (sibilarizacija se ne provodi iza č).'},
+{s:'Kupila sam majci cvijeće.',e:'Majka → majci (sibilarizacija k → c).'},
+{s:'Ljetovali smo u Africi.',e:'Afrika → Africi (sibilarizacija k → c).'},
+{s:'Mački smo dali mlijeka.',e:'Mačka → mački (sibilarizacija se ne provodi iza č).'},
+{s:'Na ruci nosi sat.',e:'Ruka → ruci (sibilarizacija k → c).'},
+{s:'Vojnici su stajali u redu.',e:'Vojnik → vojnici (sibilarizacija k → c).'},
+{s:'Na nozi ima flaster.',e:'Noga → nozi (sibilarizacija g → z).'},
+{s:'Dala sam hranu patki.',e:'Patka → patki (sibilarizacija se ne provodi iza t).'}
+];
+
+// 4. Klikni (podcrtaj) imenice s glasovnom promjenom
+const MARK=[
+{s:'Zamišljeno s prozora kuće promatrasmo kako po rijeci skaču dječaci.',c:['rijeci','dječaci'],e:'rijeka → rijeci, dječak → dječaci (sibilarizacija k → c).'},
+{s:'Junače, vojnici te čekaju na obali.',c:['junače','vojnici'],e:'junak → junače (palatalizacija), vojnik → vojnici (sibilarizacija).'},
+{s:'Vuci su zavijali dok su momci sjedili uz vatru.',c:['vuci','momci'],e:'vuk → vuci (sibilarizacija), momak → momci (nepostojani a i sibilarizacija).'},
+{s:'Na svadbi su momci plesali do jutra.',c:['svadbi','momci'],e:'svat → svadba (jednačenje po zvučnosti), momak → momci (nepostojani a i sibilarizacija).'},
+{s:'Na grani pjevaju vrapci, a u travi skakuću žapci.',c:['vrapci','žapci'],e:'vrabac → vrapci, žabac → žapci (nepostojani a i jednačenje po zvučnosti).'},
+{s:'Bože, kako su lijepi maslačci na livadi!',c:['bože','maslačci'],e:'Bog → Bože (palatalizacija), maslačak → maslačci (nepostojani a i sibilarizacija).'},
+{s:'Baka u nošnji drži unuka za ruku i priča o vojnicima.',c:['nošnji','vojnicima'],e:'nositi → nošnja (jednačenje po mjestu tvorbe), vojnik → vojnicima (sibilarizacija).'},
+{s:'Ribar je u rijeci ulovio ribu, a psi su lajali na obali.',c:['rijeci','psi'],e:'rijeka → rijeci (sibilarizacija), pas → psi (nepostojani a).'}
+];
+
+// 5. Dvije glasovne promjene u istaknutoj riječi
+const PAIRS=['palatalizacija i sibilarizacija','nepostojani a i sibilarizacija','nepostojani a i palatalizacija','jotacija i palatalizacija','nepostojani a i jednačenje po zvučnosti','nepostojani a i ispadanje suglasnika','jotacija i jednačenje po zvučnosti'];
+const TWO=[
+{s:'Znaš li da <b>maslačci</b> privlače leptire?',p:'maslačak – maslačci',a:'nepostojani a i sibilarizacija',e:'maslačak → maslački (a nestaje) → maslačci (k → c ispred i).'},
+{s:'Na krovu cvrkuću <b>vrapci</b>.',p:'vrabac – vrapci',a:'nepostojani a i jednačenje po zvučnosti',e:'vrabac → vrabci (a nestaje) → vrapci (b → p ispred c).'},
+{s:'Jagoda je bila jako <b>slatka</b>.',p:'sladak – slatka',a:'nepostojani a i jednačenje po zvučnosti',e:'sladak → sladka (a nestaje) → slatka (d → t ispred k).'},
+{s:'Torba je bila <b>teška</b>.',p:'težak – teška',a:'nepostojani a i jednačenje po zvučnosti',e:'težak → težka (a nestaje) → teška (ž → š ispred k).'},
+{s:'U bari krekeću <b>žapci</b>.',p:'žabac – žapci',a:'nepostojani a i jednačenje po zvučnosti',e:'žabac → žabci (a nestaje) → žapci (b → p ispred c).'},
+{s:'Nisam vidio <b>oca</b> cijeli dan.',p:'otac – oca',a:'nepostojani a i ispadanje suglasnika',e:'otac → otca (a nestaje) → oca (t ispada ispred c).'},
+{s:'„Dobar dan, <b>starče</b>!” pozdravi dječak.',p:'starac – starče',a:'nepostojani a i palatalizacija',e:'starac → starce (a nestaje) → starče (c → č ispred e).'},
+{s:'„Hej, <b>momče</b>, dođi ovamo!”',p:'momak – momče',a:'nepostojani a i palatalizacija',e:'momak → momke (a nestaje) → momče (k → č ispred e).'},
+{s:'„<b>Lovče</b>, pazi na medvjeda!”',p:'lovac – lovče',a:'nepostojani a i palatalizacija',e:'lovac → lovce (a nestaje) → lovče (c → č ispred e).'},
+{s:'Svi su <b>momci</b> došli na utakmicu.',p:'momak – momci',a:'nepostojani a i sibilarizacija',e:'momak → momki (a nestaje) → momci (k → c ispred i).'}
+];
+
+// 6. Odaberi pravilan oblik {točno|netočno}
+const PICK=[
+{s:'{Slavičin|Slavicin} crtež je najbolji.',e:'Palatalizacija u posvojnom pridjevu: Slavica → Slavičin.'},
+{s:'{Zrinki|Zrinci} trebam dati knjigu.',e:'U osobnim imenima nema sibilarizacije: Zrinka → Zrinki.'},
+{s:'Paket je {donesen|donešen}.',e:'Pravilan je oblik donesen.'},
+{s:'To je {majčin|majkin} kaput.',e:'Palatalizacija: majka → majčin.'},
+{s:'Budi {tiši|tišji} od miša.',e:'Jotacija: tih → tiši.'},
+{s:'Moj {mlađi|mladji} brat ima pet godina.',e:'Jotacija: d + j → đ.'},
+{s:'Bili smo na {svadbi|svatbi}.',e:'Jednačenje po zvučnosti: t → d ispred b.'},
+{s:'Ispod teksta stavi {potpis|podpis}.',e:'Jednačenje po zvučnosti: d → t ispred p.'},
+{s:'Na grani sjede {vrapci|vrabci}.',e:'Jednačenje po zvučnosti: b → p ispred c.'},
+{s:'Moram se {ispričati|izpričati}.',e:'Jednačenje po zvučnosti: z → s ispred p.'},
+{s:'Pisao sam pismo {baki|baci}.',e:'U imenicama od milja nema sibilarizacije: baka → baki.'},
+{s:'Igra u nogometnoj {ligi|lizi}.',e:'Liga → ligi (sibilarizacija se ne provodi).'},
+{s:'On je {ljući|ljuči} od mene.',e:'Jotacija: t + j → ć (ljut → ljući).'},
+{s:'Ovo je {učiteljičin|učiteljicin} savjet.',e:'Palatalizacija: c → č (učiteljica → učiteljičin).'},
+{s:'Jeli smo {pečenu|pećenu} ribu.',e:'Palatalizacija: k → č (peći, pekao → pečen).'},
+{s:'Zec je {brži|brzji} od kornjače.',e:'Jotacija: z + j → ž.'},
+{s:'Nosila je narodnu {nošnju|nosnju}.',e:'Jednačenje po mjestu tvorbe: s → š ispred nj.'},
+{s:'Ivan je sjedio na {stolcu|stoljcu}.',e:'Pravilan oblik je stolcu (stolac → stolca, stolcu).'},
+{s:'Ana je {mlađa|mladja} od Petre.',e:'Jotacija: d + j → đ.'}
+];
+
+// 7. Naglasni sustav
+const NAGL=['kratkosilazni','dugosilazni','kratkouzlazni','dugouzlazni'];
+const ACC=[
+{w:'kȕća',a:'kratkosilazni'},{w:'mȁjka',a:'kratkosilazni'},{w:'brȁt',a:'kratkosilazni'},{w:'mȁčka',a:'kratkosilazni'},{w:'rȉba',a:'kratkosilazni'},{w:'ȍko',a:'kratkosilazni'},
+{w:'grȃd',a:'dugosilazni'},{w:'sȗnce',a:'dugosilazni'},{w:'zlȃto',a:'dugosilazni'},{w:'mȇso',a:'dugosilazni'},{w:'dȃn',a:'dugosilazni'},{w:'glȃs',a:'dugosilazni'},
+{w:'vòda',a:'kratkouzlazni'},{w:'žèna',a:'kratkouzlazni'},{w:'nòga',a:'kratkouzlazni'},{w:'sèstra',a:'kratkouzlazni'},{w:'jèzik',a:'kratkouzlazni'},{w:'lìvada',a:'kratkouzlazni'},
+{w:'rúka',a:'dugouzlazni'},{w:'zíma',a:'dugouzlazni'},{w:'gláva',a:'dugouzlazni'},{w:'pjévati',a:'dugouzlazni'}
+];
+const ACCE={kratkosilazni:'Znak ̏ (dvostruki gravis), npr. ȁ – kratak i silazan.',dugosilazni:'Znak ̑ (obrnuti polukrug), npr. ȃ – dug i silazan.',kratkouzlazni:'Znak ` (gravis), npr. à – kratak i uzlazan.',dugouzlazni:'Znak ´ (akut), npr. á – dug i uzlazan.'};
+const TF=[
+{q:'Hrvatski standardni jezik ima četiri naglaska.',a:true,e:'Kratkosilazni, dugosilazni, kratkouzlazni i dugouzlazni.'},
+{q:'Jednosložne riječi mogu imati samo silazne naglaske.',a:true,e:'Npr. brȁt, grȃd.'},
+{q:'Silazni naglasci mogu stajati na bilo kojem slogu riječi.',a:false,e:'Silazni naglasci (u pravilu) stoje samo na prvom slogu riječi.'},
+{q:'Uzlazni naglasci ne mogu stajati na posljednjem slogu riječi.',a:true,e:'Uzlazni mogu biti na bilo kojem slogu osim posljednjeg.'},
+{q:'Posljednji slog višesložne riječi nikad nije naglašen.',a:true,e:'Zato jednosložne riječi imaju samo silazne naglaske.'},
+{q:'Zanaglasna dužina može stajati samo ispred naglašenog sloga.',a:false,e:'Zanaglasna dužina stoji samo IZA naglašenog sloga (npr. jùnāk).'},
+{q:'Kratkouzlazni naglasak bilježi se znakom ` (npr. à).',a:true,e:'` = kratkouzlazni.'},
+{q:'Znakom ̏ (npr. ȁ) bilježi se dugosilazni naglasak.',a:false,e:'̏ je znak za kratkosilazni; dugosilazni je ̑ (ȃ).'},
+{q:'Dugouzlazni naglasak bilježi se znakom ´ (npr. á).',a:true,e:'´ = dugouzlazni.'},
+{q:'Nenaglasnice nemaju vlastiti naglasak.',a:true,e:'One se naslanjaju na susjednu naglašenu riječ.'},
+{q:'Prijedlozi su najčešće prednaglasnice.',a:true,e:'Prednaglasnice stoje ispred naglasnice: u kuću, na vodu.'},
+{q:'Kratki oblici zamjenica (me, te, ga) i glagola biti (sam, si, je) zanaglasnice su.',a:true,e:'Zanaglasnice stoje iza riječi na koju se naslanjaju.'},
+{q:'Zanaglasnice stoje ispred riječi na koju se naslanjaju.',a:false,e:'Zanaglasnice stoje IZA, a prednaglasnice ISPRED naglasnice.'},
+{q:'Naglasak čine jačina (silina), ton (uzlazni ili silazni) i trajanje (kratko ili dugo).',a:true,e:'Prema tonu i trajanju razlikujemo četiri naglaska.'},
+{q:'Silazni naglasak može se prenijeti na prednaglasnicu (npr. ȕ kuću).',a:true,e:'kȕća → ȕ kuću: naglasak je prešao na prijedlog.'},
+{q:'U jednoj riječi može biti samo jedna zanaglasna dužina.',a:false,e:'Može ih biti i više, npr. jùnākā.'}
+];
+const MC=[
+{q:'Koji je znak za dugouzlazni naglasak?',o:['´ (á)','` (à)','̏ (ȁ)','̑ (ȃ)'],a:'´ (á)',e:'Dugouzlazni = akut ´.'},
+{q:'Koji je znak za dugosilazni naglasak?',o:['´ (á)','` (à)','̏ (ȁ)','̑ (ȃ)'],a:'̑ (ȃ)',e:'Dugosilazni = obrnuti polukrug ̑.'},
+{q:'Koja je riječ prednaglasnica u izrazu „u kuću”?',o:['u','kuću','nijedna'],a:'u',e:'Prijedlog u stoji ispred naglasnice i nema vlastiti naglasak.'},
+{q:'Koje su zanaglasnice u rečenici „Vidio sam ga jučer.”?',o:['sam, ga','Vidio, jučer','samo ga','nema ih'],a:'sam, ga',e:'sam (kratki oblik glagola biti) i ga (kratki oblik zamjenice) su zanaglasnice.'},
+{q:'Na kojem slogu riječi NE može stajati uzlazni naglasak?',o:['na posljednjem','na prvom','na drugom','može na svakom'],a:'na posljednjem',e:'Uzlazni naglasci ne mogu biti na posljednjem slogu.'},
+{q:'Koji naglasci mogu biti na jednosložnoj riječi?',o:['samo silazni','samo uzlazni','svi četiri','samo dugi'],a:'samo silazni',e:'Jednosložne riječi imaju kratkosilazni ili dugosilazni naglasak.'},
+{q:'Što je zanaglasna dužina?',o:['dug nenaglašeni slog iza naglaska','dug naglašeni slog','kratki slog ispred naglaska','znak za uzlazni naglasak'],a:'dug nenaglašeni slog iza naglaska',e:'Bilježi se znakom ¯, npr. jùnāk.'},
+{q:'U izrazu „ȕ kuću” naglasak je:',o:['prenesen na prijedlog','ostao na imenici','nestao','postao dugouzlazni'],a:'prenesen na prijedlog',e:'Silazni naglasak s riječi kȕća prenesen je na prednaglasnicu u.'}
+];
+
+/* ===================== POMOĆNO ===================== */
+const app=document.getElementById('app');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=(a,n)=>sh(a).slice(0,n);
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,!?]+$/,'');
+const KEY='naglasciGlasovne_v1';
+let BEST={};try{BEST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function saveBest(id,p,m){const pct=Math.round(p/m*100);if(!(BEST[id]>=pct)){BEST[id]=pct;try{localStorage.setItem(KEY,JSON.stringify(BEST))}catch(e){}}}
+function mk(html){const d=document.createElement('div');d.className='qq';d.innerHTML=html;return d}
+function fbk(el,ok,html){const f=document.createElement('div');f.className='fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✔ Točno! ':'✘ Netočno. ')+html;(el.querySelector(':scope > .fbx')||el).appendChild(f)}
+function chipGroup(c,opts){let sel=null,lock=false;c.innerHTML=opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${o}</button>`).join('');
+ c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{if(lock)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=opts[+b.dataset.i];c.dispatchEvent(new Event('pick'))}));
+ return{get:()=>sel,mark(cor){lock=true;c.querySelectorAll('.chip').forEach(b=>{const v=opts[+b.dataset.i];b.classList.remove('sel');if(v===cor)b.classList.add('good');else if(v===sel)b.classList.add('bad')})}}}
+
+/* ===================== VRSTE ZADATAKA ===================== */
+const Q={
+fill(it){const d=mk(`<div class="qt">${it.q.replace('___','<input class="tx" autocomplete="off" spellcheck="false" autocapitalize="off">')}</div><div class="fbx"></div>`);const inp=d.querySelector('input');
+ return{el:d,max:1,check(){const ok=it.a.map(norm).includes(norm(inp.value));inp.disabled=true;inp.classList.add(ok?'good':'bad');fbk(d,ok,(ok?'':'Točan je oblik: <b>'+it.a[0]+'</b>. ')+it.e);return ok?1:0}}},
+name(it){const d=mk(`<div class="hint">U jednoj se istaknutoj riječi provodi glasovna promjena. Imenuj je.</div><div class="qt">${it.q}</div><div class="chips"></div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),PROM);
+ return{el:d,max:1,check(){const ok=g.get()===it.a;g.mark(it.a);fbk(d,ok,(ok?'':'Točno je: <b>'+it.a+'</b>. ')+it.e);return ok?1:0}}},
+fix(set){const A='✔ točno napisano',B='✘ ima pogrešku';
+ const d=mk(`<div class="hint">Dvije su rečenice netočno napisane. Za svaku odluči je li točna, a za netočnu upiši ispravan oblik pogrešne riječi.</div>`+set.map(it=>`<div class="fixrow"><div class="qt">${it.s}</div><div class="chips"></div><input class="tx" placeholder="ispravna riječ" style="display:none" autocomplete="off" spellcheck="false" autocapitalize="off"><div class="fbx"></div></div>`).join(''));
+ const rows=[...d.querySelectorAll('.fixrow')].map((r,i)=>{const inp=r.querySelector('input'),c=r.querySelector('.chips'),g=chipGroup(c,[A,B]);c.addEventListener('pick',()=>{inp.style.display=g.get()===B?'inline-block':'none';if(g.get()===B)inp.focus()});return{r,inp,g,it:set[i]}});
+ return{el:d,max:set.length,check(){let p=0;rows.forEach(({r,inp,g,it})=>{const wrong=!!it.r;const ok=wrong?(g.get()===B&&norm(inp.value)===norm(it.r)):g.get()===A;g.mark(wrong?B:A);inp.disabled=true;if(wrong&&g.get()===B)inp.classList.add(norm(inp.value)===norm(it.r)?'good':'bad');if(ok)p++;fbk(r,ok,wrong?`Pogrešno: <s>${it.w}</s> → točno: <b>${it.r}</b>. ${it.e}`:`Rečenica je točno napisana. ${it.e}`)});return p}}},
+mark(it){const toks=it.s.split(' ');const clean=t=>t.replace(/[.,!?;:„”"]/g,'').toLowerCase();
+ const d=mk(`<div class="hint">Klikni na dvije imenice u kojima je došlo do glasovne promjene (klikom ih podcrtavaš).</div><div class="qt words">${toks.map((t,i)=>`<span class="w" data-i="${i}">${t}</span>`).join(' ')}</div><div class="fbx"></div>`);
+ const sel=new Set();let lock=false;d.querySelectorAll('.w').forEach(s=>s.onclick=()=>{if(lock)return;const i=+s.dataset.i;if(sel.has(i))sel.delete(i);else sel.add(i);s.classList.toggle('sel')});
+ return{el:d,max:2,check(){lock=true;const good=new Set();toks.forEach((t,i)=>{if(it.c.includes(clean(t)))good.add(i)});let p=0;good.forEach(i=>{if(sel.has(i))p++});sel.forEach(i=>{if(!good.has(i))p--});p=Math.max(0,p);
+  d.querySelectorAll('.w').forEach(s=>{const i=+s.dataset.i;s.classList.remove('sel');if(good.has(i))s.classList.add('good');else if(sel.has(i))s.classList.add('bad')});fbk(d,p===2,(p===2?'':'Točne imenice su označene zeleno. ')+it.e);return p}}},
+two(it){const opts=sh([it.a,...take(PAIRS.filter(x=>x!==it.a),3)]);const d=mk(`<div class="hint">Koje su dvije glasovne promjene provedene u istaknutoj riječi? <span class="muted">(Pazi: ${it.p})</span></div><div class="qt">${it.s}</div><div class="chips"></div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),opts);
+ return{el:d,max:1,check(){const ok=g.get()===it.a;g.mark(it.a);fbk(d,ok,(ok?'':'Točno je: <b>'+it.a+'</b>. ')+it.e);return ok?1:0}}},
+pick(it){const m=it.s.match(/\{(.+?)\|(.+?)\}/),cor=m[1],opts=sh([m[1],m[2]]);const d=mk(`<div class="hint">Odaberi pravilan oblik.</div><div class="qt">${it.s.replace(m[0],'<span class="chips inl"></span>')}</div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),opts);
+ return{el:d,max:1,check(){const ok=g.get()===cor;g.mark(cor);fbk(d,ok,(ok?'':'Točno je: <b>'+cor+'</b>. ')+it.e);return ok?1:0}}},
+acc(it){const d=mk(`<div class="hint">Koji je naglasak u ovoj riječi?</div><div class="accw">${it.w}</div><div class="chips"></div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),NAGL);
+ return{el:d,max:1,check(){const ok=g.get()===it.a;g.mark(it.a);fbk(d,ok,(ok?'':'Točno je: <b>'+it.a+'</b>. ')+ACCE[it.a]);return ok?1:0}}},
+tf(it){const d=mk(`<div class="hint">Je li tvrdnja točna?</div><div class="qt">${it.q}</div><div class="chips"></div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),['Točno','Netočno']),cor=it.a?'Točno':'Netočno';
+ return{el:d,max:1,check(){const ok=g.get()===cor;g.mark(cor);fbk(d,ok,'Tvrdnja je '+(it.a?'točna':'netočna')+'. '+it.e);return ok?1:0}}},
+mc(it){const d=mk(`<div class="qt">${it.q}</div><div class="chips"></div><div class="fbx"></div>`);const g=chipGroup(d.querySelector('.chips'),it.o);
+ return{el:d,max:1,check(){const ok=g.get()===it.a;g.mark(it.a);fbk(d,ok,(ok?'':'Točno je: <b>'+it.a+'</b>. ')+it.e);return ok?1:0}}}
+};
+function fixSets(n){const w=sh(FIXW),r=sh(FIXR),out=[];for(let i=0;i<n;i++)out.push(Q.fix(sh([w[2*i],w[2*i+1],r[i]])));return out}
+
+const SECTIONS=[
+{id:'fill',ic:'✍️',t:'Dopuni rečenicu traženim oblikom',d:'Napiši oblik riječi i provedi glasovnu promjenu.',make:()=>take(FILL,6).map(Q.fill)},
+{id:'name',ic:'🔍',t:'Imenuj glasovnu promjenu',d:'Usporedi istaknute riječi i imenuj promjenu.',make:()=>take(NAME,6).map(Q.name)},
+{id:'fix',ic:'🛠️',t:'Pronađi i ispravi pogrešku',d:'Koje su riječi netočno napisane? Napiši ih točno.',make:()=>fixSets(2)},
+{id:'mark',ic:'🖍️',t:'Podcrtaj imenice s glasovnom promjenom',d:'Klikni na imenice u kojima je došlo do promjene.',make:()=>take(MARK,4).map(Q.mark)},
+{id:'two',ic:'✌️',t:'Dvije promjene u jednoj riječi',d:'Zaokruži par glasovnih promjena u istaknutoj riječi.',make:()=>take(TWO,5).map(Q.two)},
+{id:'pick',ic:'✅',t:'Podcrtaj pravilan oblik',d:'Odaberi točno napisan oblik riječi.',make:()=>take(PICK,8).map(Q.pick)},
+{id:'nagl',ic:'🎵',t:'Naglasni sustav',d:'Prepoznaj naglaske, naglasnice i nenaglasnice.',make:()=>[...take(ACC,4).map(Q.acc),...take(TF,4).map(Q.tf),...take(MC,2).map(Q.mc)]}
+];
+
+/* ===================== STRANICE ===================== */
+function nav(w){['nHome','nTeo','nTest'].forEach(id=>document.getElementById(id).classList.toggle('on',id===w));window.scrollTo(0,0)}
+function home(){nav('nHome');
+ app.innerHTML=`<div class="card hero"><h2>Vježba za test 🗣️</h2><p class="muted">Hrvatski jezik, 7. razred – <b>naglasni sustav hrvatskoga jezika i glasovne promjene</b>. Odaberi vrstu zadataka – svaki put dobivaš nove primjere. Prvo možeš <a href="#" id="toTeo">ponoviti gradivo</a>, a na kraju riješi <b>probni test</b>.</p></div>
+ <div class="grid">${SECTIONS.map(s=>`<button class="sec" data-s="${s.id}"><span class="ic">${s.ic}</span><span><b>${s.t}</b><small>${s.d}</small>${BEST[s.id]!=null?`<span class="best">Najbolji rezultat: ${BEST[s.id]} %</span>`:''}</span></button>`).join('')}
+ <button class="sec test" id="goTest"><span class="ic">📝</span><span><b>Probni test</b><small>Miješani zadaci kao na pravom testu, s bodovima i ocjenom.</small>${BEST.test!=null?`<span class="best">Najbolji rezultat: ${BEST.test} %</span>`:''}</span></button></div>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>practice(SECTIONS.find(s=>s.id===b.dataset.s)));
+ document.getElementById('goTest').onclick=test;document.getElementById('toTeo').onclick=e=>{e.preventDefault();teo()}}
+
+function runSet(title,sub,qs,id,again,isTest){
+ app.innerHTML=`<button class="back" id="bk">← Početna</button><div class="card"><h3>${title}</h3><div class="muted">${sub}</div></div><div id="qs"></div><div id="res"></div><div class="actions"><button class="btn" id="chk">Provjeri odgovore ✔</button></div>`;
+ document.getElementById('bk').onclick=home;
+ const box=document.getElementById('qs');qs.forEach((q,i)=>{q.el.insertAdjacentHTML('afterbegin',`<span class="qn">${i+1}.</span>`);box.appendChild(q.el)});
+ const first=box.querySelector('input');
+ document.getElementById('chk').onclick=()=>{let p=0,m=0;qs.forEach(q=>{const g=q.check();p+=g;m+=q.max;q.el.classList.add(g===q.max?'okq':'badq')});
+  saveBest(id,p,m);const pct=Math.round(p/m*100);
+  let msg=pct>=90?'Odlično! 🌟':pct>=75?'Vrlo dobro! 👍':pct>=60?'Dobro – još malo vježbe! 💪':'Ponovi gradivo pa pokušaj ponovno. 📖';
+  let grade='';if(isTest){const o=pct>=90?5:pct>=78?4:pct>=63?3:pct>=50?2:1;grade=` · okvirna ocjena: <b>${o}</b>`}
+  document.getElementById('res').innerHTML=`<div class="score">Rezultat: ${p} / ${m} bodova (${pct} %)${grade}<br><span style="font-size:1rem;font-weight:600">${msg}</span></div>`;
+  document.querySelector('.actions').innerHTML=`<button class="btn go" id="ag">↺ Novi zadaci</button><button class="btn sec2" id="hm">Početna</button>${isTest?'':'<button class="btn sec2" id="tt">📝 Probni test</button>'}`;
+  document.getElementById('ag').onclick=again;document.getElementById('hm').onclick=home;const tt=document.getElementById('tt');if(tt)tt.onclick=test;
+  document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'})};
+ window.scrollTo(0,0)}
+
+function practice(s){nav('');runSet(s.ic+' '+s.t,s.d+' Kad riješiš sve, klikni „Provjeri odgovore”.',s.make(),s.id,()=>practice(s),false)}
+function test(){nav('nTest');
+ const qs=[...take(FILL,5).map(Q.fill),...take(NAME,4).map(Q.name),...fixSets(1),Q.mark(take(MARK,1)[0]),...take(TWO,2).map(Q.two),...take(PICK,3).map(Q.pick),...take(ACC,2).map(Q.acc),...take(TF,3).map(Q.tf),Q.mc(take(MC,1)[0])];
+ runSet('📝 Probni test','Riješi sve zadatke bez gledanja u gradivo, a zatim klikni „Provjeri odgovore”. Ocjena je samo okvirna.',qs,'test',test,true)}
+
+function teo(){nav('nTeo');
+ app.innerHTML=`<button class="back" id="bk">← Početna</button>
+<div class="card"><h3>🎵 Naglasni sustav hrvatskoga jezika</h3>
+<p>Naglasak je isticanje jednoga sloga u riječi <b>jačinom</b>, <b>tonom</b> (uzlazni ili silazni) i <b>trajanjem</b> (kratko ili dugo). Hrvatski standardni jezik ima <b>četiri naglaska</b>:</p>
+<table><tr><th>Naglasak</th><th>Znak</th><th>Primjer</th><th>Trajanje i ton</th></tr>
+<tr><td>kratkosilazni</td><td class="big">ȁ (̏)</td><td class="big">kȕća, mȁjka, brȁt</td><td>kratak, silazni</td></tr>
+<tr><td>dugosilazni</td><td class="big">ȃ (̑)</td><td class="big">grȃd, sȗnce, zlȃto</td><td>dug, silazni</td></tr>
+<tr><td>kratkouzlazni</td><td class="big">à (&#96;)</td><td class="big">vòda, žèna, sèstra</td><td>kratak, uzlazni</td></tr>
+<tr><td>dugouzlazni</td><td class="big">á (´)</td><td class="big">rúka, zíma, gláva</td><td>dug, uzlazni</td></tr></table>
+<p><b>Zanaglasna dužina</b> (¯) – dugi nenaglašeni slog <b>iza</b> naglašenoga: jùnāk. U riječi ih može biti i više.</p>
+<p><b>Pravila o mjestu naglaska:</b></p><ul>
+<li>Jednosložne riječi imaju samo <b>silazne</b> naglaske (brȁt, grȃd).</li>
+<li>Silazni naglasci stoje (u pravilu) samo na <b>prvom slogu</b>.</li>
+<li>Uzlazni naglasci mogu stajati na svakom slogu <b>osim posljednjeg</b>.</li>
+<li><b>Posljednji slog</b> višesložne riječi nije naglašen.</li></ul>
+<p><b>Naglasnice i nenaglasnice:</b> naglasnice imaju vlastiti naglasak. Nenaglasnice (klitike) ga nemaju i naslanjaju se na susjednu riječ:</p><ul>
+<li><b>prednaglasnice</b> – stoje <b>ispred</b> naglasnice: prijedlozi (u, na, za, od…), veznici i, ni, a, niječnica ne;</li>
+<li><b>zanaglasnice</b> – stoje <b>iza</b> naglasnice: kratki oblici glagola biti i htjeti (sam, si, je, smo, ću…), kratki oblici zamjenica (me, te, ga, mu, joj, nam…), upitna čestica li.</li></ul>
+<p>Silazni naglasak može se <b>prenijeti na prednaglasnicu</b>: kȕća → ȕ kuću.</p></div>
+<div class="card"><h3>🔤 Glasovne promjene</h3>
+<table><tr><th>Promjena</th><th>Što se događa</th><th>Primjeri</th></tr>
+<tr><td><b>nepostojani a</b></td><td>a se u nekim oblicima pojavljuje, a u drugima gubi</td><td>momak – momka – momaka, dobar – dobra, pas – psa</td></tr>
+<tr><td><b>palatalizacija</b></td><td>k, g, h → č, ž, š ispred e (i nekih nastavaka); c → č (z → ž) u nekim oblicima</td><td>junak – junače, Bog – Bože, duh – duše, majka – majčin, Slavica – Slavičin</td></tr>
+<tr><td><b>sibilarizacija</b></td><td>k, g, h → c, z, s ispred i</td><td>vojnik – vojnici, noga – nozi, trbuh – trbusi, peci</td></tr>
+<tr><td colspan="3" style="background:#fff7e0">⚠️ Sibilarizacija se <b>ne provodi</b> u osobnim imenima i imenicama od milja (Branki, Zrinki, baki, seki), iza č, t, ć (točki, mački, patki) i u nekim drugim riječima (ligi).</td></tr>
+<tr><td><b>jotacija</b></td><td>suglasnik + j → novi glas: t→ć, d→đ, s→š, z→ž, h→š, k→č, g→ž, n→nj, l→lj; p, b, m, v → plj, blj, mlj, vlj</td><td>ljut – ljući, mlad – mlađi, pisati – pišem, brz – brži, tih – tiši, jak – jači, grana – granje, skup – skuplji</td></tr>
+<tr><td><b>jednačenje po zvučnosti</b></td><td>zvučni suglasnik ispred bezvučnoga postaje bezvučan i obrnuto</td><td>rob – ropstvo, svat – svadba, iz + pisati – ispisati, pod + pis – potpis, vrabac – vrapci</td></tr>
+<tr><td><b>jednačenje po mjestu tvorbe</b></td><td>s, z ispred č, ć, dž, đ, lj, nj → š, ž; n ispred b, p → m</td><td>nositi – nošnja, mrziti – mržnja, stan – stambeni</td></tr>
+<tr><td><b>ispadanje suglasnika</b></td><td>suglasnik ispada u skupini (npr. t, d ispred c, č, ili u skupini stn)</td><td>bolest – bolesni, radost – radosni, otac – oca</td></tr>
+<tr><td><b>prijeglas</b></td><td>o → e iza palatala (č, ć, dž, đ, j, lj, nj, š, ž, c)</td><td>konj – konjem, muž – mužem, kralj – kraljevi</td></tr></table>
+<p><b>Često dvije promjene odjednom:</b> maslačak → maslačci (nepostojani a + sibilarizacija), sladak → slatka (nepostojani a + jednačenje po zvučnosti), otac → oca (nepostojani a + ispadanje suglasnika), starac → starče (nepostojani a + palatalizacija).</p></div>
+<div class="actions"><button class="btn" id="go">Kreni vježbati ▸</button><button class="btn go" id="gt">📝 Probni test</button></div>`;
+ document.getElementById('bk').onclick=home;document.getElementById('go').onclick=home;document.getElementById('gt').onclick=test}
+
+/* tipkovnica č ć đ š ž */
+let lastInp=null;document.addEventListener('focusin',e=>{if(e.target.matches('input.tx'))lastInp=e.target});
+document.querySelectorAll('#kbd button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>{const i=lastInp;if(!i||i.disabled||!document.body.contains(i))return;const s=i.selectionStart??i.value.length,e2=i.selectionEnd??i.value.length;i.value=i.value.slice(0,s)+b.textContent+i.value.slice(e2);i.focus();i.setSelectionRange(s+b.textContent.length,s+b.textContent.length)}});
+document.getElementById('hl').onclick=home;document.getElementById('nHome').onclick=home;document.getElementById('nTeo').onclick=teo;document.getElementById('nTest').onclick=test;
+home();
+</script>
+</body>
+</html>
