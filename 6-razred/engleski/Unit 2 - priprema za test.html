@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engleski – Unit 2: priprema za test (reading &amp; listening)</title>
+<style>
+:root{--bg:#fff6f4;--ink:#24203a;--muted:#6c6684;--pri:#d63a4a;--pri2:#7a3cf0;--ok:#13906b;--bad:#d63b52;--line:#f0dcd8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#d63a4a,#e2557a 55%,#7a3cf0);color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px rgba(120,30,60,.25)}
+header h1{margin:0;font-size:1.15rem;flex:1;min-width:200px;cursor:pointer}
+.nb{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:6px 13px;font-weight:600;cursor:pointer;font-size:.92rem;font-family:inherit}
+.nb.on,.nb:hover{background:#fff;color:var(--pri)}
+main{max-width:940px;margin:0 auto;padding:18px 14px 70px}
+.card{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(120,40,60,.08)}
+h2{margin:0 0 6px}h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(120,40,60,.08);font:inherit;color:inherit;display:flex;gap:12px;align-items:center;transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px);border-color:#f3b1bb}
+.tile .ic{font-size:1.9rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#ffeef0;flex:none}
+.tile b{display:block;line-height:1.2}.tile small{color:var(--muted)}
+.tile .best{display:block;font-size:.78rem;color:var(--ok);font-weight:700}
+.tile.big{grid-column:1/-1;background:linear-gradient(90deg,#fff1d6,#ffe1ea)}
+.back{background:none;border:none;color:var(--pri);font:inherit;font-weight:700;cursor:pointer;padding:2px 0;margin-bottom:8px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.wd{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px 10px;border:1px solid var(--line)}
+.wd .em{font-size:1.5rem}
+.wd .en{font-weight:700}.wd .hr{font-size:.88rem;color:var(--muted)}
+.spk{border:none;background:#ffeef0;border-radius:10px;cursor:pointer;font-size:1rem;padding:4px 7px;margin-left:auto}
+.spk:hover{background:#ffd9df}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #a5222f}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a5222f}
+.btn.v{background:var(--pri2);box-shadow:0 3px 0 #5321b8}
+.btn.l{background:#ffe9ec;color:var(--pri);box-shadow:0 3px 0 #f5c3ca}
+.btn.g{background:var(--ok);box-shadow:0 3px 0 #0b6b4e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.qq{background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:10px;box-shadow:0 3px 12px rgba(120,40,60,.07);border-left:6px solid #f3c6cd}
+.qq.okq{border-left-color:var(--ok)}.qq.badq{border-left-color:var(--bad)}
+.qn{font-weight:800;color:var(--pri);margin-right:6px}
+.qt{font-size:1.08rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:inherit;font-size:.98rem;padding:6px 13px;border-radius:999px;border:2px solid #f0c3ca;background:#fff;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--pri)}
+.chip.sel{background:var(--pri2);border-color:var(--pri2);color:#fff}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through}
+.tx{font:inherit;font-size:1.02rem;padding:4px 8px;border:2px solid #f0c3ca;border-radius:9px;width:170px;color:var(--ink)}
+.tx:focus{outline:none;border-color:var(--pri2)}
+.tx.good{border-color:var(--ok);background:#e6f7f0}.tx.bad{border-color:var(--bad);background:#fdeaee}
+.fb{margin-top:7px;padding:7px 12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:#e6f7f0;color:#0b6b4e}.fb.bad{background:#fdeaee;color:#9e1b30}
+.text{font-size:1.08rem;line-height:1.7}
+.text p{margin:0 0 10px}
+.vw{border-bottom:2px dotted #e2557a;cursor:help;position:relative}
+.vw:hover::after,.vw.show::after{content:attr(data-hr);position:absolute;left:0;bottom:120%;background:#24203a;color:#fff;font-size:.8rem;padding:3px 8px;border-radius:7px;white-space:nowrap;z-index:5}
+.player{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:linear-gradient(90deg,#f1e9ff,#ffe9ee);border-radius:16px;padding:14px}
+.player .big{font-size:2.2rem}
+.plays{font-size:.9rem;color:var(--muted)}
+.transcript{display:none;margin-top:10px;background:#faf8ff;border-radius:12px;padding:12px 14px}
+.transcript.show{display:block}
+.transcript p{margin:4px 0}
+.warn{background:#fff3d6;border-radius:12px;padding:10px 14px;color:#7a5200;margin-bottom:12px}
+.score{font-size:1.3rem;font-weight:800;text-align:center;padding:14px;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(120,40,60,.08);margin:12px 0}
+.quizbox{text-align:center}
+.quizbox .prompt{font-size:1.7rem;font-weight:700;margin:6px 0 4px}
+.quizbox .emo{font-size:3rem}
+.quizbox .chips{justify-content:center;margin-top:10px}
+.prog{height:10px;background:#f6dfe3;border-radius:999px;overflow:hidden;margin-bottom:10px}
+.prog>div{height:100%;background:linear-gradient(90deg,#d63a4a,#7a3cf0);transition:width .3s}
+.flash{perspective:900px;max-width:380px;margin:10px auto;height:230px;cursor:pointer}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(120,40,60,.15);padding:14px;text-align:center}
+.flash .f{background:#fff}
+.flash .b{background:linear-gradient(135deg,#d63a4a,#7a3cf0);color:#fff;transform:rotateY(180deg)}
+.flash .w1{font-size:1.9rem;font-weight:800}
+.sortwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.bin{background:#fff;border:2px dashed #f0c3ca;border-radius:14px;min-height:120px;padding:8px}
+.bin h4{margin:0 0 6px;text-align:center;font-size:1.2rem;color:var(--pri2)}
+.pool{display:flex;flex-wrap:wrap;gap:7px;min-height:44px;padding:8px;background:#fff;border-radius:14px;border:2px solid var(--line)}
+.pill{padding:5px 11px;border-radius:999px;background:#ffeef0;border:2px solid #f0c3ca;cursor:pointer;font-weight:600;display:inline-block;margin:3px}
+.pill.sel{background:var(--pri2);color:#fff;border-color:var(--pri2)}
+.pill.good{background:#dff5ec;border-color:var(--ok)}.pill.bad{background:#fde3e8;border-color:var(--bad)}
+.sent{font-size:1.35rem;font-weight:600;margin:10px 0}
+.sent b{color:var(--pri)}
+.trl{color:var(--muted);font-style:italic;display:none;margin-top:4px}
+.trl.show{display:block}
+.wd .ex{font-size:.86rem;margin-top:3px;cursor:pointer}
+.wd .ex .trl{font-size:.84rem}
+.wd{align-items:flex-start}
+.text .trl{background:#f7f2ff;border-radius:8px;padding:4px 10px;margin:-4px 0 10px;font-size:.98rem}
+.done-badge{display:inline-block;background:#dff5ec;color:#0b6b4e;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.mic{background:#13906b;box-shadow:0 3px 0 #0b6b4e}
+.mic.rec{background:#d63b52;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.stk{border-radius:16px;padding:10px;text-align:center;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15),inset 0 0 0 3px rgba(255,255,255,.6);position:relative;overflow:hidden;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stk .se{font-size:2.8rem;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.stk .sn{font-weight:800;font-size:.92rem;line-height:1.15;margin-top:4px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.stk .sa{font-size:.72rem;opacity:.9;margin-top:2px}
+.stk::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:250% 100%;animation:shine 3.5s infinite}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.stk.lock{background:repeating-linear-gradient(45deg,#eee9f2,#eee9f2 8px,#f6f3f8 8px,#f6f3f8 16px)!important;color:#9a92a8;box-shadow:inset 0 0 0 2px #ddd5e6}
+.stk.lock::after{display:none}
+.stk.lock .se{filter:grayscale(1) opacity(.35)}
+.stk.lock .sn{text-shadow:none}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.agrid .stk{min-height:140px;height:100%}
+.modal{position:fixed;inset:0;background:rgba(30,15,50,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;padding:20px;max-width:340px;width:100%;text-align:center}
+.mbox .stk{margin:14px auto;width:190px;min-height:190px;animation:flip .8s ease}
+.mbox .stk .se{font-size:4.5rem}.mbox .stk .sn{font-size:1.15rem}
+@keyframes flip{0%{transform:perspective(700px) rotateY(180deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+@media (max-width:560px){.sortwrap{grid-template-columns:1fr}.quizbox .prompt{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="hl">🇬🇧 Unit 2 – priprema za test</h1>
+<button class="nb" id="nH">🏠 Početna</button>
+<button class="nb" id="nW">📚 Riječi</button>
+<button class="nb" id="nR">📖 Reading</button>
+<button class="nb" id="nL">🎧 Listening</button>
+<button class="nb" id="nT">📝 Probni test</button>
+<button class="nb" id="nA">🖼️ Album <span id="cnt">0</span></button>
+</header>
+<main id="app"></main>
+<footer>Engleski jezik · 7. razred · Unit 2 – reading and listening comprehension · Tekstovi za vježbu napisani su posebno za ovu pripremu.</footer>
+<script>
+"use strict";
+/* ================== RIJEČI ================== */
+const TOPICS=[
+{id:'sport',t:'Sports',hr:'Sport (1A)',ic:'⚽',w:[
+['football','nogomet','⚽','My brother plays football every Saturday.','Moj brat igra nogomet svake subote.'],
+['lacrosse','lacrosse (igra palicom s mrežicom)','🥍','In lacrosse, you catch the ball with a stick.','U lacrosseu loptu hvataš palicom.'],
+['athletics','atletika','🏃','She does athletics because she loves running.','Ona se bavi atletikom jer voli trčati.'],
+['dodgeball','graničar (dodgeball)','🔴','We played dodgeball in the gym today.','Danas smo u dvorani igrali graničara.'],
+['judo','judo','🥋','I do judo twice a week.','Judo treniram dva puta tjedno.'],
+['gymnastics','gimnastika','🤸','Gymnastics is difficult, but it is fun.','Gimnastika je teška, ali je zabavna.'],
+['basketball','košarka','🏀','Tall players are often good at basketball.','Visoki igrači često su dobri u košarci.'],
+['handball','rukomet','🤾','Croatia has a great handball team.','Hrvatska ima odličnu rukometnu reprezentaciju.'],
+['karate','karate','🥋','He has a black belt in karate.','On ima crni pojas u karateu.'],
+['ice hockey','hokej na ledu','🏒','In winter we play ice hockey on the lake.','Zimi igramo hokej na ledu na jezeru.'],
+['baseball','bejzbol','⚾','Baseball is very popular in America.','Bejzbol je vrlo popularan u Americi.'],
+['curling','curling','🥌','Curling is a sport on ice with heavy stones.','Curling je sport na ledu s teškim kamenovima.'],
+['cycling','biciklizam','🚴','We go cycling in the park on Sundays.','Nedjeljom idemo voziti bicikl u park.'],
+['beach volleyball','odbojka na pijesku','🏐','They play beach volleyball in summer.','Ljeti igraju odbojku na pijesku.'],
+['rollerblading','rolanje','🛼','Rollerblading is my favourite hobby.','Rolanje je moj najdraži hobi.'],
+['rowing','veslanje','🚣','He goes rowing three times a week.','On ide na veslanje tri puta tjedno.'],
+['sprinter','sprinter (trkač na kratke staze)','💨','A sprinter must be very fast.','Sprinter mora biti vrlo brz.'],
+['defence','obrana','🛡️','He is quite big, so he plays defence.','Prilično je krupan pa igra u obrani.'],
+['team','momčad, tim','👥','Our team won the match!','Naša je momčad pobijedila u utakmici!'],
+['competition','natjecanje','🏆','There is a judo competition next week.','Sljedeći tjedan je natjecanje u judu.']]},
+{id:'indep',t:'Being independent',hr:'Samostalnost (1B)',ic:'🦯',w:[
+['the Braille alphabet','Brailleovo pismo','⠃','Blind people read the Braille alphabet with their fingers.','Slijepe osobe čitaju Brailleovo pismo prstima.'],
+['Tenji blocks','taktilne (Tenji) ploče na pločniku','🟨','Tenji blocks show where the road begins.','Taktilne ploče pokazuju gdje počinje cesta.'],
+['a white cane','bijeli štap','🦯','He uses a white cane when he walks.','On koristi bijeli štap kad hoda.'],
+['a sound signal','zvučni signal','🔔','Wait for the sound signal before you cross the road.','Pričekaj zvučni signal prije nego što prijeđeš cestu.'],
+['blind','slijep','🕶️','My neighbour is blind, but he is very independent.','Moj susjed je slijep, ali je vrlo samostalan.'],
+['independent','samostalan','💪','I am independent – I go to school on my own.','Samostalan sam – u školu idem sam.'],
+['dependent','ovisan (o drugima)','🤝','Babies are dependent on their parents.','Bebe ovise o svojim roditeljima.'],
+['sociable','društven, druželjubiv','🥳','She is sociable and has lots of friends.','Ona je društvena i ima puno prijatelja.'],
+['shy','sramežljiv','🙈','He is shy, so he does not talk much.','On je sramežljiv pa ne govori puno.'],
+['older than','stariji od','👴','David is older than Ben.','David je stariji od Bena.'],
+['younger than','mlađi od','👶','My sister is younger than me.','Moja je sestra mlađa od mene.'],
+['pastime','razonoda, hobi','🎹','Reading is my favourite pastime.','Čitanje mi je najdraža razonoda.'],
+['timetable','raspored','🗓️','Let us look at my timetable for this week.','Pogledajmo moj raspored za ovaj tjedan.'],
+['have rowing practice','imati trening veslanja','🚣','I have rowing practice on Monday afternoon.','U ponedjeljak poslijepodne imam trening veslanja.'],
+['go on a field trip','ići na izlet (terensku nastavu)','🚌','Our class is going on a field trip to the zoo.','Naš razred ide na izlet u zoološki vrt.'],
+['go to a concert','ići na koncert','🎵','On Saturday we are going to a concert.','U subotu idemo na koncert.'],
+['take the dog to the vet','odvesti psa veterinaru','🐶','We need to take the dog to the vet.','Moramo odvesti psa veterinaru.'],
+['visit grandma','posjetiti baku','👵','We visit grandma every Sunday.','Svake nedjelje posjećujemo baku.'],
+['meet friends','naći se s prijateljima','👫','I meet friends in the park after school.','Nakon škole nalazim se s prijateljima u parku.'],
+['go to the dentist','ići zubaru','🦷','I am going to the dentist on Wednesday morning.','U srijedu ujutro idem zubaru.'],
+['go shopping','ići u kupovinu','🛍️','Mum and I go shopping on Saturday.','Mama i ja u subotu idemo u kupovinu.']]},
+{id:'senses',t:'Senses',hr:'Osjetila (2A)',ic:'👃',w:[
+['sight','vid','👀','We use our sight to see colours.','Vid koristimo da bismo vidjeli boje.'],
+['smell','njuh; miris; mirisati','👃','Roses smell wonderful.','Ruže divno mirišu.'],
+['taste','okus; kušati','👅','Lemons taste sour.','Limuni su kiselog okusa.'],
+['touch','dodir; dodirnuti','✋','Do not touch the hot pan!','Ne diraj vruću tavu!'],
+['hearing','sluh','👂','Dogs have very good hearing.','Psi imaju vrlo dobar sluh.'],
+['sweet','sladak','🍯','Honey and bananas are sweet.','Med i banane su slatki.'],
+['sour','kiseo','🍋','Yoghurt is a bit sour.','Jogurt je malo kiseo.'],
+['salty','slan','🧂','These crisps are too salty.','Ovaj je čips preslan.'],
+['hot','vruć; ljut','🌶️','The soup is very hot – be careful!','Juha je jako vruća – pazi!'],
+['cold','hladan','🧊','I like cold milk in the morning.','Ujutro volim hladno mlijeko.'],
+['wonderful','divan, prekrasan','🌹','What a wonderful view!','Kakav prekrasan pogled!'],
+['stink','smrdjeti','🦨','Old socks stink!','Stare čarape smrde!'],
+['pleasant','ugodan','😌','Her voice is pleasant to listen to.','Njezin je glas ugodan za slušanje.'],
+['beautiful','lijep, prekrasan','🌅','The sunset is beautiful to look at.','Zalazak sunca prekrasan je za gledanje.'],
+['ugly','ružan','👹','Rubbish in nature is an ugly sight.','Smeće u prirodi ružan je prizor.'],
+['loud','glasan','📢','The music is too loud.','Glazba je preglasna.'],
+['soft','mekan','🧸','My cat has very soft fur.','Moja mačka ima vrlo meko krzno.'],
+['magnifying glass','povećalo','🔍','He looks at the ant through a magnifying glass.','On gleda mrava kroz povećalo.']]},
+{id:'ill',t:'Being ill',hr:'Bolest (2B)',ic:'🤒',w:[
+['have a cold','biti prehlađen','🤧','I have a cold, so I am staying at home.','Prehlađen sam pa ostajem kod kuće.'],
+['have the flu','imati gripu','🦠','Ben has the flu and cannot go to school.','Ben ima gripu i ne može ići u školu.'],
+['have a fever','imati (povišenu) temperaturu','🌡️','Do you have a fever?','Imaš li temperaturu?'],
+['have a runny nose','curi mi nos','💧','I have a runny nose and I need a tissue.','Curi mi nos i treba mi maramica.'],
+['have a toothache','boli me zub','🦷','I have a toothache, so I need to see a dentist.','Boli me zub pa moram ići zubaru.'],
+['have a headache','boli me glava','🤕','I have a headache because I did not sleep well.','Boli me glava jer nisam dobro spavao.'],
+['have a sore throat','boli me grlo','😣','She has a sore throat and cannot sing.','Boli je grlo i ne može pjevati.'],
+['have a cough','kašljati, imati kašalj','😷','He has a bad cough at night.','Noću jako kašlje.'],
+['have a nosebleed','curi mi krv iz nosa','🩸','I sometimes have a nosebleed when it is hot.','Ponekad mi curi krv iz nosa kad je vruće.'],
+['sneeze','kihati','🤧','Are you also sneezing?','Kišeš li također?'],
+['Open wide!','Otvori širom (usta)!','😮','Open wide! Let me look at your throat.','Otvori širom! Da ti pogledam grlo.'],
+['Breathe deeply.','Duboko diši.','🌬️','Lift your shirt and breathe deeply.','Podigni majicu i duboko diši.'],
+['lungs','pluća','🫁','The doctor checks his lungs.','Liječnica mu pregledava pluća.'],
+['temperature','temperatura','🌡️','His temperature was thirty-nine degrees.','Temperatura mu je bila trideset devet stupnjeva.'],
+['take aspirin','uzeti aspirin','💊','You should take aspirin every four hours.','Trebao bi uzimati aspirin svaka četiri sata.'],
+['drink lots of fluids','piti puno tekućine','🥤','Make sure you drink lots of fluids.','Pobrini se da piješ puno tekućine.'],
+['get plenty of rest','dobro se odmoriti','🛌','You should get plenty of rest.','Trebao bi se dobro odmoriti.'],
+['Get well soon!','Brzo ozdravi!','💐','Get well soon, Ben!','Brzo ozdravi, Bene!'],
+['doctor','liječnik, liječnica','👩‍⚕️','The doctor says I cannot go to school.','Liječnica kaže da ne mogu ići u školu.']]},
+{id:'food',t:'Healthy eating',hr:'Zdrava prehrana (2C)',ic:'🥗',w:[
+['protein','bjelančevine (proteini)','🥩','Fish, eggs and beans give us protein.','Riba, jaja i grah daju nam bjelančevine.'],
+['grains','žitarice','🌾','Bread and rice are grains.','Kruh i riža su žitarice.'],
+['dairy','mliječni proizvodi','🥛','Cheese and yoghurt are dairy products.','Sir i jogurt su mliječni proizvodi.'],
+['fruit','voće','🍎','I eat fruit every day.','Svaki dan jedem voće.'],
+['vegetables','povrće','🥦','Try to eat vegetables of different colours.','Pokušaj jesti povrće različitih boja.'],
+['strawberries','jagode','🍓','I love strawberries with yoghurt.','Volim jagode s jogurtom.'],
+['apple juice','sok od jabuke','🧃','Can I have a glass of apple juice, please?','Mogu li dobiti čašu soka od jabuke, molim?'],
+['apricots','marelice','🍑','Apricots are orange and sweet.','Marelice su narančaste i slatke.'],
+['pears','kruške','🍐','There are three pears in the bowl.','U zdjeli su tri kruške.'],
+['pineapple','ananas','🍍','Pineapple is my favourite fruit.','Ananas mi je najdraže voće.'],
+['cereal','žitne pahuljice','🥣','I have cereal with milk for breakfast.','Za doručak jedem žitne pahuljice s mlijekom.'],
+['bread','kruh','🍞','Mum buys fresh bread every morning.','Mama svako jutro kupuje svjež kruh.'],
+['rice','riža','🍚','We often eat rice with fish.','Često jedemo rižu s ribom.'],
+['cookies','keksi','🍪','Cookies contain too much sugar.','Keksi sadrže previše šećera.'],
+['cabbage','kupus','🥬','Cabbage is a green vegetable.','Kupus je zeleno povrće.'],
+['cauliflower','cvjetača','🥦','Cauliflower is white.','Cvjetača je bijela.'],
+['beans','grah','🫘','Beans are a good source of protein.','Grah je dobar izvor bjelančevina.'],
+['green beans','mahune','🫛','Grandma cooks green beans with potatoes.','Baka kuha mahune s krumpirom.'],
+['carrots','mrkve','🥕','Rabbits love carrots.','Zečevi vole mrkve.'],
+['eggs','jaja','🥚','I had two eggs for breakfast.','Za doručak sam pojeo dva jaja.'],
+['fish','riba','🐟','You should eat fish at least once a week.','Ribu bi trebao jesti barem jednom tjedno.'],
+['beef','govedina','🐄','Beef is meat from cows.','Govedina je meso krava.'],
+['pork','svinjetina','🐖','Pork is meat from pigs.','Svinjetina je meso svinja.'],
+['peanuts','kikiriki','🥜','Some people are allergic to peanuts.','Neki su ljudi alergični na kikiriki.'],
+['cheese','sir','🧀','I would like a sandwich with cheese.','Želio bih sendvič sa sirom.'],
+['yoghurt','jogurt','🥛','Yoghurt is good for your stomach.','Jogurt je dobar za želudac.'],
+['butter','maslac','🧈','Put some butter on your bread.','Stavi malo maslaca na kruh.'],
+['balanced diet','uravnotežena prehrana','⚖️','A balanced diet keeps you healthy.','Uravnotežena prehrana čuva tvoje zdravlje.'],
+['lean meat','nemasno meso','🍗','You should have more lean meat in your diet.','U prehrani bi trebao imati više nemasnog mesa.'],
+['brown rice','smeđa (integralna) riža','🍚','Brown rice is healthier than white rice.','Smeđa riža zdravija je od bijele.'],
+['calcium','kalcij','🦴','Milk contains calcium for strong bones.','Mlijeko sadrži kalcij za jake kosti.'],
+['sugar','šećer','🍬','Do not eat too much sugar.','Ne jedi previše šećera.']]},
+{id:'emo',t:'Emotions',hr:'Osjećaji (3C)',ic:'😊',w:[
+['tired','umoran','😴','I am tired after a long day at school.','Umoran sam nakon dugog dana u školi.'],
+['happy','sretan','😊','I am happy when I am with my friends.','Sretan sam kad sam s prijateljima.'],
+['disappointed','razočaran','😞','She was disappointed with her test result.','Bila je razočarana rezultatom testa.'],
+['angry','ljut','😠','Dad was angry because I was late.','Tata je bio ljut jer sam zakasnio.'],
+['jealous','ljubomoran','😒','My brother is jealous of my new bike.','Brat je ljubomoran na moj novi bicikl.'],
+['sad','tužan','😢','I feel sad when it rains all day.','Tužan sam kad cijeli dan pada kiša.'],
+['proud','ponosan','😌','My parents are proud of me.','Roditelji su ponosni na mene.'],
+['frightened','uplašen','😱','The little boy was frightened of the dark.','Dječačić se bojao mraka.'],
+['excited','uzbuđen','🤩','We are excited about the school trip.','Uzbuđeni smo zbog školskog izleta.'],
+['optimistic','optimističan','🌈','I am optimistic – tomorrow will be better.','Optimističan sam – sutra će biti bolje.'],
+['calm','smiren','🧘','I feel calm when I am in nature.','Smiren sam kad sam u prirodi.'],
+['embarrassed','posramljen (neugodno mu je)','😳','I was embarrassed when I fell in front of the class.','Bilo me sram kad sam pao pred razredom.'],
+['satisfied','zadovoljan','🙂','The teacher was satisfied with our project.','Učiteljica je bila zadovoljna našim projektom.'],
+['grumpy','mrzovoljan','😾','I am grumpy when I wake up too early.','Mrzovoljan sam kad se probudim prerano.'],
+['upset','uzrujan','😣','She was upset because she lost her phone.','Bila je uzrujana jer je izgubila mobitel.'],
+['terrible','grozan, užasan','😖','I feel terrible – I think I have the flu.','Osjećam se grozno – mislim da imam gripu.'],
+['having breakfast together','zajednički doručak','🥞','Having breakfast together makes my family happy.','Zajednički doručak čini moju obitelj sretnom.'],
+['spending time in nature','provoditi vrijeme u prirodi','🌳','Spending time in nature is priceless.','Provoditi vrijeme u prirodi neprocjenjivo je.'],
+['learning new things','učiti nove stvari','📚','Learning new things makes me feel proud.','Zbog učenja novih stvari osjećam se ponosno.'],
+['being lazy','ljenčarenje','🛋️','Being lazy on Sunday is fun!','Ljenčarenje u nedjelju je zabavno!']]}
+];
+/* sličice: 8 po temi, redom za aktivnosti u ACTS */
+const ACTS=[['enhr','Kviz EN→HR'],['hren','Kviz HR→EN'],['listen','Slušaj i odaberi'],['type','Napiši riječ'],['sent','Ponovi sve rečenice'],['read','Reading'],['lis','Listening'],['test','Probni test']];
+const STICK={
+sport:[['⚽','Nogometna lopta'],['🏀','Košarkaška lopta'],['🥋','Judo pojas'],['🚴','Biciklist'],['🛼','Role'],['🏐','Odbojka'],['🏒','Hokejaška palica'],['🏆','Pehar']],
+indep:[['🦯','Bijeli štap'],['🔔','Zvučni signal'],['🐕‍🦺','Pas vodič'],['🚣','Veslač'],['🎹','Klavir'],['🚌','Školski izlet'],['🎵','Koncert'],['🏅','Medalja samostalnosti']],
+senses:[['👀','Oči'],['👃','Nos'],['👅','Jezik'],['✋','Ruka'],['👂','Uho'],['🍋','Limun'],['🌹','Ruža'],['🔍','Povećalo']],
+ill:[['🌡️','Toplomjer'],['💊','Tableta'],['🩺','Stetoskop'],['🍵','Čaj s medom'],['🤧','Maramica'],['🛌','Odmor'],['👩‍⚕️','Liječnica'],['💐','Brzo ozdravi!']],
+food:[['🍓','Jagoda'],['🥕','Mrkva'],['🧀','Sir'],['🍞','Kruh'],['🐟','Riba'],['🍍','Ananas'],['🥚','Jaje'],['🥗','Zdravi tanjur']],
+emo:[['😊','Sretko'],['🤩','Uzbuđenko'],['😌','Ponosko'],['🧘','Smirko'],['🌈','Optimist'],['😴','Pospanko'],['😳','Posramko'],['💖','Sreća je…']]};
+const STCOL={sport:['#ff9a5a','#ff5f6d'],indep:['#43cea2','#185a9d'],senses:['#f7797d','#c471ed'],ill:['#12c2e9','#3a7bd5'],food:['#56ab2f','#a8c63c'],emo:['#f2994a','#e2b93b']};
+const PDG={play:['football','basketball','handball','dodgeball','ice hockey','baseball','beach volleyball','lacrosse'],do:['athletics','judo','karate','gymnastics'],go:['cycling','rollerblading','rowing','swimming']};
+
+/* ================== READING ================== */
+const READ=[
+{topic:'sport',title:'Sports Day at Oakwood School',text:[
+`Hi, I'm Lucy and I'm in Year 7. Last Friday was Sports Day at our school, and it was brilliant! In the morning, the younger students did athletics. My brother Tom ran the 100 metres and came second. He was really proud.`,
+`In the afternoon, my class played dodgeball against our teachers. The teachers were good, but we won 3–1! After that, some students went rollerblading around the playground, and others played handball in the gym.`,
+`My favourite sport is judo. I do judo twice a week after school, but there wasn't a judo competition on Sports Day. Maybe next year! My best friend Mia isn't into team sports. She prefers cycling – she goes cycling with her dad every weekend.`],
+qs:[{q:'What did the younger students do in the morning?',o:['athletics','judo','dodgeball','cycling'],a:0},
+{q:'Tom won the 100 metres race.',tf:false},
+{q:'Who won the dodgeball match?',o:['the teachers',"Lucy's class",'nobody – it was a draw',"Tom's class"],a:1},
+{q:'Lucy does judo ___ a week.',gap:['twice','two times']},
+{q:'Mia loves team sports.',tf:false},
+{q:'How often does Mia go cycling?',o:['every day','every weekend','twice a week','never'],a:1}]},
+{topic:'indep',title:'Meet Nina',text:[
+`Nina is fourteen and she is blind. She was born that way, but she doesn't let it stop her. "I'm quite independent," she says. "I go to school on my own."`,
+`On her way to school, Nina uses a white cane. It helps her find the yellow Tenji blocks on the pavement – they show her where the road begins. At the traffic lights she presses a button and waits for the sound signal. When it beeps, it is safe to cross.`,
+`At school, Nina reads books in the Braille alphabet. She reads with her fingers, and she is very fast! Her favourite pastime is playing the piano. She is also very sociable and has lots of friends.`,
+`This week is busy. On Monday afternoon she has swimming practice, on Wednesday her class goes on a field trip to a museum, and on Saturday she is going to a concert with her friends.`],
+qs:[{q:'What helps Nina find the Tenji blocks?',o:['a guide dog','a white cane','a sound signal','her friend'],a:1},
+{q:'Nina goes to school with her mum every day.',tf:false},
+{q:'What does the sound signal tell her?',o:['it is time for school','it is safe to cross the road','the bus is coming','the shop is open'],a:1},
+{q:'Nina reads books in the ___ alphabet.',gap:['Braille']},
+{q:"What is Nina's favourite pastime?",o:['swimming','playing the piano','reading','going to concerts'],a:1},
+{q:"Nina is shy and doesn't have many friends.",tf:false},
+{q:'When is Nina going on a field trip?',o:['on Monday','on Wednesday','on Friday','on Saturday'],a:1}]},
+{topic:'senses',title:'A morning at the market',text:[
+`Every Saturday morning, Leo goes to the market with his grandma. He loves it because it is a feast for all five senses.`,
+`First, he uses his sense of hearing. The market is very loud: people are talking, sellers are shouting and somebody is always playing the guitar. Then he uses his sense of sight. There are so many colours – red tomatoes, yellow bananas and green peppers. It's beautiful to look at!`,
+`The flower stall smells wonderful, but the fish stall stinks, so Leo walks past it quickly. His favourite stall sells cheese. The seller always lets him try a piece. Some cheese tastes salty and some tastes a bit sour. At the end, grandma buys him a bag of sweet strawberries.`,
+`Before they go home, Leo touches the soft wool of a new scarf. "It feels so nice!" he says.`],
+qs:[{q:'Who does Leo go to the market with?',o:['his mum','his grandma','his friend','his teacher'],a:1},
+{q:'The market is very quiet.',tf:false},
+{q:'Which stall stinks?',o:['the flower stall','the cheese stall','the fish stall','the fruit stall'],a:2},
+{q:'Leo uses his sense of ___ when he tries the cheese.',gap:['taste']},
+{q:'What does grandma buy him?',o:['a scarf','some cheese','sweet strawberries','flowers'],a:2},
+{q:'The scarf feels soft.',tf:true}]},
+{topic:'ill',title:"At the doctor's",dialog:true,text:[
+`<b>Doctor:</b> Good morning, Emma. What's the matter?`,`<b>Emma:</b> I don't feel well. I have a terrible headache and a runny nose.`,`<b>Doctor:</b> Are you sneezing too?`,`<b>Emma:</b> Yes, all the time!`,`<b>Doctor:</b> Do you have a fever?`,`<b>Dad:</b> No, her temperature was normal this morning. But she has a cough at night.`,`<b>Doctor:</b> Let me look at your throat. Open wide! Hmm, it's a little red. Does it hurt?`,`<b>Emma:</b> Yes, I have a sore throat.`,`<b>Doctor:</b> Don't worry, it's just a cold, not the flu. You should drink lots of fluids, like warm tea with honey, and get plenty of rest. You shouldn't go to PE this week. Come back if you get a fever.`,`<b>Emma:</b> Thank you, doctor.`,`<b>Doctor:</b> Get well soon!`],
+qs:[{q:"What's wrong with Emma?",o:['She has a cold.','She has the flu.','She has a toothache.','She has a nosebleed.'],a:0},
+{q:'Emma has a fever.',tf:false},
+{q:'Emma coughs at night.',tf:true},
+{q:'What should Emma drink?',o:['cold juice','warm tea with honey','milk','apple juice'],a:1},
+{q:'The doctor says: "Open ___!"',gap:['wide']},
+{q:"What shouldn't Emma do this week?",o:['go to school','go to PE','eat sweets','sleep'],a:1}]},
+{topic:'food',title:'Fill your plate the smart way',dialog:true,text:[
+`<b>Reporter:</b> Dr Green, what is a balanced diet?`,`<b>Dr Green:</b> It means eating food from all five food groups: fruit, vegetables, grains, protein and dairy. Your body needs all of them.`,`<b>Reporter:</b> What should a healthy plate look like?`,`<b>Dr Green:</b> Half of your plate should be fruit and vegetables. Try to eat vegetables of different colours – carrots, cabbage, cauliflower and green beans. A quarter of the plate should be grains, like bread or rice. Brown rice is better than white rice. The last quarter is protein: eggs, beans, fish or lean meat.`,`<b>Reporter:</b> And dairy?`,`<b>Dr Green:</b> Yes! Cheese, yoghurt and milk give you calcium for strong bones.`,`<b>Reporter:</b> Can I eat cookies?`,`<b>Dr Green:</b> Sometimes, but not every day. They contain too much sugar. Have an apple or some pineapple instead.`],
+qs:[{q:'How many food groups are there?',o:['three','four','five','six'],a:2},
+{q:'How much of your plate should be fruit and vegetables?',o:['a quarter','half','all of it','none'],a:1},
+{q:'White rice is better than brown rice.',tf:false},
+{q:'Which of these is protein?',o:['cheese','eggs','bread','pears'],a:1},
+{q:'Dairy gives you ___ for strong bones.',gap:['calcium']},
+{q:'You should eat cookies every day.',tf:false}]},
+{topic:'emo',title:'What makes you happy?',text:[
+`We asked four students what happiness is.`,
+`<b>Ivy:</b> "Happiness is spending time with my grandpa. We go fishing together. I always feel calm when I'm by the lake."`,
+`<b>Josh:</b> "For me, it's playing football with my team. Last week we won the final, and I felt so proud! But my little brother was a bit jealous because he couldn't play."`,
+`<b>Hana:</b> "I love learning new things. Last month I failed a maths test and I was really disappointed, but now I'm optimistic – I study every day and I'm getting better."`,
+`<b>Tom:</b> "Happiness is sleeping late on Sundays! If my mum wakes me up early, I'm really grumpy."`],
+qs:[{q:'How does Ivy feel by the lake?',o:['excited','calm','angry','frightened'],a:1},
+{q:'Why was Josh proud?',o:['His brother played football.','His team won the final.','He got a present.','He learned something new.'],a:1},
+{q:'Who was jealous?',o:['Josh',"Josh's little brother",'Hana','Tom'],a:1},
+{q:'Hana was disappointed after a maths test.',tf:true},
+{q:'Tom feels ___ when his mum wakes him up early.',gap:['grumpy']},
+{q:'What makes Tom happy?',o:['sleeping late','playing football','going fishing','studying'],a:0}]}
+];
+
+/* ================== LISTENING (čita računalo) ================== */
+const LIST=[
+{topic:'sport',title:'Daniel talks about sport',script:[[0,`Hi! My name's Daniel. I'm really into sport. I play basketball for the school team on Tuesdays and Thursdays. I'm not very tall, but I'm fast.`],[0,`On Saturdays I go rollerblading in the park with my sister. In winter we go to the ice rink and play ice hockey with our cousins.`],[0,`My sister also does gymnastics, but I'm not into it at all – it's too difficult for me! Next month I'm going to try lacrosse. I've never played it before, so I'm a bit nervous.`]],
+qs:[{q:'When does Daniel play basketball?',o:['on Mondays and Wednesdays','on Tuesdays and Thursdays','on Saturdays','every day'],a:1},
+{q:'What does Daniel do on Saturdays?',o:['He goes rollerblading.','He plays ice hockey.','He does gymnastics.','He plays lacrosse.'],a:0},
+{q:'Daniel likes gymnastics.',tf:false},
+{q:'Which sport is Daniel going to try next month?',o:['curling','lacrosse','judo','handball'],a:1},
+{q:'Daniel is very tall.',tf:false}]},
+{topic:'indep',title:"Sam's busy week",names:['Mum','Sam'],script:[[0,`Sam, let's look at your plans for this week. On Monday you have school in the morning and rowing practice in the afternoon.`],[1,`Yes. And on Tuesday afternoon I'm meeting my friends at the park.`],[0,`Don't forget, on Wednesday morning you're going to the dentist.`],[1,`Oh no! Can I go to school after that?`],[0,`Yes, of course. On Thursday afternoon we're taking Max to the vet. He has a problem with his ear.`],[1,`Poor Max! And on Friday morning my class is going on a field trip.`],[0,`That's right. And on Saturday we're visiting grandma.`],[1,`Great! She always makes chocolate cake.`]],
+qs:[{q:'When does Sam have rowing practice?',o:['on Monday afternoon','on Tuesday morning','on Wednesday afternoon','on Friday'],a:0},
+{q:'What is Sam doing on Wednesday morning?',o:['going to the dentist','meeting friends','going on a field trip','visiting grandma'],a:0},
+{q:'Who is Max?',o:["Sam's brother","Sam's pet","Sam's friend",'the vet'],a:1},
+{q:"Sam's class is going on a field trip on Friday morning.",tf:true},
+{q:'On Saturday they are visiting ___.',gap:['grandma','granny','grandmother']}]},
+{topic:'senses',title:'The senses game',script:[[0,`Welcome to our senses game! Listen carefully.`],[0,`Object number one. It is yellow and it tastes very sour. Some people put it in their tea. What is it? It's a lemon!`],[0,`Object number two. You can't see it, but you can hear it every morning. It is loud and it wakes you up. It's an alarm clock!`],[0,`Object number three. It smells wonderful. It is red or pink, and it has thorns, so be careful when you touch it. It's a rose!`],[0,`Object number four. It feels soft and warm. It purrs when you touch it. It's a cat!`]],
+qs:[{q:'Which sense tells you that a lemon is sour?',o:['sight','taste','hearing','touch'],a:1},
+{q:'What wakes you up in the morning?',o:['a cat','an alarm clock','a rose','a lemon'],a:1},
+{q:'The rose smells terrible.',tf:false},
+{q:'What has thorns?',o:['the lemon','the rose','the cat','the alarm clock'],a:1},
+{q:'Object number four is…',o:['a dog','a cat','a pillow','a scarf'],a:1}]},
+{topic:'ill',title:'Lily calls her grandma',script:[[0,`Hi Grandma, it's Lily. I'm not at school today. I feel terrible. I have the flu. My temperature was thirty-nine degrees this morning, and I have a bad cough. My head hurts too.`],[0,`Mum took me to the doctor. The doctor said I should stay in bed, drink lots of fluids and take medicine every six hours. I can't go to school for five days.`],[0,`Can you come and visit me tomorrow? Please bring some of your lemon tea! Thanks, Grandma. Bye!`]],
+qs:[{q:"What's wrong with Lily?",o:['She has a cold.','She has the flu.','She has a toothache.','She has a nosebleed.'],a:1},
+{q:"What was Lily's temperature?",o:['37 degrees','38 degrees','39 degrees','40 degrees'],a:2},
+{q:'Lily has a headache.',tf:true},
+{q:'How often should Lily take medicine?',o:['every four hours','every six hours','twice a day','once a day'],a:1},
+{q:"Lily can't go to school for ___ days.",gap:['five','5']},
+{q:'What should Grandma bring?',o:['lemon tea','cookies','flowers','medicine'],a:0}]},
+{topic:'food',title:"Marko's meals",names:['Reporter','Marko'],script:[[0,`What do you usually have for breakfast, Marko?`],[1,`I usually have cereal with milk and a banana. Sometimes I have eggs and bread.`],[0,`What about lunch?`],[1,`At school we have lunch at twelve. Today we had fish, brown rice and carrots. I don't really like carrots, but I ate them!`],[0,`Do you eat sweets?`],[1,`Not often. I love cookies, but my mum says they have too much sugar, so I only eat them at the weekend.`],[0,`What's your favourite fruit?`],[1,`Pineapple! And strawberries in summer.`]],
+qs:[{q:'What does Marko usually have for breakfast?',o:['cereal with milk and a banana','only eggs','cookies','pineapple'],a:0},
+{q:'What did Marko have for lunch today?',o:['beef and rice','fish, brown rice and carrots','pasta','beans and bread'],a:1},
+{q:'Marko loves carrots.',tf:false},
+{q:'When does Marko eat cookies?',o:['every day','at the weekend','never','after lunch'],a:1},
+{q:"What is Marko's favourite fruit?",o:['apples','pears','pineapple','apricots'],a:2}]},
+{topic:'emo',title:'The happiness exhibition',script:[[0,`Hello, I'm Ms Clark, the art teacher. Welcome to our exhibition, Happiness is.`],[0,`In the first picture you can see Anna. For her, happiness is reading a good book under a tree. She says it makes her calm.`],[0,`The second picture is Leo's. He loves cooking for his family. He feels proud when everybody likes his food.`],[0,`The third picture is about Sara. Happiness for her is getting an unexpected present. She was so excited when her aunt sent her a new bike!`],[0,`The last picture is mine. For me, happiness is being lazy on Sunday mornings. No alarm clock!`]],
+qs:[{q:'What makes Anna happy?',o:['reading a book under a tree','cooking','getting a present','being lazy'],a:0},
+{q:'How does Leo feel when everybody likes his food?',o:['jealous','proud','grumpy','frightened'],a:1},
+{q:'Sara got a new bike from her aunt.',tf:true},
+{q:'Sara was very ___ about her present.',gap:['excited']},
+{q:'Ms Clark is…',o:['a music teacher','an art teacher','a doctor','a student'],a:1}]}
+];
+
+/* ================== PRIJEVODI ================== */
+const READ_HR=[
+['Bok, ja sam Lucy i idem u sedmi razred. Prošlog petka u našoj je školi bio Sportski dan i bilo je odlično! Ujutro su se mlađi učenici natjecali u atletici. Moj brat Tom trčao je 100 metara i bio je drugi. Bio je jako ponosan.',
+'Poslijepodne je moj razred igrao graničara protiv naših učitelja. Učitelji su bili dobri, ali mi smo pobijedili 3 : 1! Nakon toga neki su učenici rolali po školskom dvorištu, a drugi su igrali rukomet u dvorani.',
+'Moj najdraži sport je judo. Judo treniram dva puta tjedno nakon škole, ali na Sportskom danu nije bilo natjecanja u judu. Možda sljedeće godine! Moja najbolja prijateljica Mia baš ne voli timske sportove. Više voli biciklizam – svaki vikend vozi bicikl s tatom.'],
+['Nina ima četrnaest godina i slijepa je. Takva je rođena, ali ne dopušta da je to zaustavi. „Prilično sam samostalna”, kaže. „U školu idem sama.”',
+'Na putu do škole Nina koristi bijeli štap. On joj pomaže pronaći žute taktilne (Tenji) ploče na pločniku – one joj pokazuju gdje počinje cesta. Na semaforu pritisne gumb i čeka zvučni signal. Kad se oglasi, sigurno je prijeći cestu.',
+'U školi Nina čita knjige na Brailleovu pismu. Čita prstima i vrlo je brza! Najdraža razonoda joj je sviranje klavira. Također je vrlo društvena i ima puno prijatelja.',
+'Ovaj je tjedan pun obaveza. U ponedjeljak poslijepodne ima trening plivanja, u srijedu njezin razred ide na izlet u muzej, a u subotu ide na koncert s prijateljima.'],
+['Svake subote ujutro Leo ide s bakom na tržnicu. Voli to jer je tržnica prava gozba za svih pet osjetila.',
+'Prvo koristi sluh. Na tržnici je jako glasno: ljudi razgovaraju, prodavači viču, a netko uvijek svira gitaru. Zatim koristi vid. Toliko je boja – crvene rajčice, žute banane i zelene paprike. Prekrasno je to gledati!',
+'Štand s cvijećem divno miriše, ali štand s ribom smrdi pa Leo brzo prođe pokraj njega. Njegov najdraži štand prodaje sir. Prodavač mu uvijek dopusti da kuša komadić. Neki je sir slan, a neki pomalo kiseo. Na kraju mu baka kupi vrećicu slatkih jagoda.',
+'Prije nego što krenu kući, Leo dotakne meku vunu novog šala. „Tako je ugodan na dodir!” kaže.'],
+['<b>Liječnica:</b> Dobro jutro, Emma. Što te muči?','<b>Emma:</b> Ne osjećam se dobro. Strašno me boli glava i curi mi nos.','<b>Liječnica:</b> Kišeš li također?','<b>Emma:</b> Da, stalno!','<b>Liječnica:</b> Imaš li temperaturu?','<b>Tata:</b> Ne, jutros joj je temperatura bila normalna. Ali noću kašlje.','<b>Liječnica:</b> Da ti pogledam grlo. Otvori širom! Hm, malo je crveno. Boli li te?','<b>Emma:</b> Da, boli me grlo.','<b>Liječnica:</b> Ne brini, to je samo prehlada, a ne gripa. Trebala bi piti puno tekućine, primjerice topli čaj s medom, i dobro se odmoriti. Ovaj tjedan ne bi trebala ići na tjelesni. Vrati se ako dobiješ temperaturu.','<b>Emma:</b> Hvala vam, doktorice.','<b>Liječnica:</b> Brzo ozdravi!'],
+['<b>Novinar:</b> Dr. Green, što je uravnotežena prehrana?','<b>Dr. Green:</b> To znači jesti hranu iz svih pet skupina namirnica: voće, povrće, žitarice, bjelančevine i mliječne proizvode. Tijelu su potrebne sve.','<b>Novinar:</b> Kako bi trebao izgledati zdrav tanjur?','<b>Dr. Green:</b> Pola tanjura trebalo bi biti voće i povrće. Pokušaj jesti povrće različitih boja – mrkvu, kupus, cvjetaču i mahune. Četvrtinu tanjura trebale bi činiti žitarice, poput kruha ili riže. Smeđa riža bolja je od bijele. Posljednja četvrtina su bjelančevine: jaja, grah, riba ili nemasno meso.','<b>Novinar:</b> A mliječni proizvodi?','<b>Dr. Green:</b> Da! Sir, jogurt i mlijeko daju ti kalcij za jake kosti.','<b>Novinar:</b> Smijem li jesti kekse?','<b>Dr. Green:</b> Ponekad, ali ne svaki dan. Sadrže previše šećera. Umjesto njih pojedi jabuku ili malo ananasa.'],
+['Pitali smo četvero učenika što je za njih sreća.','<b>Ivy:</b> „Sreća je provoditi vrijeme s djedom. Zajedno idemo pecati. Uvijek se osjećam smireno kad sam uz jezero.”','<b>Josh:</b> „Za mene je to igranje nogometa s mojom momčadi. Prošlog smo tjedna pobijedili u finalu i bio sam tako ponosan! Ali moj mlađi brat bio je malo ljubomoran jer nije mogao igrati.”','<b>Hana:</b> „Volim učiti nove stvari. Prošlog sam mjeseca pala test iz matematike i bila sam jako razočarana, ali sada sam optimistična – učim svaki dan i sve sam bolja.”','<b>Tom:</b> „Sreća je dugo spavati nedjeljom! Ako me mama rano probudi, jako sam mrzovoljan.”']
+];
+const LIST_HR=[
+['Bok! Zovem se Daniel. Jako volim sport. Igram košarku za školsku momčad utorkom i četvrtkom. Nisam jako visok, ali sam brz.','Subotom idem rolati u park sa sestrom. Zimi idemo na klizalište i igramo hokej na ledu s rođacima.','Moja se sestra bavi i gimnastikom, ali meni se to uopće ne sviđa – preteško mi je! Sljedeći mjesec isprobat ću lacrosse. Nikad ga prije nisam igrao pa sam malo nervozan.'],
+['Sam, pogledajmo tvoje planove za ovaj tjedan. U ponedjeljak ujutro imaš školu, a poslijepodne trening veslanja.','Da. A u utorak poslijepodne nalazim se s prijateljima u parku.','Ne zaboravi, u srijedu ujutro ideš zubaru.','O ne! Mogu li nakon toga ići u školu?','Da, naravno. U četvrtak poslijepodne vodimo Maxa veterinaru. Ima problem s uhom.','Jadni Max! A u petak ujutro moj razred ide na izlet.','Tako je. A u subotu posjećujemo baku.','Super! Ona uvijek napravi čokoladnu tortu.'],
+['Dobro došli u našu igru osjetila! Pažljivo slušajte.','Predmet broj jedan. Žut je i jako kiselog okusa. Neki ga ljudi stavljaju u čaj. Što je to? To je limun!','Predmet broj dva. Ne možeš ga vidjeti, ali ga čuješ svako jutro. Glasan je i budi te. To je budilica!','Predmet broj tri. Divno miriše. Crven je ili ružičast i ima trnje, pa pazi kad ga dodiruješ. To je ruža!','Predmet broj četiri. Na dodir je mekan i topao. Prede kad ga dodirneš. To je mačka!'],
+['Bok, bako, Lily je. Danas nisam u školi. Osjećam se grozno. Imam gripu. Jutros mi je temperatura bila trideset devet stupnjeva i jako kašljem. Boli me i glava.','Mama me odvela liječniku. Liječnik je rekao da trebam ostati u krevetu, piti puno tekućine i uzimati lijek svakih šest sati. Pet dana ne mogu ići u školu.','Možeš li me sutra posjetiti? Molim te, donesi malo svog čaja s limunom! Hvala, bako. Bok!'],
+['Što obično jedeš za doručak, Marko?','Obično jedem žitne pahuljice s mlijekom i bananu. Ponekad jedem jaja i kruh.','A za ručak?','U školi ručamo u dvanaest. Danas smo imali ribu, smeđu rižu i mrkvu. Baš ne volim mrkvu, ali sam je pojeo!','Jedeš li slatkiše?','Ne često. Obožavam kekse, ali mama kaže da imaju previše šećera, pa ih jedem samo vikendom.','Koje ti je najdraže voće?','Ananas! I jagode ljeti.'],
+['Pozdrav, ja sam gospođa Clark, učiteljica likovne kulture. Dobro došli na našu izložbu „Sreća je…”.','Na prvoj slici vidite Annu. Za nju je sreća čitati dobru knjigu ispod stabla. Kaže da je to smiruje.','Druga slika je Leova. On voli kuhati za svoju obitelj. Ponosan je kad se svima svidi njegova hrana.','Treća slika govori o Sari. Za nju je sreća dobiti neočekivani poklon. Bila je jako uzbuđena kad joj je teta poslala novi bicikl!','Posljednja slika je moja. Za mene je sreća ljenčariti nedjeljom ujutro. Bez budilice!']
+];
+READ.forEach((r,i)=>r.hr=READ_HR[i]);LIST.forEach((l,i)=>l.hr=LIST_HR[i]);
+/* ================== POMOĆNO ================== */
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const take=(a,n)=>sh(a).slice(0,n);
+const norm=s=>String(s).trim().toLowerCase().replace(/[’']/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const KEY='engUnit2_v1';let BEST={};try{BEST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function saveBest(id,p,m){const v=Math.round(p/m*100);if(!(BEST[id]>=v)){BEST[id]=v;try{localStorage.setItem(KEY,JSON.stringify(BEST))}catch(e){}}}
+const bestTag=id=>BEST[id]!=null?`<span class="best">Najbolje: ${BEST[id]} %</span>`:'';
+const ALLW=TOPICS.flatMap(t=>t.w.map(w=>({en:w[0],hr:w[1],em:w[2],topic:t.id})));
+/* ---------- sličice ---------- */
+const SKEY='engUnit2_st';let ST={};try{ST=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+let SENT={};try{SENT=JSON.parse(localStorage.getItem('engUnit2_sent')||'{}')||{}}catch(e){}
+const saveSent=()=>{try{localStorage.setItem('engUnit2_sent',JSON.stringify(SENT))}catch(e){}};
+const TOTAL=TOPICS.length*ACTS.length,PASS=0.8;
+const stCount=()=>Object.keys(ST).length;
+function updCnt(){$('cnt').textContent=stCount()+'/'+TOTAL}
+function stickerHTML(tp,ai){const has=ST[tp+':'+ACTS[ai][0]],e=STICK[tp][ai][0],n=STICK[tp][ai][1],c=STCOL[tp];
+ return `<div class="stk${has?'':' lock'}" style="background:linear-gradient(145deg,${c[0]},${c[1]})"><div class="se">${e}</div><div class="sn">${has?n:'?'}</div><div class="sa">${has?'✔ ':'🔒 '}${ACTS[ai][1]}</div></div>`}
+const QUEUE=[];let showing=false;
+function award(tp,act){const k=tp+':'+act;if(ST[k])return;ST[k]=1;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}updCnt();QUEUE.push([tp,ACTS.findIndex(a=>a[0]===act)]);if(!showing)setTimeout(nextAward,400)}
+function nextAward(){const it=QUEUE.shift();if(!it){showing=false;return}showing=true;confetti();const tp=it[0],ai=it[1],T=TOPICS.find(t=>t.id===tp);
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><h2>🎉 Nova sličica!</h2><div class="muted">Tema: ${T.ic} ${T.t}</div>${stickerHTML(tp,ai)}<div class="muted">Imaš ${stCount()} od ${TOTAL} sličica.</div><div class="actions" style="justify-content:center"><button class="btn l" data-a="c">Nastavi</button><button class="btn v" data-a="a">🖼️ Album</button></div></div>`;
+ document.body.appendChild(m);m.querySelector('[data-a=c]').onclick=()=>{m.remove();nextAward()};m.querySelector('[data-a=a]').onclick=()=>{m.remove();QUEUE.length=0;showing=false;album()}}
+function confetti(){const cols=['#d63a4a','#7a3cf0','#f5b301','#13906b','#ff7a59','#00b4db'];for(let i=0;i<60;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=(Math.random()*.4)+'s';c.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function hl(sent,word){const k=word.replace(/^(have a |have the |have |the |a )/i,'').replace(/[!.]/g,'').toLowerCase();const i=sent.toLowerCase().indexOf(k);
+ if(i<0)return esc(sent);return esc(sent.slice(0,i))+'<b>'+esc(sent.slice(i,i+k.length))+'</b>'+esc(sent.slice(i+k.length))}
+function similar(a,b){const t=x=>x.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);const A=t(a),B=t(b),pool=[...A];let hit=0;B.forEach(w=>{const k=pool.indexOf(w);if(k>=0){hit++;pool.splice(k,1)}});return hit/Math.max(B.length,1)}
+function nav(w){['nH','nW','nR','nL','nT','nA'].forEach(id=>$(id).classList.toggle('on',id===w));stopSpeech();window.scrollTo(0,0)}
+
+/* --- govor --- */
+let VOICES=[];
+function loadVoices(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();const en=v.filter(x=>/^en/i.test(x.lang));const gb=en.filter(x=>/GB/i.test(x.lang));VOICES=[...gb,...en.filter(x=>!gb.includes(x))]}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const canSpeak=()=>'speechSynthesis' in window;
+function stopSpeech(){if(canSpeak())speechSynthesis.cancel()}
+function say(text,{rate=0.95,voice=0,onend}={}){if(!canSpeak())return;const u=new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,''));u.lang='en-GB';const v=VOICES[voice%Math.max(1,VOICES.length)];if(v){u.voice=v;u.lang=v.lang}
+ if(voice>0&&VOICES.length<2)u.pitch=1.35;u.rate=rate;if(onend)u.onend=onend;speechSynthesis.speak(u)}
+function speakWord(w){stopSpeech();say(w,{rate:.85})}
+
+/* --- pitanja --- */
+function chipGroup(c,opts){let sel=null,lock=false;c.innerHTML=opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${esc(o)}</button>`).join('');
+ c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{if(lock)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i}));
+ return{get:()=>sel,mark(cor){lock=true;c.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i;b.classList.remove('sel');if(i===cor)b.classList.add('good');else if(i===sel)b.classList.add('bad')})}}}
+function makeQ(it){const d=document.createElement('div');d.className='qq';
+ if(it.tf!==undefined){d.innerHTML=`<div class="qt">${esc(it.q)}</div><div class="chips"></div>`;const g=chipGroup(d.querySelector('.chips'),['True','False']);const cor=it.tf?0:1;
+  return{el:d,check(){const ok=g.get()===cor;g.mark(cor);fb(d,ok,ok?'':'The answer is <b>'+(it.tf?'True':'False')+'</b>.');return ok}}}
+ if(it.gap){d.innerHTML=`<div class="qt">${esc(it.q).replace('___','<input class="tx" autocomplete="off" spellcheck="false" autocapitalize="off">')}</div>`;const inp=d.querySelector('input');
+  return{el:d,check(){const ok=it.gap.map(norm).includes(norm(inp.value));inp.disabled=true;inp.classList.add(ok?'good':'bad');fb(d,ok,ok?'':'The answer is <b>'+esc(it.gap[0])+'</b>.');return ok}}}
+ const order=sh(it.o.map((o,i)=>i));d.innerHTML=`<div class="qt">${it.html||esc(it.q)}</div><div class="chips"></div>`;const g=chipGroup(d.querySelector('.chips'),order.map(i=>it.o[i]));const cor=order.indexOf(it.a);
+ return{el:d,check(){const ok=g.get()===cor;g.mark(cor);fb(d,ok,ok?'':'The answer is <b>'+esc(it.o[it.a])+'</b>.');return ok}}}
+function fb(d,ok,h){const f=document.createElement('div');f.className='fb '+(ok?'ok':'bad');f.innerHTML=(ok?'✔ Correct!':'✘ Wrong.')+' '+h;d.appendChild(f)}
+function renderQs(box,list,id,onDone){box.innerHTML='';const qs=list.map(makeQ);qs.forEach((q,i)=>{q.el.insertAdjacentHTML('afterbegin',`<span class="qn">${i+1}.</span>`);box.appendChild(q.el)});
+ const act=document.createElement('div');act.className='actions';act.innerHTML='<button class="btn v">Check answers ✔</button>';box.appendChild(act);
+ act.querySelector('button').onclick=()=>{let p=0;qs.forEach(q=>{const ok=q.check();if(ok)p++;q.el.classList.add(ok?'okq':'badq')});saveBest(id,p,qs.length);
+  const pct=Math.round(p/qs.length*100);act.innerHTML=`<div class="score" style="flex:1">Score: ${p} / ${qs.length} (${pct} %) ${pct>=90?'🌟 Excellent!':pct>=70?'👍 Good job!':'💪 Try again!'}</div>`;if(onDone)onDone(act,p,qs.length)}}
+
+/* vokabular u tekstu: oblačić s prijevodom */
+function glossify(html,topic){const ws=ALLW.filter(w=>w.topic===topic||w.en.length>4).map(w=>({k:w.en.replace(/^(have|a|the|go|take) /i,'').replace(/[!.]/g,''),hr:w.hr})).filter(w=>w.k.length>=4).sort((a,b)=>b.k.length-a.k.length);
+ const parts=html.split(/(<[^>]+>)/);const out=[];const used={};
+ return parts.map(p=>{if(p.startsWith('<'))return p;let s=p;const store=[];ws.forEach(w=>{const re=new RegExp('\\b('+w.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','gi');s=s.replace(re,m=>{store.push(`<span class="vw" data-hr="${esc(w.hr)}">${m}</span>`);return '\u0001'+(store.length-1)+'\u0002'})});
+  return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>store[+i])}).join('')}
+
+/* ================== STRANICE ================== */
+function home(){nav('nH');
+ app.innerHTML=`<div class="card"><h2>Unit 2 – reading &amp; listening 🇬🇧</h2><p class="muted">Priprema za test iz engleskog za 7. razred. Prvo nauči <b>riječi</b> sa stranica udžbenika (sport, samostalnost, osjetila, bolest, prehrana, osjećaji), zatim vježbaj <b>čitanje</b> i <b>slušanje</b> s razumijevanjem. Na kraju riješi <b>probni test</b>.</p><p class="muted">🖼️ Za svaku vježbu riješenu s barem 80 % točnih odgovora dobivaš <b>sličicu</b> iz te teme. Uz svaku riječ je i <b>rečenica s prijevodom</b> koju poslušaš i ponoviš naglas.</p><p class="muted" style="margin:0">🔊 Za slušanje uključi zvuk. Tekstove čita glas tvog preglednika na engleskom.</p></div>
+ <h3>📚 Riječi po temama</h3><div class="grid">${TOPICS.map(t=>`<button class="tile" data-t="${t.id}"><span class="ic">${t.ic}</span><span><b>${t.t}</b><small>${t.hr} · ${t.w.length} riječi</small>${bestTag('w_'+t.id)}</span></button>`).join('')}</div>
+ <h3 style="margin-top:20px">Vježbe</h3><div class="grid">
+ <button class="tile" id="gR"><span class="ic">📖</span><span><b>Reading</b><small>6 tekstova s pitanjima</small></span></button>
+ <button class="tile" id="gL"><span class="ic">🎧</span><span><b>Listening</b><small>6 snimaka s pitanjima</small></span></button>
+ <button class="tile" id="gA"><span class="ic">🖼️</span><span><b>Album sličica</b><small>Skupljeno: ${stCount()} / ${TOTAL}</small></span></button>
+ <button class="tile big" id="gT"><span class="ic">📝</span><span><b>Probni test</b><small>Reading + listening + vocabulary, kao na pravom testu</small>${bestTag('test')}</span></button></div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>topic(b.dataset.t));$('gR').onclick=readingList;$('gL').onclick=listeningList;$('gT').onclick=test;$('gA').onclick=album}
+
+function wordsPage(){nav('nW');app.innerHTML=`<div class="card"><h2>📚 Riječi</h2><p class="muted">Odaberi temu. Svaka tema ima popis riječi, kartice i igre.</p></div><div class="grid">${TOPICS.map(t=>`<button class="tile" data-t="${t.id}"><span class="ic">${t.ic}</span><span><b>${t.t}</b><small>${t.hr}</small>${bestTag('w_'+t.id)}</span></button>`).join('')}</div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>topic(b.dataset.t))}
+
+function topic(id){nav('nW');const T=TOPICS.find(t=>t.id===id);const got=ACTS.filter(a=>ST[id+':'+a[0]]).length;
+ app.innerHTML=`<button class="back" id="bk">← Sve teme</button><div class="card"><h2>${T.ic} ${T.t} <span class="muted" style="font-size:1rem">– ${T.hr}</span></h2><p class="muted" style="margin:0 0 6px">Sličice iz ove teme: <b>${got}/${ACTS.length}</b> · klikni rečenicu da vidiš prijevod</p>
+ <div class="actions"><button class="btn" id="m1">🃏 Kartice</button><button class="btn g" id="m7">🗣️ Ponovi rečenice</button><button class="btn v" id="m2">🇬🇧→🇭🇷 Kviz</button><button class="btn v" id="m3">🇭🇷→🇬🇧 Kviz</button><button class="btn v" id="m4">🎧 Slušaj i odaberi</button><button class="btn v" id="m5">✍️ Napiši riječ</button>${id==='sport'?'<button class="btn l" id="m6">play / do / go</button>':''}<button class="btn l" id="trall">👁 Svi prijevodi</button></div></div>
+ <div class="words">${T.w.map((w,i)=>`<div class="wd"><span class="em">${w[2]}</span><span style="flex:1"><span class="en">${esc(w[0])}</span> <span class="hr">– ${esc(w[1])}</span><div class="ex">💬 ${hl(w[3],w[0])}<div class="trl">🇭🇷 ${esc(w[4])}</div></div></span><span style="display:flex;flex-direction:column;gap:4px"><button class="spk" data-w="${esc(w[0])}" title="Poslušaj riječ">🔊</button><button class="spk" data-s="${i}" title="Poslušaj rečenicu">💬</button></span></div>`).join('')}</div>`;
+ $('bk').onclick=wordsPage;app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>speakWord(b.dataset.w));
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stopSpeech();say(T.w[+b.dataset.s][3],{rate:.9})});
+ app.querySelectorAll('.ex').forEach(e=>e.onclick=()=>e.querySelector('.trl').classList.toggle('show'));
+ let all=false;$('trall').onclick=()=>{all=!all;app.querySelectorAll('.ex .trl').forEach(t=>t.classList.toggle('show',all))};
+ $('m1').onclick=()=>cards(T);$('m7').onclick=()=>sentences(T);$('m2').onclick=()=>quiz(T,'enhr');$('m3').onclick=()=>quiz(T,'hren');$('m4').onclick=()=>quiz(T,'listen');$('m5').onclick=()=>quiz(T,'type');if($('m6'))$('m6').onclick=pdg}
+
+function sentences(T){nav('nW');const done=new Set(SENT[T.id]||[]);let i=0;const N=T.w.length;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ function mark(){done.add(i);SENT[T.id]=[...done];saveSent();if(done.size>=N)award(T.id,'sent')}
+ function draw(){const w=T.w[i];
+  app.innerHTML=`<button class="back" id="bk">← ${T.t}</button><div class="card quizbox"><div class="prog"><div style="width:${done.size/N*100}%"></div></div><div class="muted">Rečenica ${i+1} / ${N} · ponovljeno: <b>${done.size}</b> / ${N} ${done.has(i)?'<span class="done-badge">✔ ponovljeno</span>':''}</div>
+  <div class="emo">${w[2]}</div><div><b>${esc(w[0])}</b> – <span class="muted">${esc(w[1])}</span></div><div class="sent">${hl(w[3],w[0])}</div><div class="trl" id="tr">🇭🇷 ${esc(w[4])}</div>
+  <div class="actions" style="justify-content:center"><button class="btn v" id="pl">🔊 Poslušaj</button><button class="btn l" id="sl">🐢 Sporije</button><button class="btn l" id="tb">👁 Prijevod</button></div>
+  <p class="muted" style="margin:14px 0 4px">Sad ti ponovi rečenicu naglas!</p>
+  <div class="actions" style="justify-content:center">${SR?'<button class="btn mic" id="mc">🎤 Ponovi u mikrofon</button>':''}<button class="btn g" id="ok">✔ Ponovio/la sam</button></div><div id="fbk"></div>
+  <div class="actions" style="justify-content:center;margin-top:14px"><button class="btn l" id="pv">◂ Prethodna</button><button class="btn" id="nx">Sljedeća ▸</button></div></div>`;
+  $('bk').onclick=()=>topic(T.id);$('pl').onclick=()=>{stopSpeech();say(w[3],{rate:.9})};$('sl').onclick=()=>{stopSpeech();say(w[3],{rate:.65})};$('tb').onclick=()=>$('tr').classList.toggle('show');
+  $('ok').onclick=()=>{mark();i=(i+1)%N;draw()};$('pv').onclick=()=>{i=(i-1+N)%N;draw()};$('nx').onclick=()=>{i=(i+1)%N;draw()};
+  if(SR)$('mc').onclick=()=>{stopSpeech();const r=new SR(),b=$('mc');r.lang='en-GB';r.interimResults=false;r.maxAlternatives=3;b.classList.add('rec');b.textContent='🎙️ Slušam…';
+   const reset=()=>{b.classList.remove('rec');b.textContent='🎤 Ponovi u mikrofon'};
+   r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);const sc=Math.max(...alts.map(a=>similar(a,w[3])));reset();
+    if(sc>=0.7){mark();$('fbk').innerHTML=`<div class="fb ok">✔ Bravo! Čuo sam: „${esc(alts[0])}”. Klikni „Sljedeća”.</div>`}
+    else $('fbk').innerHTML=`<div class="fb bad">Čuo sam: „${esc(alts[0])}”. Poslušaj još jednom i ponovi polako.</div>`};
+   r.onerror=e=>{reset();$('fbk').innerHTML=`<div class="fb bad">Mikrofon ne radi (${esc(e.error)}). Ponovi rečenicu naglas i klikni „✔ Ponovio/la sam”.</div>`};
+   r.onend=reset;try{r.start()}catch(e){reset()}};
+  setTimeout(()=>{stopSpeech();say(w[3],{rate:.9})},250)}
+ draw()}
+
+function cards(T){let list=sh(T.w),i=0;
+ function draw(){const w=list[i];app.innerHTML=`<button class="back" id="bk">← ${T.t}</button><div class="card" style="text-align:center"><div class="muted">Kartica ${i+1} / ${list.length} · klikni karticu da je okreneš</div>
+ <div class="flash" id="fc"><div class="in"><div class="f"><div style="font-size:3rem">${w[2]}</div><div class="w1">${esc(w[0])}</div></div><div class="b"><div style="font-size:2.4rem">${w[2]}</div><div class="w1">${esc(w[1])}</div></div></div></div>
+ <div class="actions" style="justify-content:center"><button class="btn l" id="pv">◂</button><button class="btn l" id="sp">🔊</button><button class="btn" id="nx">▸</button><button class="btn l" id="mix">🔀 Promiješaj</button></div></div>`;
+ $('bk').onclick=()=>topic(T.id);$('fc').onclick=()=>$('fc').classList.toggle('flip');$('sp').onclick=()=>speakWord(w[0]);
+ $('pv').onclick=()=>{i=(i-1+list.length)%list.length;draw()};$('nx').onclick=()=>{i=(i+1)%list.length;draw()};$('mix').onclick=()=>{list=sh(T.w);i=0;draw()}}
+ draw()}
+
+function quiz(T,mode){if(mode==='listen'&&!canSpeak()){alert('Tvoj preglednik ne može čitati naglas. Pokušaj u Chromeu ili Edgeu.');return}
+ const N=Math.min(10,T.w.length),items=take(T.w,N);let i=0,score=0;
+ function draw(){if(i>=N)return end();const w=items[i];const others=take(T.w.filter(x=>x!==w),3);let prompt='',opts,cor;
+  if(mode==='enhr'){prompt=`<div class="emo">${w[2]}</div><div class="prompt">${esc(w[0])}</div><div class="muted">Što znači?</div>`;opts=sh([w,...others]);cor=opts.indexOf(w);opts=opts.map(x=>x[1])}
+  else if(mode==='hren'||mode==='listen'){prompt=mode==='hren'?`<div class="emo">${w[2]}</div><div class="prompt">${esc(w[1])}</div><div class="muted">Kako se kaže na engleskom?</div>`:`<div class="emo">🎧</div><button class="btn v" id="rep">🔊 Poslušaj ponovno</button><div class="muted" style="margin-top:6px">Koju riječ čuješ?</div>`;opts=sh([w,...others]);cor=opts.indexOf(w);opts=opts.map(x=>x[0])}
+  app.innerHTML=`<button class="back" id="bk">← ${T.t}</button><div class="card quizbox"><div class="prog"><div style="width:${i/N*100}%"></div></div><div class="muted">Pitanje ${i+1} / ${N} · bodovi: ${score}</div>${prompt}
+  ${mode==='type'?`<div class="emo">${w[2]}</div><div class="prompt">${esc(w[1])}</div><div class="muted">Napiši na engleskom:</div><div style="margin-top:8px"><input class="tx" id="ti" style="width:260px;text-align:center" autocomplete="off" spellcheck="false" autocapitalize="off"> <button class="btn v" id="tc">OK</button></div>`:'<div class="chips" id="ch"></div>'}<div id="qf"></div><div class="actions" style="justify-content:center" id="qa"></div></div>`;
+  $('bk').onclick=()=>topic(T.id);
+  const next=()=>{i++;draw()};const show=(ok,html)=>{if(ok)score++;$('qf').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ Correct!':'✘ Wrong.'} ${html}</div>`;$('qa').innerHTML='<button class="btn" id="nq">Dalje ▸</button>';$('nq').onclick=next;$('nq').focus();speakWord(w[0])};
+  if(mode==='type'){const ti=$('ti');ti.focus();const go=()=>{if(ti.disabled)return;const v=norm(ti.value),a=norm(w[0]);const ok=v===a||v===a.replace(/^(a|the) /,'');ti.disabled=true;ti.classList.add(ok?'good':'bad');$('tc').disabled=true;show(ok,ok?'':'Točno: <b>'+esc(w[0])+'</b>')};$('tc').onclick=go;ti.onkeydown=e=>{if(e.key==='Enter')go()}}
+  else{const g=chipGroup($('ch'),opts);$('ch').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{if($('nq'))return;const ok=g.get()===cor;g.mark(cor);show(ok,ok?'':'Točno: <b>'+esc(opts[cor])+'</b>')}));
+   if(mode==='listen'){setTimeout(()=>speakWord(w[0]),250);$('rep').onclick=()=>speakWord(w[0])}}}
+ function end(){saveBest('w_'+T.id,score,N);if(score>=N*PASS)award(T.id,mode);app.innerHTML=`<button class="back" id="bk">← ${T.t}</button><div class="score">Rezultat: ${score} / ${N} ${score>=N*0.9?'🌟':score>=N*0.7?'👍':'💪'}<br><span style="font-size:1rem;font-weight:600">${score>=N*PASS?'Sličica je tvoja! 🖼️':'Za sličicu trebaš barem '+Math.ceil(N*PASS)+' točnih.'}</span></div><div class="actions" style="justify-content:center"><button class="btn" id="ag">↺ Ponovno</button><button class="btn l" id="tp">${T.t}</button></div>`;$('bk').onclick=()=>topic(T.id);$('ag').onclick=()=>quiz(T,mode);$('tp').onclick=()=>topic(T.id)}
+ draw()}
+
+function pdg(){const words=sh(Object.entries(PDG).flatMap(([k,a])=>a.map(w=>({w,k}))));let sel=null;const place={};
+ app.innerHTML=`<button class="back" id="bk">← Sports</button><div class="card"><h3>play / do / go</h3><p class="muted"><b>play</b> + igre s loptom i timske igre · <b>do</b> + borilački sportovi i pojedinačni sportovi (athletics, gymnastics) · <b>go</b> + sportovi na -ing. Klikni sport, pa klikni stupac.</p>
+ <div class="pool" id="pool"></div><div class="sortwrap">${['play','do','go'].map(k=>`<div class="bin" data-k="${k}"><h4>${k}</h4><div class="in"></div></div>`).join('')}</div><div class="actions"><button class="btn v" id="ck">Provjeri ✔</button><button class="btn l" id="rs">↺ Ispočetka</button></div><div id="res"></div></div>`;
+ $('bk').onclick=()=>topic('sport');$('rs').onclick=pdg;
+ const draw=()=>{$('pool').innerHTML=words.filter(x=>!place[x.w]).map(x=>`<span class="pill${sel===x.w?' sel':''}" data-w="${x.w}">${x.w}</span>`).join('')||'<span class="muted">Sve je razvrstano – klikni Provjeri.</span>';
+  document.querySelectorAll('.bin').forEach(b=>{b.querySelector('.in').innerHTML=words.filter(x=>place[x.w]===b.dataset.k).map(x=>`<span class="pill" data-w="${x.w}">${x.w}</span>`).join('')});
+  document.querySelectorAll('.pill').forEach(p=>p.onclick=e=>{e.stopPropagation();const w=p.dataset.w;if(place[w]){delete place[w];sel=null}else sel=w;draw()})};
+ document.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{if(sel){place[sel]=b.dataset.k;sel=null;draw()}});draw();
+ $('ck').onclick=()=>{let p=0;words.forEach(x=>{if(place[x.w]===x.k)p++});document.querySelectorAll('.bin .pill').forEach(el=>{const x=words.find(y=>y.w===el.dataset.w);el.classList.add(place[x.w]===x.k?'good':'bad')});
+  $('res').innerHTML=`<div class="score">Točno: ${p} / ${words.length}</div><p class="muted">play: ${PDG.play.join(', ')}<br>do: ${PDG.do.join(', ')}<br>go: ${PDG.go.join(', ')}</p>`}}
+
+function readingList(){nav('nR');app.innerHTML=`<div class="card"><h2>📖 Reading</h2><p class="muted">Pročitaj tekst i odgovori na pitanja. Riječi s točkastom crtom imaju prijevod – zadrži miš na njima ili ih dodirni.</p></div><div class="grid">${READ.map((r,i)=>{const T=TOPICS.find(t=>t.id===r.topic);return `<button class="tile" data-r="${i}"><span class="ic">${T.ic}</span><span><b>${r.title}</b><small>${T.hr}</small>${bestTag('r'+i)}</span></button>`}).join('')}</div>`;
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>reading(+b.dataset.r))}
+function reading(i){nav('nR');const r=READ[i];
+ app.innerHTML=`<button class="back" id="bk">← Reading</button><div class="card"><h2>${r.title}</h2><div class="actions" style="margin:0 0 10px"><button class="btn l" id="trb">🇭🇷 Prikaži prijevod</button><button class="btn l" id="rd">🔊 Pročitaj mi</button></div><div class="text">${r.text.map((p,k)=>'<p>'+glossify(p,r.topic)+'</p><div class="trl">🇭🇷 '+r.hr[k]+'</div>').join('')}</div></div><div id="qs"></div><div class="actions" id="nav2"></div>`;
+ $('bk').onclick=readingList;let trOn=false;$('trb').onclick=()=>{trOn=!trOn;app.querySelectorAll('.text .trl').forEach(t=>t.classList.toggle('show',trOn));$('trb').textContent=trOn?'🇭🇷 Sakrij prijevod':'🇭🇷 Prikaži prijevod'};
+ $('rd').onclick=()=>{stopSpeech();r.text.forEach(p=>say(p.replace(/<[^>]+>/g,''),{rate:.9}))};app.querySelectorAll('.vw').forEach(v=>v.onclick=()=>v.classList.toggle('show'));
+ renderQs($('qs'),r.qs,'r'+i,(act,p,m)=>{if(p>=m*PASS)award(r.topic,'read');act.insertAdjacentHTML('beforeend',`<button class="btn" id="again">↺ Ponovno</button>${i<READ.length-1?'<button class="btn l" id="nx">Sljedeći tekst ▸</button>':''}`);$('again').onclick=()=>reading(i);if($('nx'))$('nx').onclick=()=>reading(i+1)})}
+
+function listeningList(){nav('nL');app.innerHTML=`<div class="card"><h2>🎧 Listening</h2><p class="muted">Poslušaj snimku (najviše dva puta, kao na testu), a zatim odgovori na pitanja. Tekst možeš pogledati tek nakon provjere.</p></div>${canSpeak()?'':'<div class="warn">⚠️ Ovaj preglednik ne može čitati tekst naglas. Otvori stranicu u Chromeu ili Edgeu.</div>'}<div class="grid">${LIST.map((l,i)=>{const T=TOPICS.find(t=>t.id===l.topic);return `<button class="tile" data-l="${i}"><span class="ic">${T.ic}</span><span><b>${l.title}</b><small>${T.hr}</small>${bestTag('l'+i)}</span></button>`}).join('')}</div>`;
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>listening(+b.dataset.l))}
+function playerHTML(){return `<div class="player"><span class="big">🎧</span><button class="btn v pl">▶ Play</button><button class="btn l pls">🐢 Sporije</button><button class="btn l pst">⏹ Stop</button><span class="plays">Preslušano: <b class="pc">0</b>×</span></div>`}
+function bindPlayer(root,l){let c=0;const play=rate=>{if(!canSpeak()){alert('Preglednik ne može čitati naglas.');return}stopSpeech();c++;root.querySelector('.pc').textContent=c;
+  l.script.forEach(([s,t])=>say((l.names?'':'')+t,{rate,voice:s}))};
+ root.querySelector('.pl').onclick=()=>play(.95);root.querySelector('.pls').onclick=()=>play(.75);root.querySelector('.pst').onclick=stopSpeech}
+function transcriptHTML(l){return `<div class="transcript"><b>📄 Tekst snimke i prijevod</b>${l.script.map(([s,t],k)=>`<p>${l.names?'<b>'+l.names[s]+':</b> ':''}${esc(t)}</p><div class="trl show">🇭🇷 ${esc(l.hr[k])}</div>`).join('')}</div>`}
+function listening(i){nav('nL');const l=LIST[i];
+ app.innerHTML=`<button class="back" id="bk">← Listening</button><div class="card"><h2>${l.title}</h2>${canSpeak()?'':'<div class="warn">⚠️ Ovaj preglednik ne može čitati naglas.</div>'}${playerHTML()}${l.names?`<p class="muted" style="margin:8px 0 0">Govore: ${l.names.join(' i ')}.</p>`:''}${transcriptHTML(l)}</div><div id="qs"></div>`;
+ $('bk').onclick=listeningList;bindPlayer(app.querySelector('.card'),l);
+ renderQs($('qs'),l.qs,'l'+i,(act,p,m)=>{if(p>=m*PASS)award(l.topic,'lis');act.insertAdjacentHTML('beforeend',`<button class="btn l" id="tr">📄 Tekst i prijevod</button><button class="btn" id="again">↺ Ponovno</button>${i<LIST.length-1?'<button class="btn l" id="nx">Sljedeća snimka ▸</button>':''}`);
+  $('tr').onclick=()=>{app.querySelector('.transcript').classList.add('show');app.querySelector('.transcript').scrollIntoView({behavior:'smooth'})};$('again').onclick=()=>listening(i);if($('nx'))$('nx').onclick=()=>listening(i+1)})}
+
+function test(){nav('nT');const ri=Math.floor(Math.random()*READ.length);let li;do{li=Math.floor(Math.random()*LIST.length)}while(LIST[li].topic===READ[ri].topic);const r=READ[ri],l=LIST[li];
+ const vocab=take(ALLW,8).map(w=>{const others=take(ALLW.filter(x=>x!==w&&x.topic===w.topic),3);const o=[w,...others].map(x=>x.hr);return{q:'',html:`${w.em} What does <b>${esc(w.en)}</b> mean?`,o,a:0}});
+ app.innerHTML=`<button class="back" id="bk">← Početna</button><div class="card"><h2>📝 Probni test</h2><p class="muted">Tri dijela: <b>A</b> Listening (${TOPICS.find(t=>t.id===l.topic).ic}), <b>B</b> Reading (${TOPICS.find(t=>t.id===r.topic).ic}), <b>C</b> Vocabulary. S barem 80 % točnih osvajaš sličice obiju tema! Snimku poslušaj najviše dva puta. Kad sve riješiš, klikni „Check answers” na dnu.</p></div>
+ <div class="card"><h3>A) Listening – ${l.title}</h3>${playerHTML()}${transcriptHTML(l)}</div>
+ <div class="card"><h3>B) Reading – ${r.title}</h3><div class="text">${r.text.map(p=>'<p>'+p+'</p>').join('')}</div></div>
+ <div id="qs"></div>`;
+ $('bk').onclick=home;bindPlayer(app.querySelectorAll('.card')[1],l);
+ const all=[...l.qs.map(q=>({...q,q:'(A) '+q.q})),...r.qs.map(q=>({...q,q:'(B) '+q.q})),...vocab.map(v=>({...v,html:'(C) '+v.html}))];
+ renderQs($('qs'),all,'test',(act,p,m)=>{const pct=p/m*100,o=pct>=90?5:pct>=78?4:pct>=63?3:pct>=50?2:1;if(p>=m*PASS){award(l.topic,'test');award(r.topic,'test')}act.insertAdjacentHTML('beforeend',`<div class="score" style="flex-basis:100%">Okvirna ocjena: ${o}</div><button class="btn l" id="tr">📄 Tekst i prijevod</button><button class="btn" id="again">↺ Novi test</button>`);
+  $('tr').onclick=()=>{app.querySelector('.transcript').classList.add('show');app.querySelector('.transcript').scrollIntoView({behavior:'smooth'})};$('again').onclick=test})}
+
+function album(){nav('nA');const c=stCount();let h=`<div class="card"><h2>🖼️ Moj album sličica</h2><p class="muted">Skupio/la si <b>${c}</b> od ${TOTAL} sličica. Sličicu dobivaš kad vježbu riješiš s barem <b>80 %</b> točnih odgovora (a za rečenice – kad ponoviš sve rečenice teme). Ispod prazne sličice piše što trebaš riješiti – klikni je i kreni!</p><div class="prog"><div style="width:${c/TOTAL*100}%"></div></div></div>`;
+ TOPICS.forEach(T=>{const n=ACTS.filter(a=>ST[T.id+':'+a[0]]).length;h+=`<div class="card"><h3>${T.ic} ${T.t} <span class="muted" style="font-size:.95rem">– ${T.hr} · ${n}/${ACTS.length}</span></h3><div class="agrid">${ACTS.map((a,i)=>`<div data-go="${T.id}:${a[0]}" style="cursor:pointer">${stickerHTML(T.id,i)}</div>`).join('')}</div></div>`});
+ app.innerHTML=h+'<div class="actions"><button class="btn l" id="rs">↺ Obriši album</button></div>';
+ app.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{const [tp,a]=el.dataset.go.split(':'),T=TOPICS.find(t=>t.id===tp);
+  if(a==='read')reading(READ.findIndex(r=>r.topic===tp));else if(a==='lis')listening(LIST.findIndex(l=>l.topic===tp));else if(a==='test')test();else if(a==='sent')sentences(T);else quiz(T,a)});
+ $('rs').onclick=()=>{if(confirm('Želiš li obrisati sve sličice i napredak?')){ST={};SENT={};try{localStorage.removeItem(SKEY);localStorage.removeItem('engUnit2_sent')}catch(e){}updCnt();album()}}}
+
+$('hl').onclick=home;$('nH').onclick=home;$('nW').onclick=wordsPage;$('nR').onclick=readingList;$('nL').onclick=listeningList;$('nT').onclick=test;$('nA').onclick=album;updCnt();
+home();
+</script>
+</body>
+</html>
