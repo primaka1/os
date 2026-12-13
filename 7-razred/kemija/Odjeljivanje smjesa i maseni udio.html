@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemija tutor – odjeljivanje sastojaka smjesa i maseni udio (7. razred)</title>
+<style>
+:root{--bg:#fbf8f1;--ink:#26303a;--muted:#5f6b76;--pri:#2e7d6b;--pri2:#1f5f8b;--ok:#2e8b57;--warn:#b7791f;--card:#fff;--line:#e5ddd0;--fs:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,"Segoe UI",Arial,sans-serif;font-size:var(--fs);line-height:1.65}
+body.big{--fs:24px}
+header{position:sticky;top:0;z-index:20;background:#2e7d6b;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font-size:1rem;margin:0;flex:1;min-width:160px;cursor:pointer}
+.hb{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;padding:5px 11px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.hb:hover{background:#fff;color:#2e7d6b}
+#focusbar{height:6px;background:#d8efe8}
+#focusbar>div{height:100%;width:0;background:#f0b429;transition:width 1s linear}
+main{max-width:780px;margin:0 auto;padding:18px 14px 90px}
+.card{background:var(--card);border-radius:20px;padding:20px 22px;margin-bottom:16px;box-shadow:0 3px 14px rgba(40,60,50,.08);border:2px solid var(--line)}
+h2{margin:0 0 8px;font-size:1.3rem}
+.muted{color:var(--muted);font-size:.9em}
+mark{background:#fff0b3;padding:0 4px;border-radius:5px;color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.task{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;text-align:left;color:inherit}
+.task:hover{border-color:var(--pri)}
+.task .ic{font-size:1.8rem;width:54px;height:54px;border-radius:14px;background:#e3f3ee;display:grid;place-items:center;flex:none}
+.task b{display:block;font-size:.95rem;line-height:1.3}
+.task small{color:var(--muted);font-size:.75rem}
+.task.done{background:#eef9f3;border-color:#9ed7b8}
+.task.done .ic{background:#c7ecd7}
+.stepdots{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+.stepdots span{width:22px;height:8px;border-radius:5px;background:#e4ddd0}
+.stepdots span.d{background:var(--pri)}.stepdots span.c{background:#f0b429}
+.big-q{font-size:1.15em;font-weight:700;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;padding:12px 16px;border-radius:14px;border:3px solid #d5dde3;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--pri2)}
+.opt.good{background:#e3f6ec;border-color:var(--ok)}
+.opt.bad{background:#fdf0e6;border-color:#e3a36b;opacity:.7}
+.msg{border-radius:14px;padding:12px 16px;margin-top:12px;font-size:.95em}
+.msg.ok{background:#e3f6ec}
+.msg.hint{background:#fff6dc}
+.notebook{background:repeating-linear-gradient(#fff,#fff 37px,#cfe0f0 38px);border-left:4px solid #e7a0a0;padding:6px 16px 10px 22px;border-radius:10px;line-height:38px;font-family:"Comic Sans MS","Segoe Print",Verdana,sans-serif;font-size:1.02em}
+.check{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:700;cursor:pointer;user-select:none}
+.check input{width:30px;height:30px;accent-color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{font:inherit;font-weight:700;border:none;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 0 #1e5a4c}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1e5a4c}
+.btn:disabled{background:#b9c4c0;box-shadow:none;cursor:not-allowed}
+.btn.l{background:#e6efec;color:var(--pri);box-shadow:0 4px 0 #c3d6cf}
+.btn.y{background:#f0b429;color:#3b2a00;box-shadow:0 4px 0 #c08a10}
+.btn.s{padding:6px 12px;font-size:.8em}
+.spk{float:right;margin:-4px -4px 6px 8px}
+.calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.calc input{font:inherit;font-size:1.1em;width:150px;padding:8px 10px;border:3px solid #cfd8de;border-radius:12px;text-align:center}
+.calc input:focus{outline:none;border-color:var(--pri2)}
+.svgbox{background:#f6fbfa;border-radius:16px;padding:8px;margin:10px 0;text-align:center}
+.svgbox svg{max-width:100%;height:auto}
+ol.steps li,ul.steps li{margin:6px 0}
+.tbl{border-collapse:collapse;width:100%;font-size:.9em;margin-top:8px}
+.tbl td,.tbl th{border:2px solid var(--line);padding:6px 8px;text-align:left}
+.tbl th{background:#eef6f3}
+.cake input,.cake select{font:inherit;font-size:.9em;padding:5px 7px;border:2px solid #cfd8de;border-radius:9px;width:100%}
+.cake td{padding:4px}
+.done-screen{text-align:center}
+.done-screen .bigstar{font-size:5rem;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.overlay{position:fixed;inset:0;background:rgba(20,40,35,.7);z-index:50;display:grid;place-items:center;padding:16px}
+.obox{background:#fff;border-radius:24px;padding:26px;max-width:420px;width:100%;text-align:center}
+.obox .clock{font-size:3rem;font-weight:800;color:var(--pri)}
+.tip{background:#eef4fb;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.9em}
+.warnbox{background:#fff1e6;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:.92em}
+@media (max-width:560px){body{--fs:18px}body.big{--fs:21px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="home">🧪 Kemija tutor · 7. razred</h1>
+<span id="stars" class="hb" title="Zvjezdice za točne odgovore">⭐ 0</span>
+<button class="hb" id="focus">⏱️ Fokus 10 min</button>
+<button class="hb" id="pause">🧘 Pauza</button>
+<button class="hb" id="font">A+</button>
+</header>
+<div id="focusbar"><div></div></div>
+<main id="app"></main>
+<script>
+"use strict";
+/* ============ CRTEŽI ============ */
+const SVG_DEST=`<svg viewBox="0 0 540 310" width="540" font-family="Verdana" font-size="13">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5f8b"/></marker></defs>
+<polygon points="70,295 90,250 110,295" fill="#f6a623"/><polygon points="80,295 90,268 100,295" fill="#f9d423"/>
+<text x="20" y="300" fill="#555">plamenik</text>
+<path d="M78,140 L78,165 A42,42 0 1,0 102,165 L102,140" fill="#eaf6ff" stroke="#333" stroke-width="2.5"/>
+<path d="M54,205 A42,42 0 0,0 126,205 Z" fill="#9ad0f5" opacity=".8"/>
+<text x="8" y="132" fill="#555">tikvica sa smjesom</text>
+<path d="M102,150 L176,150" stroke="#333" stroke-width="5"/>
+<line x1="186" y1="158" x2="404" y2="226" stroke="#bfe3ff" stroke-width="30" stroke-linecap="round"/>
+<line x1="186" y1="158" x2="404" y2="226" stroke="#5aa7de" stroke-width="30" stroke-linecap="round" opacity=".35"/>
+<line x1="160" y1="150" x2="430" y2="234" stroke="#333" stroke-width="5"/>
+<line x1="388" y1="232" x2="388" y2="280" stroke="#1f5f8b" stroke-width="7"/>
+<line x1="202" y1="150" x2="202" y2="100" stroke="#c0392b" stroke-width="7"/>
+<line x1="372" y1="292" x2="372" y2="246" stroke="#1f5f8b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="362" y="300" text-anchor="end" fill="#1f5f8b" font-weight="bold">ULAZ hladne vode (dolje)</text>
+<line x1="218" y1="120" x2="218" y2="82" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="228" y="92" fill="#c0392b" font-weight="bold">IZLAZ tople vode (gore)</text>
+<text x="275" y="168" fill="#1f5f8b" font-weight="bold" transform="rotate(17 275 168)">hladilo</text>
+<path d="M440,240 L452,240 L452,256 L482,300 L410,300 L440,256 Z" fill="#eaf6ff" stroke="#333" stroke-width="2.5"/>
+<path d="M425,288 L467,288 L482,300 L410,300 Z" fill="#9ad0f5"/>
+<text x="420" y="232" fill="#555">destilat</text>
+<text x="110" y="140" fill="#888">para →</text>
+</svg>`;
+const SVG_HOME=`<svg viewBox="0 0 520 300" width="520" font-family="Verdana" font-size="13">
+<rect x="110" y="120" width="300" height="130" rx="10" fill="#d9dee3" stroke="#444" stroke-width="3"/>
+<rect x="114" y="170" width="292" height="76" fill="#9ad0f5"/>
+<text x="300" y="232" fill="#1f4f73">slana voda</text>
+<path d="M210,195 Q260,250 310,195 Z" fill="#fff" stroke="#444" stroke-width="2.5"/>
+<path d="M226,205 Q260,236 294,205 Z" fill="#c9ecff"/>
+<text x="170" y="275" fill="#333">zdjelica – ovdje kaplje čista voda</text>
+<path d="M100,118 Q260,175 420,118" fill="none" stroke="#444" stroke-width="5"/>
+<text x="425" y="112" fill="#333">poklopac</text><text x="425" y="128" fill="#333">naopako</text>
+<rect x="200" y="96" width="26" height="22" fill="#e8f7ff" stroke="#7fb6d8" transform="rotate(-8 213 107)"/>
+<rect x="240" y="104" width="26" height="22" fill="#e8f7ff" stroke="#7fb6d8"/>
+<rect x="282" y="98" width="26" height="22" fill="#e8f7ff" stroke="#7fb6d8" transform="rotate(10 295 109)"/>
+<text x="180" y="86" fill="#1f5f8b" font-weight="bold">led</text>
+<circle cx="260" cy="152" r="4" fill="#3a8fd0"/><circle cx="260" cy="168" r="4" fill="#3a8fd0"/><circle cx="260" cy="184" r="4" fill="#3a8fd0"/>
+<path d="M160,160 q8,-10 0,-20 q-8,-10 0,-20" fill="none" stroke="#9aa" stroke-width="2"/><path d="M360,160 q8,-10 0,-20 q-8,-10 0,-20" fill="none" stroke="#9aa" stroke-width="2"/>
+<text x="20" y="150" fill="#666">para se diže</text>
+<polygon points="220,295 240,258 260,295" fill="#f6a623"/><polygon points="260,295 280,258 300,295" fill="#f6a623"/>
+<text x="320" y="292" fill="#555">štednjak (uz odraslu osobu)</text>
+</svg>`;
+const SVG_FILT=`<svg viewBox="0 0 520 320" width="520" font-family="Verdana" font-size="13">
+<line x1="120" y1="30" x2="120" y2="300" stroke="#777" stroke-width="5"/><line x1="120" y1="110" x2="210" y2="110" stroke="#777" stroke-width="4"/>
+<rect x="80" y="296" width="200" height="10" fill="#777"/>
+<path d="M190,60 L330,60 L270,150 L270,190 L250,190 L250,150 Z" fill="#eef6fb" stroke="#333" stroke-width="2.5"/>
+<path d="M200,64 L320,64 L260,145 Z" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<path d="M212,72 L308,72 L260,135 Z" fill="#cfe8f7"/>
+<text x="340" y="78" fill="#333">lijevak</text>
+<text x="340" y="112" fill="#333">filtar-papir</text><line x1="336" y1="108" x2="292" y2="100" stroke="#999"/>
+<text x="340" y="146" fill="#1f5f8b">slana voda</text><line x1="336" y1="142" x2="285" y2="92" stroke="#999"/>
+<circle cx="260" cy="205" r="4" fill="#3a8fd0"/><circle cx="260" cy="222" r="4" fill="#3a8fd0"/>
+<path d="M210,230 L210,298 L310,298 L310,230" fill="#eef6fb" stroke="#333" stroke-width="2.5"/>
+<rect x="212" y="262" width="96" height="34" fill="#9ad0f5"/>
+<text x="330" y="272" fill="#c0392b" font-weight="bold">filtrat – i dalje slan!</text>
+<text x="330" y="292" fill="#555">čaša</text>
+</svg>`;
+function pie(parts){const tot=parts.reduce((s,p)=>s+p.m,0);let a=-Math.PI/2,out='';const cols=['#f6c85f','#e8a87c','#ffffff','#8d5a3b','#6fb98f','#7aa6d6','#d988b9','#a0a0a0','#e06666','#76c7c0'];
+ parts.forEach((p,i)=>{const f=p.m/tot,b=a+f*2*Math.PI,l=f>.5?1:0;const x1=110+95*Math.cos(a),y1=110+95*Math.sin(a),x2=110+95*Math.cos(b),y2=110+95*Math.sin(b);
+  out+=f>=0.9999?`<circle cx="110" cy="110" r="95" fill="${cols[i%10]}" stroke="#555"/>`:`<path d="M110,110 L${x1.toFixed(1)},${y1.toFixed(1)} A95,95 0 ${l} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${cols[i%10]}" stroke="#555" stroke-width="1.5"/>`;a=b});
+ const leg=parts.map((p,i)=>`<rect x="230" y="${20+i*26}" width="18" height="18" fill="${cols[i%10]}" stroke="#555"/><text x="256" y="${34+i*26}" font-size="14">${p.n}: ${(p.m/tot*100).toFixed(2).replace('.',',')} %</text>`).join('');
+ return `<svg viewBox="0 0 470 ${Math.max(230,40+parts.length*26)}" width="470" font-family="Verdana">${out}${leg}</svg>`}
+
+/* ============ ZADACI ============ */
+const TASKS=[
+{id:'t314',n:'3.14',title:'Destilacija i hladilo',ic:'🌡️',steps:[
+{t:'read',h:`<p><b>Destilacija</b> – zapamti 3 koraka:</p><ol class="steps"><li>Smjesu <mark>zagrijavamo</mark>.</li><li>Tekućina <mark>ispari</mark> (postane para).</li><li>Para se u <mark>hladilu ohladi</mark> i opet postane tekućina – <b>destilat</b>.</li></ol>`,svg:SVG_DEST},
+{t:'quiz',q:'Što se događa s parom u hladilu?',o:['Ohladi se i postane tekućina.','Zagrije se još više.','Nestane.','Postane čvrsta.'],a:0,hint:'Hladilo je HLADNO. Sjeti se kapljica na hladnom prozoru zimi.',ok:'Tako je! Para se ohladi i <b>ukaplji</b> (postane tekućina).'},
+{t:'quiz',q:'Zašto voda u hladilu mora STALNO teći?',o:['Da hladilo ostane hladno – voda koja stoji ugrije se od vruće pare.','Da destilat bude slaniji.','Da aparatura bude glasnija.','Voda ne mora teći.'],a:0,hint:'Vruća para stalno grije hladilo. Što bi bilo s vodom koja samo stoji?',ok:'Točno! Nova hladna voda stalno odnosi toplinu.'},
+{t:'write',label:'3.14 a) – napiši u radnu bilježnicu',text:'Hladna voda mora neprestano strujati kroz hladilo da hladilo ostane hladno. Vruća para grije vodu u hladilu. Kad voda ne bi tekla, ugrijala bi se, para se ne bi ohladila i ne bi nastao destilat.'},
+{t:'quiz',q:'Pogledaj crtež. Na koji otvor voda ULAZI u hladilo?',o:['Na donji otvor.','Na gornji otvor.','Svejedno je.'],a:0,hint:'Zamisli da čašu puniš odozdo – sav zrak izađe gore i čaša se napuni do vrha.',ok:'Bravo! Voda ulazi DOLJE, a izlazi GORE.',svg:SVG_DEST},
+{t:'write',label:'3.14 b) – napiši u radnu bilježnicu',text:'Da, važno je. Voda ulazi na donji otvor, a izlazi na gornjem. Tako se hladilo potpuno napuni vodom i u njemu ne ostaje zraka. Najhladnija voda dolazi do kraja hladila gdje izlazi destilat, pa se para bolje ohladi.'}]},
+{id:'t315',n:'3.15',title:'Prokuhavanje ili destilacija?',ic:'♨️',steps:[
+{t:'read',h:`<p><b>Prokuhavanje:</b> voda zakuha, a para ode <mark>u zrak</mark>. Tvari otopljene u vodi (minerali, soli) <mark>ostaju u loncu</mark>.</p><p><b>Destilacija:</b> paru <mark>uhvatimo i ohladimo</mark>. Tako dobijemo čistu vodu bez otopljenih tvari.</p>`},
+{t:'quiz',q:'Prokuhamo vodu iz slavine. Gdje ostaju otopljene tvari (minerali)?',o:['U vodi u loncu.','Odu s parom u zrak.','Nestanu.'],a:0,hint:'Pogledaj kuhalo za vodu kod kuće. Što je bijelo na dnu? Kamenac!',ok:'Da! Zato se u kuhalu stvara <b>kamenac</b>.'},
+{t:'quiz',q:'Možemo li samo prokuhavanjem dobiti destiliranu vodu?',o:['Ne.','Da.'],a:0,hint:'Kod prokuhavanja paru ne hvatamo. Što ostaje u loncu?',ok:'Točno – NE možemo.'},
+{t:'write',label:'3.15 – tvrdnja (napiši u bilježnicu)',text:'Ne. Prokuhavanjem voda isparava u zrak, a otopljene tvari (minerali, soli) ostaju u vodi u loncu. Prokuhana voda nije destilirana. Destiliranu vodu dobijemo tek kad paru uhvatimo i ohladimo.'},
+{t:'read',h:`<p><b>🏠 Pokus: kućna destilacija</b></p><div class="warnbox">⚠️ Pokus radi <b>samo uz odraslu osobu</b>. Lonac i para su vrući!</div><ol class="steps"><li>U lonac ulij vodu i otopi <b>2 žlice soli</b>.</li><li>U sredinu lonca stavi praznu <b>staklenu zdjelicu</b>.</li><li>Lonac pokrij <b>poklopcem okrenutim naopako</b> (ručka dolje, iznad zdjelice).</li><li>Na poklopac stavi <b>led</b>.</li><li>Zagrijavaj lagano <b>15 – 20 minuta</b>.</li><li>Kad se ohladi, <b>kušaj</b> vodu iz zdjelice i vodu iz lonca.</li></ol>`,svg:SVG_HOME},
+{t:'quiz',q:'Kakva će biti voda u zdjelici?',o:['Neslana – to je uhvaćena i ohlađena para.','Jako slana.','Neće je biti.'],a:0,hint:'U zdjelicu kaplje para s hladnog poklopca. Je li sol isparila?',ok:'Da! Sol ne isparava – ostaje u loncu, a voda u loncu postaje još slanija.'},
+{t:'write',label:'3.15 – pokus i pribor (napiši i nacrtaj u bilježnicu)',text:'Pribor: lonac, poklopac, staklena zdjelica, led, žlica, štednjak. Tvari: voda, kuhinjska sol. Opažanje: voda u zdjelici nije slana, a voda u loncu je još slanija. Zaključak: prokuhavanjem ne dobivamo destiliranu vodu – trebamo uhvatiti i ohladiti paru.',draw:'Nacrtaj lonac, zdjelicu, poklopac naopako i led, kao na crtežu u prethodnom koraku.'}]},
+{id:'t316',n:'3.16',title:'Koji postupak odjeljivanja?',ic:'🔀',steps:[
+{t:'read',h:`<p>Postupci koje trebaš znati:</p><table class="tbl"><tr><th>Postupak</th><th>Kad ga koristimo?</th></tr><tr><td>🧲 magnet</td><td>jedan sastojak privlači magnet (željezo, čelik)</td></tr><tr><td>🧻 filtracija</td><td>čvrsta tvar se <b>ne otapa</b> u tekućini</td></tr><tr><td>💨 isparavanje</td><td>tvar je <b>otopljena</b> u vodi, a želimo tu tvar</td></tr><tr><td>🌡️ destilacija</td><td>želimo dobiti <b>tekućinu</b> (npr. čistu vodu ili alkohol)</td></tr><tr><td>☁️ sublimacija</td><td>jedna tvar zagrijavanjem odmah postaje plin (jod)</td></tr></table>`},
+{t:'quiz',q:'a) jod i kuhinjska sol',o:['sublimacija','filtracija','magnet','isparavanje'],a:0,hint:'Jod se zagrijavanjem odmah pretvara u ljubičastu paru.',ok:'Točno – sublimacija.'},
+{t:'quiz',q:'b) voda i sumpor',o:['filtracija','magnet','sublimacija','isparavanje'],a:0,hint:'Sumpor se NE otapa u vodi.',ok:'Točno – filtracija (može i dekantiranje).'},
+{t:'quiz',q:'c) kuhinjska sol i voda',o:['isparavanje (ili destilacija)','filtracija','magnet','sublimacija'],a:0,hint:'Sol je otopljena. Kad voda ispari, što ostane?',ok:'Točno – isparavanje. Ako želimo sačuvati i vodu – destilacija.'},
+{t:'quiz',q:'d) voda, alkohol i školska kreda',o:['filtracija, zatim destilacija','samo filtracija','magnet, zatim sublimacija','samo isparavanje'],a:0,hint:'Dva koraka! Kreda se ne otapa. Alkohol vrije prije vode.',ok:'Bravo! Filtracijom odvojimo kredu, a destilacijom alkohol od vode.'},
+{t:'quiz',q:'e) strugotine bakra i čelika',o:['magnet','filtracija','destilacija','sublimacija'],a:0,hint:'Čelik sadrži željezo.',ok:'Točno – magnet privlači čelik, a bakar ne.'},
+{t:'quiz',q:'f) kuhinjska sol, kreda i voda',o:['filtracija, zatim isparavanje','samo magnet','samo sublimacija','samo filtracija'],a:0,hint:'Kreda se ne otapa, a sol se otapa. Dva koraka!',ok:'Bravo! Kreda ostaje na filtar-papiru, a sol ostaje kad voda ispari.'},
+{t:'write',label:'3.16 – napiši u bilježnicu',text:'a) sublimacija   b) filtracija (dekantiranje)   c) isparavanje ili destilacija   d) filtracija, zatim destilacija   e) magnetom   f) filtracija, zatim isparavanje ili destilacija'}]},
+{id:'t317',n:'3.17',title:'Tajanstvene tvari A, B i C',ic:'🕵️',steps:[
+{t:'read',h:`<p>Budi detektiv! 🕵️ U smjesi su tri tvari:</p><ul class="steps"><li><b>A</b> – <mark>hrđa</mark> u dodiru s vlagom i kisikom.</li><li><b>B</b> – čvrsta, <mark>slana</mark>, bijela – glavni sastojak kuhinjske soli.</li><li><b>C</b> – bezbojna tekućina; s bakrovim(II) sulfatom daje <mark>plavu boju</mark>.</li></ul>`},
+{t:'quiz',q:'Tvar A hrđa. Što je to?',o:['željezo','bakar','zlato','staklo'],a:0,hint:'Što hrđa? Stari čavli, ograde, bicikl na kiši…',ok:'Točno – željezo.'},
+{t:'quiz',q:'Tvar B je slana i bijela. Što je to?',o:['natrijev klorid (kuhinjska sol)','šećer','kreda','pijesak'],a:0,hint:'Što stavljamo u juhu da bude slana?',ok:'Točno – natrijev klorid.'},
+{t:'quiz',q:'Tvar C poplavi bakrov(II) sulfat. Što je to?',o:['voda','ulje','alkohol','ocat'],a:0,hint:'Bijeli bakrov(II) sulfat poplavi kad dobije vodu – tako se dokazuje voda.',ok:'Točno – voda.'},
+{t:'quiz',q:'Koja je od tih tvari elementarna tvar (kemijski element)?',o:['željezo','kuhinjska sol','voda'],a:0,hint:'Elementarna tvar ima samo JEDNU vrstu atoma. Sol i voda su građene od više vrsta atoma.',ok:'Točno – željezo. Sol i voda su kemijski spojevi.'},
+{t:'quiz',q:'Kako ćeš odijeliti sve tri tvari?',o:['Prvo magnetom izvadim željezo, zatim isparavanjem odvojim sol od vode.','Samo filtracijom.','Samo sublimacijom.','Prvo isparavanje, zatim sublimacija.'],a:0,hint:'Što privlači magnet? A sol je otopljena u vodi…',ok:'Bravo, detektive! 🕵️'},
+{t:'write',label:'3.17 – napiši u bilježnicu',text:'a) tvar A – željezo, tvar B – natrijev klorid (kuhinjska sol), tvar C – voda.  b) Elementarna tvar je željezo.  c) Magnetom odvojimo željezo. Zatim isparavanjem odvojimo sol od vode (ili destilacijom, ako želimo sačuvati i vodu).'}]},
+{id:'t318',n:'3.18',title:'Čistimo vodu',ic:'💧',steps:[
+{t:'quiz',q:'a) Kako iz vode uklanjamo tvari koje stvaraju kamenac?',o:['destilacijom','filtracijom','magnetom','sublimacijom'],a:0,hint:'Kamenac nastaje od tvari OTOPLJENIH u vodi. Koji postupak daje vodu bez otopljenih tvari?',ok:'Točno – destilacijom.'},
+{t:'quiz',q:'b) Kako iz vode uklanjamo ugljikov dioksid?',o:['zagrijavanjem (prokuhavanjem)','magnetom','filtracijom','dodavanjem soli'],a:0,hint:'Otvori toplu gaziranu vodu – mjehurići brže izlaze. Plinovi se slabije otapaju u toploj vodi.',ok:'Točno – zagrijavanjem plin izlazi iz vode.'},
+{t:'quiz',q:'c) Kako iz vode uklanjamo pijesak?',o:['filtracijom (ili dekantiranjem)','destilacijom','sublimacijom','magnetom'],a:0,hint:'Pijesak se ne otapa i pada na dno.',ok:'Točno – filtracijom ili dekantiranjem (odlijevanjem).'},
+{t:'write',label:'3.18 – napiši u bilježnicu',text:'a) kamenac – destilacijom   b) ugljikov dioksid – zagrijavanjem (prokuhavanjem)   c) pijesak – filtracijom ili dekantiranjem'}]},
+{id:'t319',n:'3.19',title:'Destilirana voda u glačalu',ic:'👕',steps:[
+{t:'quiz',q:'Što ima u vodi iz slavine?',o:['otopljene tvari (minerali, soli)','samo čista voda','pijesak i kamenčići'],a:0,hint:'Sjeti se kamenca u kuhalu za vodu.',ok:'Točno!'},
+{t:'quiz',q:'Što bi se dogodilo u glačalu s vodom iz slavine?',o:['Stvorio bi se kamenac i začepio otvore za paru.','Ništa.','Glačalo bi bolje radilo.'],a:0,hint:'Voda ispari, a otopljene tvari… gdje ostanu?',ok:'Točno – kamenac kvari glačalo.'},
+{t:'write',label:'3.19 – napiši u bilježnicu',text:'Voda iz slavine sadrži otopljene tvari (minerale). Kad voda u glačalu ispari, te tvari ostaju i stvaraju kamenac koji začepi otvore za paru i kvari glačalo, a može ostaviti i mrlje na odjeći. Destilirana voda nema otopljenih tvari pa ne stvara kamenac.'}]},
+{id:'t320',n:'3.20',title:'Može li filtar zadržati sol?',ic:'🧂',steps:[
+{t:'read',h:`<p><b>Filtracija:</b> tekućina prolazi kroz <mark>filtar-papir</mark>, a čvrste tvari koje se <mark>ne otapaju</mark> (npr. pijesak) ostanu na papiru.</p>`},
+{t:'quiz',q:'Kad žličicu soli promiješamo u vodi, je li sol otopljena?',o:['Da – više je ne vidimo.','Ne – vidimo je na dnu.'],a:0,hint:'Promiješaj sol u vodi. Vidiš li zrnca nakon minute?',ok:'Da, sol je otopljena.'},
+{t:'quiz',q:'Možemo li filtriranjem odijeliti otopljenu sol od vode?',o:['Ne.','Da.'],a:0,hint:'Otopljene čestice soli su sitnije od rupica u filtar-papiru.',ok:'Točno – NE možemo.'},
+{t:'write',label:'3.20 – tvrdnja (napiši u bilježnicu)',text:'Ne možemo. Sol je otopljena u vodi, a njezine su čestice tako sitne da s vodom prolaze kroz filtar-papir. Filtracijom odjeljujemo samo tvari koje se ne otapaju u vodi (npr. pijesak).'},
+{t:'read',h:`<p><b>🏠 Pokus</b></p><ol class="steps"><li>U čašu vode stavi <b>žličicu soli</b> i promiješaj.</li><li>U lijevak (ili odrezani vrh plastične boce) stavi <b>filtar za kavu</b>.</li><li>Profiltriraj slanu vodu u <b>drugu čašu</b>.</li><li>Pogledaj filtar – <b>soli nema</b>.</li><li>Kušaj kapljicu filtrata – <b>slan je!</b> Ili ga ulij u tanjurić i ostavi na radijatoru 1 – 2 dana: ostat će bijeli kristali soli.</li></ol>`,svg:SVG_FILT},
+{t:'write',label:'3.20 – pokus i pribor (napiši i nacrtaj u bilježnicu)',text:'Pribor: 2 čaše, žličica, lijevak, filtar-papir (filtar za kavu), tanjurić. Tvari: voda, kuhinjska sol. Opažanje: na filtar-papiru nema soli, a filtrat je slan. Zaključak: otopljena sol prolazi kroz filtar zajedno s vodom, pa je filtriranjem ne možemo odijeliti od vode.',draw:'Nacrtaj lijevak s filtar-papirom iznad čaše, kao na crtežu u prethodnom koraku.'}]},
+{id:'tmu',n:'List',title:'Maseni udio – kolač',ic:'🍰',steps:[
+{t:'read',h:`<p><b>Maseni udio</b> kaže <mark>koliki dio cijele smjese</mark> čini jedan sastojak.</p><p class="big-q" style="text-align:center">w(sastojka) = m(sastojka) : m(smjese)</p><p>Ako rezultat pomnožiš sa <b>100</b>, dobiješ <b>postotak (%)</b>.</p><table class="tbl"><tr><th>Sastojak</th><th>Masa</th></tr><tr><td>brašno</td><td>75 dag</td></tr><tr><td>maslac</td><td>25 dag</td></tr><tr><td>šećer</td><td>15 dag</td></tr><tr><td>kakao</td><td>5 dag</td></tr></table>`},
+{t:'calc',q:'1. korak: masa smjese = 75 + 25 + 15 + 5 = ?',a:120,tol:0,unit:'dag',hint:'Zbroji sve mase. Možeš i na kalkulatoru.',ok:'Točno! m(smjese) = 120 dag.'},
+{t:'calc',q:'w(brašna) = 75 : 120 × 100 = ?',a:62.5,tol:0.1,unit:'%',hint:'Na kalkulatoru: 75 ÷ 120 = 0,625 → × 100 = 62,5',ok:'Točno! w(brašna) = 0,625 = 62,5 %'},
+{t:'calc',q:'w(maslaca) = 25 : 120 × 100 = ?',a:20.83,tol:0.1,unit:'%',hint:'Na kalkulatoru: 25 ÷ 120 = 0,2083… → × 100 ≈ 20,83',ok:'Točno! w(maslaca) ≈ 0,2083 ≈ 20,83 %'},
+{t:'calc',q:'w(šećera) = 15 : 120 × 100 = ?',a:12.5,tol:0.1,unit:'%',hint:'Na kalkulatoru: 15 ÷ 120 = 0,125 → × 100 = 12,5',ok:'Točno! w(šećera) = 0,125 = 12,5 %'},
+{t:'calc',q:'w(kakaa) = 5 : 120 × 100 = ?',a:4.17,tol:0.1,unit:'%',hint:'Na kalkulatoru: 5 ÷ 120 = 0,0416… → × 100 ≈ 4,17',ok:'Točno! w(kakaa) ≈ 0,0417 ≈ 4,17 %'},
+{t:'calc',q:'Zbroji sve udjele: 62,5 + 20,83 + 12,5 + 4,17 = ?',a:100,tol:0.2,unit:'%',hint:'Ako si dobro računao/la, dobit ćeš (približno) 100.',ok:'Bravo! Zbroj svih masenih udjela je 100 % (ili 1).'},
+{t:'read',h:`<p>Ovako izgleda tvoj kolač u postocima:</p>`,svg:pie([{n:'brašno',m:75},{n:'maslac',m:25},{n:'šećer',m:15},{n:'kakao',m:5}])},
+{t:'write',label:'Maseni udio – napiši na list',text:'m(smjese) = 75 dag + 25 dag + 15 dag + 5 dag = 120 dag.  w(brašna) = 75 dag : 120 dag = 0,625 = 62,5 %.  w(maslaca) = 25 dag : 120 dag = 0,2083 = 20,83 %.  w(šećera) = 15 dag : 120 dag = 0,125 = 12,5 %.  w(kakaa) = 5 dag : 120 dag = 0,0417 = 4,17 %.  Zbroj: 100 %.'}]},
+{id:'tdz',n:'DZ',title:'Moj omiljeni kolač',ic:'🧁',steps:[
+{t:'read',h:`<p><b>Domaća zadaća:</b> pronađi recept za svoj omiljeni kolač i izračunaj masene udjele sastojaka.</p><div class="tip">💡 Sve mase moraju biti u <b>istoj mjernoj jedinici</b>. Ako u receptu nisu grami, koristi ove procjene:<br>1 jaje ≈ 60 g · 1 dl mlijeka ≈ 100 g · 1 žlica šećera ≈ 15 g · 1 vrećica praška za pecivo ≈ 12 g · 1 vrećica vanilin-šećera ≈ 10 g</div>`},
+{t:'cake'}]}
+];
+
+/* ============ STANJE ============ */
+const KEY='kemTutor_v1';let S={done:{},stars:0};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.done)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const updStars=()=>$('stars').textContent='⭐ '+S.stars;
+const PRAISE=['Bravo! 🌟','Odlično! 👏','Super si! 💪','Tako je! ✅','Izvrsno! 🎉','Svaka čast! 🙌'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* čitanje naglas (hrvatski glas, ako postoji) */
+let HRV=null;function lv(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();HRV=v.find(x=>/^hr/i.test(x.lang))||v.find(x=>/^(sr|bs|sl)/i.test(x.lang))||null}
+if('speechSynthesis' in window){lv();speechSynthesis.onvoiceschanged=lv}
+function speak(html){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const t=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/ : /g,' podijeljeno s ').replace(/×/g,' puta ');const u=new SpeechSynthesisUtterance(t);u.lang='hr-HR';if(HRV)u.voice=HRV;u.rate=.9;speechSynthesis.speak(u)}
+const spkBtn=h=>('speechSynthesis' in window)?`<button class="btn l s spk" data-say="${encodeURIComponent(h)}" title="Pročitaj mi">🔊</button>`:'';
+function bindSpk(root){root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.say)))}
+
+/* ============ POČETNA ============ */
+function home(){if('speechSynthesis' in window)speechSynthesis.cancel();const n=TASKS.filter(t=>S.done[t.id]).length;
+ app.innerHTML=`<div class="card"><h2>Bok! 👋 Riješimo zadaću iz kemije.</h2><p>Zadaci su podijeljeni na <b>male korake</b>. U svakom koraku radiš samo <b>jednu stvar</b>.</p><ul class="steps"><li>💡 Ne znaš? Klikni pogrešno pa dobiješ <b>trag</b>.</li><li>✏️ Kad vidiš bilježnicu – <b>prepiši</b> odgovor u radnu bilježnicu.</li><li>🧘 Umoran/umorna si? Klikni <b>Pauza</b> gore.</li></ul><p class="muted">Gotovo: <b>${n}</b> od ${TASKS.length} zadataka</p></div>
+ <div class="grid">${TASKS.map((t,i)=>`<button class="task${S.done[t.id]?' done':''}" data-i="${i}"><span class="ic">${S.done[t.id]?'✅':t.ic}</span><span><small>${t.n==='List'?'Radni list':t.n==='DZ'?'Domaća zadaća':'Zadatak '+t.n}</small><b>${t.title}</b><small>${t.steps.length} koraka</small></span></button>`).join('')}</div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>run(+b.dataset.i));window.scrollTo(0,0)}
+
+/* ============ KORACI ============ */
+function run(ti,si=0){const T=TASKS[ti],st=T.steps[si];if('speechSynthesis' in window)speechSynthesis.cancel();
+ const dots=T.steps.map((_,k)=>`<span class="${k<si?'d':k===si?'c':''}"></span>`).join('');
+ app.innerHTML=`<button class="btn l s" id="bk">← Svi zadaci</button><div class="card" style="margin-top:10px"><div class="muted">${T.ic} ${T.n==='List'||T.n==='DZ'?'':'Zadatak '+T.n+' · '}${T.title}</div><div class="stepdots">${dots}</div><div class="muted" style="margin-top:-8px">Korak ${si+1} od ${T.steps.length}</div><div id="body" style="margin-top:12px"></div>
+ <div class="nav"><button class="btn l" id="prev" ${si===0?'style="visibility:hidden"':''}>◂ Natrag</button><button class="btn" id="next" disabled>Dalje ▸</button></div></div>`;
+ $('bk').onclick=home;$('prev').onclick=()=>run(ti,si-1);
+ const next=$('next'),body=$('body');const unlock=()=>{next.disabled=false;next.focus({preventScroll:true})};
+ next.onclick=()=>{if(si<T.steps.length-1)run(ti,si+1);else finish(ti)};
+ if(st.t==='read'){body.innerHTML=spkBtn(st.h)+st.h+(st.svg?`<div class="svgbox">${st.svg}</div>`:'');unlock()}
+ else if(st.t==='quiz'){const order=st.o.map((o,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  body.innerHTML=spkBtn(st.q)+`<div class="big-q">${st.q}</div>${st.svg?`<div class="svgbox">${st.svg}</div>`:''}<div class="opts">${order.map(i=>`<button class="opt" data-o="${i}">${st.o[i]}</button>`).join('')}</div><div id="m"></div>`;
+  let wrong=0,done=false;body.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.o;
+   if(i===st.a){done=true;b.classList.add('good');if(wrong===0){S.stars++;save();updStars()}$('m').innerHTML=`<div class="msg ok">✅ <b>${pick(PRAISE)}</b> ${st.ok||''}${wrong===0?' <b>+1 ⭐</b>':''}</div>`;unlock()}
+   else{wrong++;b.classList.add('bad');b.disabled=true;$('m').innerHTML=`<div class="msg hint">💡 <b>Nije još – pokušaj ponovno!</b><br>Trag: ${st.hint}</div>`}})}
+ else if(st.t==='write'){const html=`<div class="notebook">${st.text}</div>`;
+  body.innerHTML=spkBtn(st.text)+`<div class="big-q">✏️ ${st.label}</div><p class="muted">Možeš prepisati ili napisati svojim riječima. Piši polako, rečenicu po rečenicu.</p>${html}${st.draw?`<div class="tip">🖍️ ${st.draw}</div>`:''}<label class="check"><input type="checkbox" id="cb"> Napisao/la sam u bilježnicu</label>`;
+  $('cb').onchange=e=>{if(e.target.checked)unlock();else next.disabled=true}}
+ else if(st.t==='calc'){body.innerHTML=spkBtn(st.q)+`<div class="big-q">🧮 ${st.q}</div><div class="calc"><input id="ci" inputmode="decimal" autocomplete="off"> <b>${st.unit}</b> <button class="btn" id="cc">Provjeri</button></div><div id="m"></div>`;
+  let wrong=0;const ci=$('ci');ci.focus();const chk=()=>{const v=parseFloat(ci.value.replace(',','.').replace(/\s/g,''));if(isNaN(v)){$('m').innerHTML='<div class="msg hint">Upiši broj. 🙂</div>';return}
+   if(Math.abs(v-st.a)<=st.tol+1e-9){if(wrong===0){S.stars++;save();updStars()}ci.disabled=true;$('cc').disabled=true;$('m').innerHTML=`<div class="msg ok">✅ <b>${pick(PRAISE)}</b> ${st.ok}${wrong===0?' <b>+1 ⭐</b>':''}</div>`;unlock()}
+   else{wrong++;$('m').innerHTML=`<div class="msg hint">💡 <b>Nije još.</b> ${st.hint}${wrong>=3?`<br>Rješenje je <b>${String(st.a).replace('.',',')} ${st.unit}</b> – upiši ga.`:''}</div>`}};
+  $('cc').onclick=chk;ci.onkeydown=e=>{if(e.key==='Enter')chk()}}
+ else if(st.t==='cake'){cake(body);unlock()}
+ bindSpk(body);window.scrollTo(0,0)}
+
+function finish(ti){const T=TASKS[ti];S.done[T.id]=true;save();
+ const nx=TASKS.findIndex((t,i)=>i>ti&&!S.done[t.id]);const all=TASKS.every(t=>S.done[t.id]);
+ app.innerHTML=`<div class="card done-screen"><div class="bigstar">${all?'🏆':'⭐'}</div><h2>${T.n==='List'||T.n==='DZ'?T.title:'Zadatak '+T.n}: gotovo!</h2><p>${all?'Riješio/la si <b>cijelu zadaću</b>! Ponosan sam na tebe! 🎉':'Odličan posao! Zaslužio/la si kratki odmor.'}</p>
+ <div class="nav" style="justify-content:center;flex-wrap:wrap"><button class="btn y" id="br">🧘 Pauza 2 min</button>${nx>=0?`<button class="btn" id="nx">Sljedeći: ${TASKS[nx].title} ▸</button>`:''}<button class="btn l" id="hm">Svi zadaci</button></div></div>`;
+ $('br').onclick=()=>pause(120);$('hm').onclick=home;if($('nx'))$('nx').onclick=()=>run(nx);window.scrollTo(0,0)}
+
+/* ============ KALKULATOR ZA DZ ============ */
+function cake(body){let rows=[{n:'',m:'',u:'g'},{n:'',m:'',u:'g'},{n:'',m:'',u:'g'}];
+ const F={g:1,dag:10,kg:1000};
+ function draw(){body.innerHTML=`<div class="big-q">🧁 Upiši sastojke svog kolača</div><table class="cake" style="width:100%"><tr><th style="text-align:left">Sastojak</th><th style="width:110px">Masa</th><th style="width:95px">Jedinica</th><th style="width:40px"></th></tr>
+ ${rows.map((r,i)=>`<tr><td><input data-k="n" data-i="${i}" value="${r.n.replace(/"/g,'&quot;')}" placeholder="npr. brašno"></td><td><input data-k="m" data-i="${i}" value="${r.m}" inputmode="decimal" placeholder="0"></td><td><select data-k="u" data-i="${i}">${['g','dag','kg'].map(u=>`<option ${r.u===u?'selected':''}>${u}</option>`).join('')}</select></td><td><button class="btn l s" data-del="${i}" title="Obriši">✕</button></td></tr>`).join('')}</table>
+ <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn l s" id="add">+ Sastojak</button><button class="btn l s" id="ex">Primjer recepta</button><button class="btn s" id="go">Izračunaj ▸</button></div><div id="res"></div>`;
+ body.querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{rows[+el.dataset.i][el.dataset.k]=el.value});
+ body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.del,1);if(!rows.length)rows.push({n:'',m:'',u:'g'});draw()});
+ $('add').onclick=()=>{rows.push({n:'',m:'',u:'g'});draw()};
+ $('ex').onclick=()=>{rows=[{n:'brašno',m:'300',u:'g'},{n:'šećer',m:'200',u:'g'},{n:'jaja (4 kom)',m:'240',u:'g'},{n:'mlijeko (2 dl)',m:'200',u:'g'},{n:'ulje',m:'100',u:'g'},{n:'prašak za pecivo',m:'12',u:'g'}];draw()};
+ $('go').onclick=calc}
+ function calc(){const it=rows.map(r=>({n:r.n.trim()||'sastojak',g:parseFloat(String(r.m).replace(',','.'))*F[r.u]})).filter(r=>r.g>0);
+  if(it.length<2){$('res').innerHTML='<div class="msg hint">Upiši barem dva sastojka s masom. 🙂</div>';return}
+  const tot=it.reduce((s,r)=>s+r.g,0),fm=x=>(+x.toFixed(4)).toString().replace('.',','),fp=x=>x.toFixed(2).replace('.',',');
+  $('res').innerHTML=`<div class="msg ok"><b>1. korak – masa smjese:</b><br>${it.map(r=>fm(r.g)+' g').join(' + ')} = <b>${fm(tot)} g</b></div>
+  <div class="notebook">${it.map(r=>`w(${r.n}) = ${fm(r.g)} g : ${fm(tot)} g = ${fm(r.g/tot)} = <b>${fp(r.g/tot*100)} %</b>`).join('<br>')}<br>Zbroj: ${fp(it.reduce((s,r)=>s+r.g/tot*100,0))} %</div>
+  <div class="svgbox">${pie(it.map(r=>({n:r.n,m:r.g})))}</div><div class="tip">✏️ Prepiši izračun u bilježnicu. Provjeri barem jedan udio sam/a na kalkulatoru!</div>`}
+ draw()}
+
+/* ============ PAUZA I FOKUS ============ */
+function pause(sec){if('speechSynthesis' in window)speechSynthesis.cancel();const o=document.createElement('div');o.className='overlay';let s=sec;
+ const ideas=['Ustani i protegni ruke prema stropu. 🙆','Popij čašu vode. 💧','Napravi 10 skokova. 🦘','Duboko udahni 5 puta. 🌬️','Pogledaj kroz prozor nešto daleko. 🌳'];
+ o.innerHTML=`<div class="obox"><h2>🧘 Pauza</h2><p>${pick(ideas)}</p><div class="clock" id="clk"></div><p class="muted">Kad sat dođe do nule, vraćamo se zadaći.</p><button class="btn" id="end">Spreman/na sam ▸</button></div>`;
+ document.body.appendChild(o);const clk=o.querySelector('#clk');const tick=()=>{clk.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};tick();
+ const iv=setInterval(()=>{s--;tick();if(s<=0){clearInterval(iv);clk.textContent='✅ Gotovo!'}},1000);
+ o.querySelector('#end').onclick=()=>{clearInterval(iv);o.remove()}}
+let fIv=null;
+function focusTimer(){const bar=document.querySelector('#focusbar>div'),btn=$('focus');if(fIv){clearInterval(fIv);fIv=null;bar.style.width='0';btn.textContent='⏱️ Fokus 10 min';return}
+ const total=600;let s=total;btn.textContent='⏹ 10:00';bar.style.width='0';
+ fIv=setInterval(()=>{s--;bar.style.width=((total-s)/total*100)+'%';btn.textContent='⏹ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(s<=0){clearInterval(fIv);fIv=null;btn.textContent='⏱️ Fokus 10 min';bar.style.width='0';pause(120)}},1000)}
+
+$('home').onclick=home;$('pause').onclick=()=>pause(120);$('focus').onclick=focusTimer;
+$('font').onclick=()=>{document.body.classList.toggle('big');try{localStorage.setItem(KEY+'_big',document.body.classList.contains('big')?'1':'')}catch(e){}};
+try{if(localStorage.getItem(KEY+'_big'))document.body.classList.add('big')}catch(e){}
+updStars();home();
+</script>
+</body>
+</html>
