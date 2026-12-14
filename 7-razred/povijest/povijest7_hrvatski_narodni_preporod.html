@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Povijest 7 – Hrvatski narodni preporod</title>
+<style>
+:root{--ink:#1f2937;--muted:#64748b;--bg:#f6f3ee;--line:#e5e1d8;--red:#b91c1c;--red-bg:#fde8e8;--blue:#1d4ed8;--blue-bg:#e6eeff;--green:#15803d;--green-bg:#e3f6e9;--gold:#a16207;--gold-bg:#fff6d6;--purple:#6d28d9;--purple-bg:#f1eaff;--teal:#0f766e;--teal-bg:#dff5f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:19px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:#7f1d1d;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;flex:1;min-width:200px}
+.btn{font:inherit;font-weight:700;border:2px solid transparent;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--blue);color:#fff}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.4;cursor:default}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.green{background:var(--green)} .btn.red{background:var(--red)} .btn.gold{background:#ca8a04}
+.btn.small{padding:6px 12px;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+section[hidden]{display:none}
+h2{font-size:28px;margin:6px 0 4px} h3{font-size:21px;margin:0 0 8px}
+.goal{color:var(--muted);margin:0 0 16px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.box{border-radius:16px;padding:16px 18px;margin:16px 0}
+.life{background:var(--gold-bg)} .rule{background:var(--blue-bg);border-left:6px solid var(--blue)}
+.tip{background:var(--green-bg);border-left:6px solid var(--green)} .warn{background:var(--red-bg);border-left:6px solid var(--red)}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative}
+.tile:hover{border-color:var(--red)}
+.tile .ico{font-size:32px;display:block}
+.tile b{display:block;font-size:19px}
+.tile small{color:var(--muted);font-size:15px}
+.tile.done::after{content:"✓";position:absolute;top:10px;right:12px;background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:800}
+.tile.map{background:var(--purple-bg);border-color:#d8c8ff}
+.group-title{margin:24px 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+ul.list,ol.list{padding-left:26px;margin:8px 0} .list li{margin:5px 0}
+.kw{background:var(--gold-bg);border-radius:6px;padding:0 5px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.idea{border-radius:14px;padding:14px;border:2px solid var(--line);background:#fff}
+.idea h4{margin:0 0 6px;font-size:19px}
+.person{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.person .av{font-size:30px;width:44px;text-align:center}
+.timeline{position:relative;margin:10px 0 0 10px;padding-left:22px;border-left:4px solid #fca5a5}
+.timeline div{position:relative;margin:0 0 12px}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red)}
+.timeline b{color:var(--red);display:inline-block;min-width:62px}
+/* pitanja */
+.q{border:2px dashed var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#fff}
+.q.ok{border-style:solid;border-color:var(--green);background:#f3fbf5}
+.q.no{border-style:solid;border-color:#f59e0b;background:#fffaf0}
+.q .qt{font-weight:700;margin:0 0 10px}
+.q .qt .n{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:#7f1d1d;color:#fff;font-size:16px;margin-right:6px}
+input.inp,select.inp{font:inherit;font-size:18px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+input.inp:focus{outline:none;border-color:var(--blue)}
+input.inp.good{border-color:var(--green);background:#f0fdf4} input.inp.bad{border-color:#f59e0b;background:#fffbeb}
+.blank{width:170px} .blank.s{width:90px} .blank.l{width:100%;max-width:520px}
+table.t{border-collapse:collapse;width:100%;font-size:17px} .t td,.t th{border:2px solid var(--line);padding:6px 8px;text-align:left} .t th{background:#f8f5ef}
+.ans{background:var(--green-bg);border-radius:10px;padding:8px 12px;margin-top:10px}
+.fb{font-weight:800;margin-top:8px}
+.tf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.tf button{min-width:50px}
+.tf button.sel{background:var(--ink);color:#fff}
+.progress{height:12px;background:#e5e1d8;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.progress>div{height:100%;background:var(--red);transition:width .3s}
+.chip{display:inline-block;background:var(--purple-bg);color:var(--purple);border-radius:999px;padding:4px 12px;font-weight:800;margin:3px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.opt.right{background:var(--green-bg);border-color:var(--green)} .opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+/* umna mapa */
+#mapWrap svg{width:100%;height:auto;display:block;background:#fffdf8;border-radius:16px}
+.node rect{transition:all .6s}
+.node text{font-family:"Segoe UI",Arial,sans-serif}
+.locked rect{fill:#e7e5e4!important;stroke:#d6d3d1!important}
+.locked text{fill:#a8a29e!important}
+.mapstat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mapstat span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:16px}
+.mapstat span.on{border-color:var(--purple);color:var(--purple);background:var(--purple-bg)}
+.pop{position:fixed;left:50%;top:16%;transform:translate(-50%,-20px) scale(.85);opacity:0;background:linear-gradient(135deg,#6d28d9,#a855f7);color:#fff;border-radius:18px;padding:14px 22px;z-index:99;font-weight:900;text-align:center;transition:.35s;pointer-events:none;box-shadow:0 12px 30px #3b076455}
+.pop.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#pause{position:fixed;inset:0;background:rgba(15,23,42,.9);color:#fff;display:none;place-items:center;z-index:50;text-align:center}
+#pause.open{display:grid}
+.breath{width:150px;height:150px;border-radius:50%;background:#fca5a5;margin:24px auto;transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.45)}
+.card,.box,.idea{position:relative}
+.spk{float:right;margin:0 0 6px 10px;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;line-height:1;padding:0}
+.spk:hover{border-color:var(--blue)} .spk.on{background:var(--blue);border-color:var(--blue)}
+.qt .spk{float:none;width:36px;height:36px;font-size:17px;margin:0 0 0 8px;vertical-align:middle}
+.spkbar{margin:0 0 6px}
+.reading{outline:4px solid #93c5fd;outline-offset:3px;border-radius:16px}
+#spkStop{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media print{header,.nav,.btn,.spk,.spkbar,#spkStop{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📜 Povijest 7 – Hrvatski narodni preporod</h1>
+  <button class="btn light small" onclick="go('home')">🏠 Početna</button>
+  <button class="btn light small" onclick="go('mapa')">🧠 Umna mapa</button>
+  <button class="btn light small" onclick="openPause()">🌿 Pauza</button>
+</header>
+
+<main>
+<!-- ================= POČETNA ================= -->
+<section id="home">
+  <h2>2. pisana provjera 📝</h2>
+  <p class="goal">Udžbenik str. 56. – 71.: Ideologije 19. st. · Nacionalna svijest · Hrvatski narodni preporod · HNP u Dalmaciji i Istri</p>
+
+  <div class="box tip">
+    <b>🎁 Nagrada: umna mapa!</b> Svaka završena lekcija otključa jednu granu umne mape. Kad riješiš ponavljanje, mapa zasja u punim bojama – i to je tvoj šalabahter za učenje prije testa.
+    <div class="mapstat" id="homeStat"></div>
+  </div>
+
+  <div class="group-title">1. Lekcije (redom)</div>
+  <div class="tiles">
+    <button class="tile" data-go="l1"><span class="ico">⚖️</span><b>Ideologije 19. st.</b><small>liberalizam, konzervativizam…</small></button>
+    <button class="tile" data-go="l2"><span class="ico">🏳️</span><b>Nacionalna svijest</b><small>što je nacija</small></button>
+    <button class="tile" data-go="l3"><span class="ico">📰</span><b>Hrvatski narodni preporod</b><small>Gaj, ilirci, 1847.</small></button>
+    <button class="tile" data-go="l4"><span class="ico">⛵</span><b>HNP u Dalmaciji i Istri</b><small>Zora dalmatinska, Naša sloga</small></button>
+  </div>
+  <div class="group-title">2. Vježba</div>
+  <div class="tiles">
+    <button class="tile" data-go="dates"><span class="ico">📅</span><b>Godine i osobe</b><small>vremenska crta, tko je tko</small></button>
+    <button class="tile" data-go="rep" onclick="startRep()"><span class="ico">✍️</span><b>Ponavljanje</b><small>27 pitanja s listića</small></button>
+    <button class="tile map" data-go="mapa"><span class="ico">🧠</span><b>Umna mapa</b><small id="mapTileTxt">nagrada</small></button>
+  </div>
+</section>
+
+<!-- ================= L1 IDEOLOGIJE ================= -->
+<section id="l1" class="lesson" hidden>
+  <h2>⚖️ Ideologije 19. stoljeća</h2>
+  <p class="goal">Ideologija = skup ideja o tome kako bi trebalo urediti državu i društvo.</p>
+  <div class="box life"><b>🏫 Kao u razredu:</b> netko želi da sve ostane <i>kako je bilo</i>, netko želi <i>više slobode</i>, netko želi da <i>svi budu jednaki</i>, a netko kaže <i>„mi smo jedan razred i držimo se zajedno”</i>. To su, u malom, četiri ideologije 19. stoljeća.</div>
+  <div class="grid2">
+    <div class="idea" style="border-color:#93c5fd"><h4>🗽 Liberalizam</h4>sloboda pojedinca, <span class="kw">ustav</span> i parlament, jednakost pred zakonom, slobodno tržište. Zastupa <b>građanstvo</b>.</div>
+    <div class="idea" style="border-color:#d6d3d1"><h4>👑 Konzervativizam</h4>čuvati <span class="kw">stari poredak</span>: vladar, plemstvo, Crkva i tradicija. Promjene samo polako.</div>
+    <div class="idea" style="border-color:#fca5a5"><h4>⚒️ Socijalizam</h4>zaštita <span class="kw">radnika</span>, društvena jednakost, borba protiv bogatih vlasnika. (Karl Marx)</div>
+    <div class="idea" style="border-color:#fcd34d"><h4>🏳️ Nacionalizam</h4>nacija je najvažnija zajednica; svaka nacija ima pravo na <span class="kw">svoj jezik i svoju državu</span>.</div>
+  </div>
+  <div class="box rule"><b>📌 Zapamti:</b> ideologije nastaju nakon Francuske revolucije i Napoleona. U Hrvatskoj je najvažniji bio <b>nacionalni pokret</b> – hrvatski narodni preporod.</div>
+  <div class="card"><h3>✏️ Provjeri se</h3><div id="l1q"></div></div>
+  <div class="nav"></div>
+</section>
+
+<!-- ================= L2 NACIONALNA SVIJEST ================= -->
+<section id="l2" class="lesson" hidden>
+  <h2>🏳️ Nacionalna svijest</h2>
+  <p class="goal">Nacionalna svijest = osjećaj da pripadaš svom narodu (naciji).</p>
+  <div class="box life"><b>⚽ Kao na utakmici reprezentacije:</b> ljudi iz Zagreba, Splita i Osijeka navijaju zajedno jer osjećaju da su <b>jedan narod</b>. Taj osjećaj zajedništva je nacionalna svijest. U 19. st. ljudi su se tek počeli tako osjećati – prije su se osjećali kao „Zagorci”, „Dalmatinci”, „Slavonci”.</div>
+  <div class="card"><h3>Što povezuje naciju?</h3>
+    <div><span class="chip">🗣️ zajednički jezik</span><span class="chip">📚 kultura i običaji</span><span class="chip">🏰 zajednička povijest</span><span class="chip">🗺️ teritorij</span><span class="chip">🤝 osjećaj pripadnosti</span></div>
+  </div>
+  <div class="box warn"><h3>⚠️ Zašto je Hrvatima to bilo važno?</h3>
+    <ul class="list">
+      <li>Hrvatske zemlje bile su <b>razjedinjene</b> (Banska Hrvatska i Slavonija, Dalmacija, Istra, Vojna krajina).</li>
+      <li>Službeni jezik bio je <span class="kw">latinski</span>, a plemstvo je govorilo njemački ili mađarski.</li>
+      <li>Ugarska je provodila <span class="kw">mađarizaciju</span> – htjela je nametnuti mađarski jezik.</li>
+    </ul>
+    Zato se javlja <b>nacionalni pokret</b>: buđenje svijesti o hrvatskom jeziku i narodu.
+  </div>
+  <div class="box rule"><b>📌 Romantizam</b> (umjetnički pravac) je pomogao: pjesnici i skupljači narodnih pjesama veličali su jezik, povijest i narodnu tradiciju.</div>
+  <div class="card"><h3>✏️ Provjeri se</h3><div id="l2q"></div></div>
+  <div class="nav"></div>
+</section>
+
+<!-- ================= L3 HNP ================= -->
+<section id="l3" class="lesson" hidden>
+  <h2>📰 Hrvatski narodni preporod (ilirski pokret)</h2>
+  <p class="goal">Pokret za hrvatski jezik, kulturu i ujedinjenje hrvatskih zemalja · <b>1835. – 1848.</b></p>
+  <div class="box life"><b>📱 Kao danas društvene mreže:</b> Gaj je pokrenuo <b>novine</b> – to je tada bio najbrži način da se ideja proširi među ljudima. Kroz novine se širila ljubav prema hrvatskom jeziku.</div>
+
+  <div class="card"><h3>1️⃣ Početak – prve knjige i novine</h3>
+    <ul class="list">
+      <li><b>1830.</b> Ljudevit Gaj: <span class="kw">Kratka osnova hrvatsko-slavenskoga pravopisanja</span> → novi pravopis, slova č, ž, š… = <b>gajica</b>.</li>
+      <li><b>1832.</b> grof Janko Drašković: <span class="kw">Disertacija</span> (Disertatia) → <b>politički program</b> preporoda.</li>
+      <li><b>1835.</b> Gaj pokreće <span class="kw">Novine horvatzke</span> i prilog Danicu – <b>početak preporoda</b>.</li>
+    </ul>
+    <table class="t"><tr><th>Godina</th><th>Naziv novina</th><th>Narječje</th></tr>
+      <tr><td>1835.</td><td>Novine horvatzke (+ Danicza)</td><td>kajkavsko</td></tr>
+      <tr><td>1836.</td><td>Ilirske narodne novine (+ Danica ilirska)</td><td>štokavsko</td></tr>
+      <tr><td>1843.</td><td>Narodne novine (+ Danica horvatska, slavonska i dalmatinska)</td><td>štokavsko</td></tr></table>
+    <p class="muted" style="font-size:16px">Zašto štokavsko? Njime govori najviše ljudi pa ono može ujediniti sve.</p>
+  </div>
+
+  <div class="card"><h3>2️⃣ Ciljevi preporoda</h3>
+    <ol class="list">
+      <li><b>hrvatski jezik</b> kao službeni umjesto latinskog</li>
+      <li><b>ujedinjenje hrvatskih zemalja</b> (Hrvatska, Slavonija, Dalmacija, Rijeka, Vojna krajina)</li>
+      <li><b>jedinstveni književni jezik</b> i pravopis</li>
+      <li>razvoj <b>kulture i prosvjete</b> + obrana od mađarizacije</li>
+    </ol>
+  </div>
+
+  <div class="box rule"><h3>🏛️ Zašto „ilirski”?</h3>Preporoditelji su vjerovali da Južni Slaveni potječu od starih <b>Ilira</b>. Ilirsko ime bilo je <b>zajedničko</b> za sve Južne Slavene, pa se njime nikoga nije isključivalo (umjesto „Zagorci”, „Dalmatinci”…). Zato se preporod zove i <span class="kw">ilirski pokret</span>.</div>
+
+  <div class="card"><h3>3️⃣ Stranke i sukobi</h3>
+    <div class="grid2">
+      <div class="idea" style="border-color:#86efac"><h4>🛡️ Ilirska (Narodna) stranka – 1841.</h4>pristaše = <b>ilirci</b> (narodnjaci). Za hrvatski jezik i samostalnost.</div>
+      <div class="idea" style="border-color:#fca5a5"><h4>🤝 Hrvatsko-ugarska stranka – 1841.</h4>pristaše = <b>mađaroni</b>. Za <b>čvršću vezu s Ugarskom</b>.</div>
+    </div>
+    <ul class="list">
+      <li><b>1843.</b> car <b>zabranjuje ilirsko ime</b> → stranka se zove <b>Narodna stranka</b>, novine Narodne novine.</li>
+      <li><b>1843.</b> Ivan Kukuljević Sakcinski drži <b>prvi govor na hrvatskom</b> u Hrvatskom saboru.</li>
+      <li><b>29. 7. 1845.</b> <span class="kw">Srpanjske žrtve</span> – na Markovu trgu vojska puca na narod nakon izbora; 13 mrtvih.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>4️⃣ Kultura preporoda</h3>
+    <ul class="list">
+      <li><b>1835.</b> Antun Mihanović: <i>Horvatska domovina</i> → danas <b>hrvatska himna</b> (Lijepa naša).</li>
+      <li><b>1842.</b> <span class="kw">Matica ilirska</span> – izdaje <b>knjige</b> i časopise na <b>hrvatskom</b> jeziku (danas Matica hrvatska).</li>
+      <li><b>1846.</b> Vatroslav Lisinski: <i>Ljubav i zloba</i> – <b>prva hrvatska opera</b>.</li>
+      <li>Ivan Kukuljević Sakcinski: drama <i>Juran i Sofija</i>.</li>
+      <li>preporoditeljice: <b>Dragojla Jarnević</b> (Karlovac, <i>Dnevnik</i>) i <b>Ana Vidović</b>.</li>
+    </ul>
+  </div>
+
+  <div class="box tip"><h3>🏆 Najveći uspjeh – 1847.</h3>Hrvatski sabor <b>23. 10. 1847.</b> proglašava <span class="kw">hrvatski jezik službenim</span> umjesto latinskog. To je bio i <b>posljednji staleški sabor</b>.</div>
+  <div class="card"><h3>✏️ Provjeri se</h3><div id="l3q"></div></div>
+  <div class="nav"></div>
+</section>
+
+<!-- ================= L4 DALMACIJA I ISTRA ================= -->
+<section id="l4" class="lesson" hidden>
+  <h2>⛵ Preporod u Dalmaciji i Istri</h2>
+  <p class="goal">Dalmacija i Istra bile su pod austrijskom vlašću, a talijanski jezik bio je jezik vlasti i škola.</p>
+  <div class="box life"><b>🏙️ Zamisli:</b> u tvom gradu u školi i u općini svi moraju govoriti talijanski, iako kod kuće govore hrvatski. Preporoditelji u Dalmaciji i Istri borili su se da hrvatski uđe u škole i urede.</div>
+  <div class="grid2">
+    <div class="card" style="margin:0"><h3>🌊 Dalmacija</h3>
+      <ul class="list">
+        <li><b>1844.</b> Ante Kuzmanić u Zadru pokreće <span class="kw">Zoru dalmatinsku</span> – prve novine na hrvatskom u Dalmaciji.</li>
+        <li><b>narodnjaci</b> (Narodna stranka): za hrvatski jezik i <b>sjedinjenje s Hrvatskom</b>. Vođe: <b>Mihovil Pavlinović</b>, Miho Klaić.</li>
+        <li><b>autonomaši</b>: za talijanski jezik i odvojenu Dalmaciju.</li>
+        <li><b>1870.</b> narodnjaci dobivaju većinu u Dalmatinskom saboru; <b>1882.</b> pobjeda u Splitu.</li>
+        <li><b>Petar Preradović</b> – pjesnik iz Dalmacije, pjesma <i>Zora puca</i>.</li>
+        <li><b>1909.</b> hrvatski jezik postaje službeni u <b>cijeloj Dalmaciji</b>.</li>
+      </ul></div>
+    <div class="card" style="margin:0"><h3>⛰️ Istra</h3>
+      <ul class="list">
+        <li>Istra je dugo bila pod talijanskim utjecajem; Hrvati su većinom bili seljaci.</li>
+        <li>biskup <b>Juraj Dobrila</b> – „otac Istre”, pomagao siromašnima i školovanje.</li>
+        <li><b>1870.</b> pokrenut list <span class="kw">Naša sloga</span> (Trst) – prve hrvatske novine za Istru.</li>
+        <li>čitaonice (npr. Kastav 1866.) i škole na hrvatskom.</li>
+        <li>kasnije vođe: Matko Laginja, Vjekoslav Spinčić.</li>
+      </ul></div>
+  </div>
+  <div class="box rule"><b>📌 Zapamti par:</b> Dalmacija → <b>Zora dalmatinska</b> (Kuzmanić) · Istra → <b>Naša sloga</b> (Dobrila).</div>
+  <div class="card"><h3>✏️ Provjeri se</h3><div id="l4q"></div></div>
+  <div class="nav"></div>
+</section>
+
+<!-- ================= GODINE I OSOBE ================= -->
+<section id="dates" hidden>
+  <h2>📅 Godine i osobe</h2>
+  <div class="card"><h3>Vremenska crta</h3>
+    <div class="timeline">
+      <div><b>1830.</b> Gaj: <i>Kratka osnova</i> (pravopis, gajica)</div>
+      <div><b>1832.</b> Drašković: <i>Disertacija</i> (politički program)</div>
+      <div><b>1835.</b> <i>Novine horvatzke</i> → <b>početak preporoda</b> · Mihanović: <i>Horvatska domovina</i></div>
+      <div><b>1836.</b> <i>Ilirske narodne novine</i> (štokavski)</div>
+      <div><b>1841.</b> prve stranke: Ilirska (Narodna) i Hrvatsko-ugarska</div>
+      <div><b>1842.</b> Matica ilirska</div>
+      <div><b>1843.</b> zabrana ilirskog imena · prvi govor na hrvatskom u Saboru (Kukuljević)</div>
+      <div><b>1844.</b> <i>Zora dalmatinska</i> (Zadar)</div>
+      <div><b>1845.</b> Srpanjske žrtve</div>
+      <div><b>1846.</b> prva hrvatska opera <i>Ljubav i zloba</i></div>
+      <div><b>1847.</b> <b>hrvatski jezik službeni</b> (posljednji staleški sabor)</div>
+      <div><b>1848.</b> kraj preporoda</div>
+      <div><b>1870.</b> <i>Naša sloga</i> (Istra)</div>
+      <div><b>1909.</b> hrvatski službeni u cijeloj Dalmaciji</div>
+    </div>
+    <div class="box tip" style="margin-bottom:0">🧠 <b>Trik:</b> 30 – 32 – 35 (pravopis → program → novine), pa 43 – 45 – 47 (govor → žrtve → jezik). Neparni brojevi u nizu!</div>
+  </div>
+  <div class="card"><h3>Tko je tko</h3><div id="people"></div></div>
+  <div class="nav"><button class="btn light" onclick="go('home')">← Početna</button><button class="btn green" onclick="markDone('dates');go('rep');startRep()">Gotovo ✓ Na ponavljanje →</button></div>
+</section>
+
+<!-- ================= PONAVLJANJE ================= -->
+<section id="rep" hidden>
+  <h2>✍️ Ponavljanje – pitanja s listića</h2>
+  <p class="muted" style="margin:0" id="repInfo"></p>
+  <div class="progress"><div id="repBar"></div></div>
+  <div id="repBox"></div>
+  <div class="nav">
+    <button class="btn light" id="repPrev">← Natrag</button>
+    <button class="btn" id="repNext">Dalje →</button>
+  </div>
+</section>
+
+<!-- ================= UMNA MAPA ================= -->
+<section id="mapa" hidden>
+  <h2>🧠 Umna mapa – tvoja nagrada</h2>
+  <p class="goal" id="mapMsg"></p>
+  <div class="mapstat" id="mapStat"></div>
+  <div id="mapWrap"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn light" onclick="window.print()">🖨️ Ispiši mapu</button>
+    <button class="btn light" onclick="go('home')">← Početna</button>
+  </div>
+  <div class="box tip"><b>Kako učiti s mapom:</b> pokrij jednu granu rukom i pokušaj reći sve što na njoj piše. Zatim provjeri. Tako prođi sve 4 grane – to je 5 minuta prije testa!</div>
+</section>
+</main>
+
+<div class="pop" id="pop"></div>
+<button class="btn red" id="spkStop" hidden onclick="stopRead()">⏹ Zaustavi čitanje</button>
+<div id="pause" role="dialog" aria-label="Pauza">
+  <div><h2 style="margin:0">🌿 Mini pauza</h2><div class="breath" id="breath"></div>
+  <p style="font-size:26px;font-weight:800" id="breathTxt">Udahni…</p><p id="pauseLeft" style="opacity:.8">60 s</p>
+  <button class="btn light" onclick="closePause()">Gotovo, nastavljam</button></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const LESSONS = ['l1', 'l2', 'l3', 'l4'];
+const LNAMES = {l1:'Ideologije', l2:'Nacionalna svijest', l3:'Hrvatski narodni preporod', l4:'Dalmacija i Istra'};
+
+function go(id){ $$('main > section').forEach(s => s.hidden = s.id !== id); if(id === 'mapa') drawMap(); window.scrollTo(0, 0); }
+$$('.tile[data-go]').forEach(t => t.addEventListener('click', () => go(t.dataset.go)));
+function pop(html){ const p = $('#pop'); p.innerHTML = html; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 2200); }
+function markDone(id){
+  const d = store.get('hnpDone', []);
+  if(!d.includes(id)){ d.push(id); store.set('hnpDone', d); if(LESSONS.includes(id)) pop(`🧠 Nova grana umne mape!<br><small>${LNAMES[id]}</small>`); }
+  refresh();
+}
+function refresh(){
+  const d = store.get('hnpDone', []);
+  $$('.tile[data-go]').forEach(t => t.classList.toggle('done', d.includes(t.dataset.go)));
+  const n = LESSONS.filter(l => d.includes(l)).length, rep = store.get('hnpRepBest', 0);
+  const stat = LESSONS.map(l => `<span class="${d.includes(l) ? 'on' : ''}">${d.includes(l) ? '🔓' : '🔒'} ${LNAMES[l]}</span>`).join('') + `<span class="${rep >= 70 ? 'on' : ''}">${rep >= 70 ? '🌟' : '⭐'} Ponavljanje ${rep}%</span>`;
+  $('#homeStat').innerHTML = stat; $('#mapStat').innerHTML = stat;
+  $('#mapTileTxt').textContent = `${n}/4 grane otključane`;
+}
+
+/* ---------- normalizacija odgovora ---------- */
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+const match = (val, alts) => { const v = norm(val); return v.length > 0 && alts.some(a => { const n = norm(a); return v === n || (n.length >= 5 && v.includes(n)); }); };
+
+/* ---------- brza pitanja u lekcijama ---------- */
+const LQ = {
+  l1: [['Koja ideologija traži ustav, parlament i slobodu pojedinca?', ['liberalizam', 'konzervativizam', 'socijalizam'], 0],
+       ['Koja ideologija kaže da svaka nacija ima pravo na svoj jezik i državu?', ['socijalizam', 'nacionalizam', 'konzervativizam'], 1]],
+  l2: [['Što je bio službeni jezik u Hrvatskoj prije preporoda?', ['mađarski', 'latinski', 'njemački'], 1],
+       ['Kako se zove pokušaj nametanja mađarskog jezika?', ['mađarizacija', 'romantizam', 'liberalizam'], 0]],
+  l3: [['Tko je bio vođa hrvatskog narodnog preporoda?', ['Janko Drašković', 'Ljudevit Gaj', 'Antun Mihanović'], 1],
+       ['Koje je godine hrvatski jezik postao službeni?', ['1835.', '1843.', '1847.'], 2]],
+  l4: [['Kako se zvale prve hrvatske novine u Dalmaciji?', ['Naša sloga', 'Zora dalmatinska', 'Danica'], 1],
+       ['Tko je pokrenuo Našu slogu i pomagao Hrvatima u Istri?', ['Juraj Dobrila', 'Petar Preradović', 'Ante Kuzmanić'], 0]],
+};
+LESSONS.forEach((l, i) => {
+  $('#' + l + 'q').innerHTML = LQ[l].map(q => `<div class="q" data-c="${q[2]}"><p class="qt">${q[0]}</p><div class="opts">${q[1].map((o, k) => `<button class="opt" data-i="${k}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  $$('#' + l + 'q .q').forEach(q => q.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const c = +q.dataset.c, ok = +b.dataset.i === c;
+    q.querySelectorAll('.opt').forEach(x => { x.disabled = true; if(+x.dataset.i === c) x.classList.add('right'); });
+    if(!ok) b.classList.add('wrong');
+    q.querySelector('.fb').innerHTML = ok ? '<span style="color:var(--green)">✓ Točno!</span>' : '<span style="color:var(--red)">✗ Točan odgovor je zelen.</span>';
+  }));
+  const next = LESSONS[i + 1], nav = document.querySelector('#' + l + ' .nav');
+  nav.innerHTML = `<button class="btn light">← Početna</button><button class="btn green">Gotovo ✓ ${next ? 'Dalje: ' + LNAMES[next] + ' →' : 'Godine i osobe →'}</button>`;
+  nav.children[0].onclick = () => go('home');
+  nav.children[1].onclick = () => { markDone(l); go(next || 'dates'); };
+});
+
+/* ---------- tko je tko ---------- */
+const PEOPLE = [
+  ['📰', 'Ljudevit Gaj', 'vođa preporoda; Kratka osnova (1830.), Novine horvatzke (1835.), gajica'],
+  ['📜', 'Janko Drašković', 'Disertacija (1832.) – politički program preporoda'],
+  ['🎤', 'Ivan Kukuljević Sakcinski', 'prvi govor na hrvatskom u Saboru (1843.); drama Juran i Sofija'],
+  ['🎶', 'Antun Mihanović', 'Horvatska domovina (1835.) → hrvatska himna'],
+  ['🎭', 'Vatroslav Lisinski', 'prva hrvatska opera Ljubav i zloba (1846.)'],
+  ['✍️', 'Dragojla Jarnević', 'preporoditeljica iz Karlovca, Dnevnik'],
+  ['🖋️', 'Ana Vidović', 'preporoditeljica i pjesnikinja (Šibenik)'],
+  ['🌅', 'Ante Kuzmanić', 'Zora dalmatinska (Zadar, 1844.)'],
+  ['🌄', 'Petar Preradović', 'pjesnik, pjesma Zora puca'],
+  ['🗳️', 'Mihovil Pavlinović', 'vođa Narodne stranke (narodnjaka) u Dalmaciji'],
+  ['⛪', 'Juraj Dobrila', 'biskup, „otac Istre”, list Naša sloga (1870.)'],
+];
+$('#people').innerHTML = PEOPLE.map(p => `<div class="person"><div class="av">${p[0]}</div><div><b>${p[1]}</b><br><span class="muted">${p[2]}</span></div></div>`).join('');
+
+/* ---------- 27 pitanja s listića ---------- */
+// tip: fill (praznine), open (samoprocjena), match, tf, order, years
+const B = (alts, cls = '') => ({alts, cls});
+const REP = [
+  {n:1, type:'table', q:'Gajeve novine mijenjale su ime i narječje. Dopuni tablicu.',
+   rows:[['1835.', B(['novine horvatzke', 'novine hrvatske', 'horvatzke']), B(['kajkavsko', 'kajkavski', 'kajkavskom'])],
+         ['1836.', B(['ilirske narodne novine', 'ilirske']), B(['stokavsko', 'stokavski', 'stokavskom'])],
+         ['1843.', B(['narodne novine']), B(['stokavsko', 'stokavski', 'stokavskom'])]],
+   ans:'1835. Novine horvatzke – kajkavsko · 1836. Ilirske narodne novine – štokavsko · 1843. Narodne novine – štokavsko'},
+  {n:2, type:'fill', q:'Hrvatski narodni preporod započeo je [1835] godine kada je [Ljudevit Gaj] pokrenuo novine na [kajkavskom]. Novine su se zvale [Novine horvatzke].',
+   b:[B(['1835'], 's'), B(['ljudevit gaj', 'gaj']), B(['kajkavskom', 'kajkavskom narjecju', 'kajkavski']), B(['novine horvatzke', 'novine hrvatske'])]},
+  {n:3, type:'fill', q:'Politički program preporoda zvao se [Disertacija] (Disertatia). Autor: [Janko Drašković].', b:[B(['disertacija', 'disertatia', 'disertacia']), B(['janko draskovic', 'draskovic'])]},
+  {n:4, type:'open', q:'Nabroji 3 cilja hrvatskog narodnog preporoda.', ans:'1) hrvatski jezik kao službeni umjesto latinskog · 2) ujedinjenje hrvatskih zemalja · 3) jedinstveni književni jezik (i pravopis) · (+ razvoj kulture, obrana od mađarizacije)'},
+  {n:5, type:'fill', q:'Prvi govor na hrvatskom jeziku u Hrvatskom saboru održao je [Ivan Kukuljević Sakcinski].', b:[B(['ivan kukuljevic sakcinski', 'kukuljevic sakcinski', 'kukuljevic'], 'l')]},
+  {n:6, type:'fill', q:'Istaknuta preporoditeljica iz Karlovca zvala se [Dragojla Jarnević].', b:[B(['dragojla jarnevic', 'jarnevic'])]},
+  {n:7, type:'open', q:'Zašto se hrvatski narodni preporod naziva ilirskim pokretom?', ans:'Preporoditelji su vjerovali da Južni Slaveni potječu od starih Ilira. Ilirsko ime bilo je zajedničko svima pa su njime htjeli ujediniti sve Južne Slavene (i Hrvate iz svih krajeva).'},
+  {n:8, type:'fill', q:'Vođa hrvatskog narodnog preporoda bio je [Ljudevit Gaj].', b:[B(['ljudevit gaj', 'gaj'])]},
+  {n:9, type:'fill', q:'Tekst hrvatske himne napisao je [Antun Mihanović].', b:[B(['antun mihanovic', 'mihanovic'])]},
+  {n:10, type:'fill', q:'Pristaše Narodne stranke nazivaju se [ilirci], a Hrvatsko-ugarske stranke [mađaroni].', b:[B(['ilirci', 'narodnjaci']), B(['madaroni', 'madjaroni'])]},
+  {n:11, type:'fill', q:'Prvu operu na hrvatskom jeziku napisao je [Vatroslav Lisinski].', b:[B(['vatroslav lisinski', 'lisinski'])]},
+  {n:12, type:'fill', q:'Hrvatski narodni preporod nazivao se još [ilirski pokret].', b:[B(['ilirski pokret', 'ilirizam', 'ilirski preporod'])]},
+  {n:13, type:'fill', q:'Najveći uspjeh preporoda bio je proglašenje [hrvatskog] jezika službenim [1847.] godine, umjesto dotadašnjeg [latinskog] jezika.', b:[B(['hrvatskog', 'hrvatski', 'hrvatskoga']), B(['1847'], 's'), B(['latinskog', 'latinski', 'latinskoga'])]},
+  {n:14, type:'fill', q:'Tri narječja hrvatskog jezika: [kajkavsko], [čakavsko], [štokavsko].', any:true, b:[B(['kajkavsko', 'kajkavski']), B(['cakavsko', 'cakavski']), B(['stokavsko', 'stokavski'])]},
+  {n:15, type:'fill', q:'Hrvatski narodni preporod trajao je od [1835.] do [1848.] godine.', b:[B(['1835', '1830'], 's'), B(['1848'], 's')], note:'Neki udžbenici kao početak navode 1830. (Kratka osnova) – provjeri u svom udžbeniku.'},
+  {n:16, type:'open', q:'Nabroji prve političke stranke u Hrvatskoj (I. pol. 19. st.).', ans:'Ilirska stranka (od 1843. Narodna stranka) i Hrvatsko-ugarska stranka (mađaroni) – obje 1841.'},
+  {n:17, type:'match', q:'Poveži osobe s djelima ili događajima.',
+   left:['Juraj Dobrila', 'I. Kukuljević Sakcinski', 'Ante Kuzmanić', 'Mihovil Pavlinović', 'Dragojla Jarnević', 'Petar Preradović'],
+   right:['Zora puca', 'Narodna stranka', 'Dnevnik', 'Naša sloga', 'Juran i Sofija', 'Zora dalmatinska'],
+   sol:['Naša sloga', 'Juran i Sofija', 'Zora dalmatinska', 'Narodna stranka', 'Dnevnik', 'Zora puca']},
+  {n:18, type:'years', q:'Dopiši godine.',
+   items:[['Zora dalmatinska', '1844'], ['početak hrvatskog narodnog preporoda', '1835'], ['„Srpanjske žrtve”', '1845'], ['prvi zastupnički govor na hrvatskom jeziku', '1843'],
+          ['hrvatski jezik postaje službeni u Hrvatskoj', '1847'], ['Disertatia', '1832'], ['Matica ilirska', '1842'], ['hrvatski jezik službeni u cijeloj Dalmaciji', '1909']],
+   note:'Za Dalmaciju udžbenici ponekad navode i 1883. (hrvatski u Dalmatinskom saboru) – provjeri u bilježnici.'},
+  {n:19, type:'tf', q:'Točno (T) ili netočno (N)?',
+   items:[['Mađaroni su se protivili snažnijem povezivanju Hrvatske i Ugarske.', 'N', 'Mađaroni su bili ZA čvršću vezu s Ugarskom.'],
+          ['Godine 1845. zabranjena je upotreba ilirskog imena.', 'N', 'Ilirsko ime zabranjeno je 1843.'],
+          ['Pjesma Ljudevita Gaja Horvatzka domovina postala je hrvatskom himnom.', 'N', 'Horvatsku domovinu napisao je Antun Mihanović, ne Gaj.']]},
+  {n:20, type:'order', q:'Poredaj kronološki (1 = najranije).',
+   items:[['Ljudevit Gaj tiskao Kratku osnovu', 1], ['Hrvatski sabor proglasio hrvatski jezik službenim', 4], ['objavljena Disertatia', 2], ['Srpanjske žrtve', 3]],
+   ans:'1830. Kratka osnova → 1832. Disertatia → 1845. Srpanjske žrtve → 1847. hrvatski jezik službeni'},
+  {n:21, type:'fill', q:'Godine [1847.] Hrvatski sabor proglasio je [hrvatski] jezik službenim u Hrvatskoj. To je bio i posljednji [staleški] sabor.', b:[B(['1847'], 's'), B(['hrvatski', 'hrvatskog']), B(['staleski', 'staleskog'])]},
+  {n:22, type:'fill', q:'Gaj je prijedlog novog pravopisa iznio u djelu [Kratka osnova hrvatsko-slavenskoga pravopisanja].', b:[B(['kratka osnova', 'kratka osnova hrvatsko slavenskoga pravopisanja'], 'l')]},
+  {n:23, type:'fill', q:'Matica ilirska objavljivala je [knjige] i časopise na [hrvatskom] jeziku.', b:[B(['knjige', 'knjiga']), B(['hrvatskom', 'narodnom', 'hrvatski'])]},
+  {n:24, type:'fill', q:'Službeni jezik u Hrvatskoj prije preporoda bio je [latinski] jezik.', b:[B(['latinski', 'latinskog'])]},
+  {n:25, type:'fill', q:'Godine [1843.] car je zabranio upotrebu ilirskog imena.', b:[B(['1843'], 's')]},
+  {n:26, type:'fill', q:'Dvije preporoditeljice: [Dragojla Jarnević] i [Ana Vidović].', any:true, b:[B(['dragojla jarnevic', 'jarnevic', 'ana vidovic', 'vidovic']), B(['ana vidovic', 'vidovic', 'dragojla jarnevic', 'jarnevic'])]},
+  {n:27, type:'fill', q:'Hrvatsku abecedu nazivamo još i [gajica].', b:[B(['gajica'])]},
+];
+const PER = 3; let page = 0;
+const repState = {}; // n -> true/false
+function renderBlanks(q){
+  let i = 0;
+  return q.q.replace(/\[[^\]]+\]/g, () => { const b = q.b[i]; return `<input class="inp blank ${b.cls}" data-i="${i++}" aria-label="praznina">`; });
+}
+function repHtml(q){
+  let body = '';
+  if(q.type === 'fill') body = `<p class="qt"><span class="n">${q.n}</span>${renderBlanks(q)}</p>`;
+  else body = `<p class="qt"><span class="n">${q.n}</span>${q.q}</p>`;
+  if(q.type === 'table') body += `<table class="t"><tr><th>godina</th><th>naziv novina</th><th>narječje</th></tr>${q.rows.map((r, i) => `<tr><td>${r[0]}</td><td><input class="inp blank l" data-r="${i}" data-c="1"></td><td><input class="inp blank" data-r="${i}" data-c="2"></td></tr>`).join('')}</table>`;
+  if(q.type === 'open') body += `<textarea class="inp" rows="3" style="width:100%" placeholder="Napiši ili reci naglas, pa klikni Pokaži odgovor"></textarea>`;
+  if(q.type === 'match') { const opts = q.right.map(o => `<option>${o}</option>`).join(''); body += `<table class="t">${q.left.map((l, i) => `<tr><td><b>${l}</b></td><td><select class="inp" data-i="${i}"><option value="">– odaberi –</option>${opts}</select></td></tr>`).join('')}</table>`; }
+  if(q.type === 'years') body += `<table class="t">${q.items.map((it, i) => `<tr><td style="width:120px"><input class="inp blank s" data-i="${i}" inputmode="numeric"></td><td>${it[0]}</td></tr>`).join('')}</table>`;
+  if(q.type === 'tf') body += q.items.map((it, i) => `<div class="tf" data-i="${i}"><span style="flex:1;min-width:220px">${String.fromCharCode(97 + i)}) ${it[0]}</span><button class="btn light small" data-v="T">T</button><button class="btn light small" data-v="N">N</button></div>`).join('');
+  if(q.type === 'order') body += q.items.map((it, i) => `<div class="tf"><select class="inp" data-i="${i}"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span>${it[0]}</span></div>`).join('');
+  const btns = q.type === 'open' ? `<button class="btn small" data-show>Pokaži odgovor</button>` : `<button class="btn small" data-check>Provjeri</button><button class="btn light small" data-show>Pokaži rješenje</button>`;
+  return `<div class="q" data-n="${q.n}">${body}<div class="row" style="margin-top:10px">${btns}</div><div class="out"></div></div>`;
+}
+function solution(q){
+  if(q.ans) return q.ans;
+  if(q.type === 'fill') return q.q.replace(/\[([^\]]+)\]/g, '<b>$1</b>');
+  if(q.type === 'match') return q.left.map((l, i) => `${l} → <b>${q.sol[i]}</b>`).join('<br>');
+  if(q.type === 'years') return q.items.map(it => `<b>${it[1]}.</b> ${it[0]}`).join('<br>');
+  if(q.type === 'tf') return q.items.map((it, i) => `${String.fromCharCode(97 + i)}) <b>${it[1]}</b> – ${it[2]}`).join('<br>');
+  return '';
+}
+function bindRep(el, q){
+  const out = el.querySelector('.out');
+  const finish = ok => {
+    repState[q.n] = ok; el.classList.toggle('ok', ok); el.classList.toggle('no', !ok);
+    out.innerHTML = `<div class="ans">${ok ? '✅ <b>Bravo!</b> ' : '💡 <b>Rješenje:</b> '}${ok && q.type !== 'tf' ? '' : solution(q)}${q.note ? `<br><small class="muted">ℹ ${q.note}</small>` : ''}</div>`;
+    updateBar();
+  };
+  if(q.type === 'tf') el.querySelectorAll('.tf button').forEach(b => b.onclick = () => { b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); });
+  const check = el.querySelector('[data-check]');
+  if(check) check.onclick = () => {
+    let ok = true;
+    if(q.type === 'fill'){
+      const ins = [...el.querySelectorAll('input')], used = [];
+      ins.forEach((inp, i) => {
+        let good;
+        if(q.any){ good = q.b.some((b, k) => !used.includes(k) && match(inp.value, b.alts) && used.push(k)); }
+        else good = match(inp.value, q.b[i].alts);
+        inp.classList.toggle('good', good); inp.classList.toggle('bad', !good); ok = ok && good;
+      });
+    }
+    if(q.type === 'table') el.querySelectorAll('input').forEach(inp => { const good = match(inp.value, q.rows[+inp.dataset.r][+inp.dataset.c].alts); inp.classList.toggle('good', good); inp.classList.toggle('bad', !good); ok = ok && good; });
+    if(q.type === 'match') el.querySelectorAll('select').forEach(s => { const good = s.value === q.sol[+s.dataset.i]; s.classList.toggle('good', good); s.classList.toggle('bad', !good); ok = ok && good; });
+    if(q.type === 'years') el.querySelectorAll('input').forEach(inp => { const good = norm(inp.value) === q.items[+inp.dataset.i][1]; inp.classList.toggle('good', good); inp.classList.toggle('bad', !good); ok = ok && good; });
+    if(q.type === 'order') el.querySelectorAll('select').forEach(s => { const good = +s.value === q.items[+s.dataset.i][1]; s.classList.toggle('good', good); s.classList.toggle('bad', !good); ok = ok && good; });
+    if(q.type === 'tf') el.querySelectorAll('.tf').forEach(row => { const sel = row.querySelector('.sel'), good = sel && sel.dataset.v === q.items[+row.dataset.i][1]; row.style.background = good ? 'var(--green-bg)' : '#fffbeb'; ok = ok && good; });
+    if(ok || el.dataset.tried) finish(ok);
+    else { el.dataset.tried = 1; el.classList.add('no'); out.innerHTML = `<p class="fb" style="color:#b45309">Još nije sve točno (narančasto). Popravi i provjeri ponovo – ili klikni „Pokaži rješenje”.</p>`; }
+  };
+  el.querySelector('[data-show]').onclick = () => {
+    if(q.type === 'open'){
+      out.innerHTML = `<div class="ans">💡 ${q.ans}</div><div class="row" style="margin-top:8px"><span>Jesi li znao/la?</span><button class="btn green small" data-y>👍 Da</button><button class="btn light small" data-x>Ne baš</button></div>`;
+      out.querySelector('[data-y]').onclick = () => { repState[q.n] = true; el.className = 'q ok'; updateBar(); };
+      out.querySelector('[data-x]').onclick = () => { repState[q.n] = false; el.className = 'q no'; updateBar(); };
+    } else finish(false);
+  };
+}
+function updateBar(){
+  const done = Object.keys(repState).length, good = Object.values(repState).filter(Boolean).length;
+  $('#repBar').style.width = (done / REP.length * 100) + '%';
+  $('#repInfo').textContent = `Dio ${page + 1} od ${Math.ceil(REP.length / PER)} · odgovoreno ${done}/${REP.length} · točno ${good}`;
+}
+function startRep(){ page = 0; renderRep(); }
+function renderRep(){
+  const pages = Math.ceil(REP.length / PER);
+  if(page >= pages) return repResult();
+  const qs = REP.slice(page * PER, page * PER + PER);
+  $('#repBox').innerHTML = qs.map(repHtml).join('');
+  qs.forEach(q => bindRep(document.querySelector(`.q[data-n="${q.n}"]`), q));
+  $('#repPrev').disabled = page === 0;
+  $('#repNext').textContent = page === pages - 1 ? 'Rezultat 🎉' : 'Dalje →';
+  $('#repNext').hidden = false; $('#repPrev').hidden = false;
+  updateBar(); window.scrollTo(0, 0);
+  if(page > 0 && page % 3 === 0) pop('🌿 Bravo, pola je gotovo!<br><small>Možeš uzeti mini pauzu</small>');
+}
+$('#repNext').onclick = () => { page++; renderRep(); };
+$('#repPrev').onclick = () => { if(page > 0){ page--; renderRep(); } };
+function repResult(){
+  const good = Object.values(repState).filter(Boolean).length, pct = Math.round(good / REP.length * 100);
+  store.set('hnpRepBest', Math.max(pct, store.get('hnpRepBest', 0)));
+  if(pct >= 70) markDone('rep'); else refresh();
+  const wrong = REP.filter(q => repState[q.n] !== true).map(q => q.n);
+  $('#repBox').innerHTML = `<div class="card" style="text-align:center"><div style="font-size:50px">${pct >= 85 ? '🏆' : pct >= 70 ? '🌟' : '💪'}</div>
+    <h3>${good} / ${REP.length} točno (${pct} %)</h3>
+    <p>${pct >= 70 ? 'Super! Umna mapa je sada u punim bojama. 🧠✨' : 'Dobar početak! Za punu umnu mapu treba 70 %. Ponovi pitanja koja nisu bila točna.'}</p>
+    ${wrong.length ? `<p class="muted">Ponovi pitanja: ${wrong.join(', ')}</p>` : ''}
+    <div class="row" style="justify-content:center"><button class="btn" onclick="Object.keys(repState).forEach(k=>delete repState[k]);startRep()">🔁 Ispočetka</button><button class="btn gold" onclick="go('mapa')">🧠 Pogledaj umnu mapu</button></div></div>`;
+  $('#repNext').hidden = true; $('#repPrev').hidden = true;
+  $('#repBar').style.width = '100%';
+}
+
+/* ---------- UMNA MAPA (nagrada) ---------- */
+const MAP = [
+  {id:'l1', title:'⚖️ Ideologije 19. st.', color:'#2563eb', x:255, y:300,
+   leaves:['🗽 liberalizam – sloboda, ustav', '👑 konzervativizam – stari poredak', '⚒️ socijalizam – radnici, jednakost', '🏳️ nacionalizam – nacija, jezik, država']},
+  {id:'l2', title:'🏳️ Nacionalna svijest', color:'#ca8a04', x:745, y:300,
+   leaves:['🗣️ jezik · kultura · povijest', '🗺️ razjedinjene hrvatske zemlje', '⚠️ mađarizacija – opasnost', '📜 latinski = službeni jezik']},
+  {id:'l3', title:'📰 Hrvatski narodni preporod', color:'#b91c1c', x:255, y:600,
+   leaves:['1830. Kratka osnova (Gaj) · 1832. Disertacija', '1835. Novine horvatzke · himna (Mihanović)', '1841. ilirci ↔ mađaroni · 1843. zabrana imena', '1845. Srpanjske žrtve · 1846. Lisinski', '1847. hrvatski jezik službeni ✓']},
+  {id:'l4', title:'⛵ Dalmacija i Istra', color:'#0f766e', x:745, y:600,
+   leaves:['🌊 1844. Zora dalmatinska – Kuzmanić', '🗳️ narodnjaci ↔ autonomaši · Pavlinović', '🌄 Preradović – Zora puca', '⛪ Istra: Juraj Dobrila · 1870. Naša sloga']},
+];
+function wrapText(t, max){ const w = t.split(' '), lines = []; let cur = ''; w.forEach(x => { if((cur + ' ' + x).trim().length > max){ lines.push(cur.trim()); cur = x; } else cur += ' ' + x; }); lines.push(cur.trim()); return lines; }
+function drawMap(){
+  refresh();
+  const d = store.get('hnpDone', []), rep = store.get('hnpRepBest', 0) >= 70;
+  const n = LESSONS.filter(l => d.includes(l)).length;
+  $('#mapMsg').textContent = n === 0 ? 'Mapa je još zaključana 🔒. Završi prvu lekciju i otključaj prvu granu!' :
+    n < 4 ? `Otključano ${n} od 4 grane. Nastavi s lekcijama!` : rep ? '🌟 Cijela mapa je tvoja – u punim bojama! Spremna za test.' : 'Sve 4 grane su otključane! Riješi ponavljanje (70 %) i mapa zasja u punim bojama.';
+  const W = 1000, H = 900, cx = 500, cy = 450;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Umna mapa">`;
+  MAP.forEach(b => {
+    const open = d.includes(b.id);
+    s += `<path d="M${cx},${cy} C${(cx + b.x) / 2},${cy} ${(cx + b.x) / 2},${b.y} ${b.x},${b.y}" stroke="${open ? b.color : '#d6d3d1'}" stroke-width="${open ? 8 : 5}" fill="none" stroke-linecap="round" opacity="${open ? .55 : .8}"/>`;
+  });
+  MAP.forEach(b => {
+    const open = d.includes(b.id), up = b.y < cy;
+    let lines0 = '', pills = '';
+    if(open) b.leaves.forEach((lf, i) => {
+      const ly = up ? b.y - 78 - i * 42 : b.y + 78 + i * 42, pw = Math.min(470, lf.length * 7.8 + 28);
+      lines0 += `<line x1="${b.x}" y1="${b.y}" x2="${b.x}" y2="${ly}" stroke="${b.color}" stroke-width="3" opacity=".35"/>`;
+      pills += `<rect x="${b.x - pw / 2}" y="${ly - 16}" width="${pw}" height="32" rx="16" fill="#fff" stroke="${b.color}" stroke-width="2.5"/>`;
+      pills += `<text x="${b.x}" y="${ly + 5}" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="600">${lf}</text>`;
+    });
+    s += lines0 + pills;
+    const lines = open ? wrapText(b.title, 20) : ['🔒 ?'];
+    const bw = 230, bh = 26 + lines.length * 22;
+    s += `<g class="node ${open ? '' : 'locked'}"><rect x="${b.x - bw / 2}" y="${b.y - bh / 2}" width="${bw}" height="${bh}" rx="18" fill="${open ? b.color : '#e7e5e4'}" stroke="${open ? (rep ? '#facc15' : '#fff') : '#d6d3d1'}" stroke-width="${rep && open ? 5 : 3}"/>
+      ${lines.map((l, i) => `<text x="${b.x}" y="${b.y - (lines.length - 1) * 11 + i * 22 + 7}" font-size="19" font-weight="800" fill="#fff" text-anchor="middle">${l}</text>`).join('')}</g>`;
+  });
+  s += `<g><circle cx="${cx}" cy="${cy}" r="${rep ? 92 : 84}" fill="${rep ? '#fde68a' : '#fff'}" stroke="#7f1d1d" stroke-width="5"/>
+    <text x="${cx}" y="${cy - 18}" font-size="17" font-weight="800" fill="#7f1d1d" text-anchor="middle">19. STOLJEĆE</text>
+    <text x="${cx}" y="${cy + 6}" font-size="20" font-weight="900" fill="#7f1d1d" text-anchor="middle">Hrvatski</text>
+    <text x="${cx}" y="${cy + 30}" font-size="20" font-weight="900" fill="#7f1d1d" text-anchor="middle">narodni preporod</text>
+    ${rep ? `<text x="${cx}" y="${cy + 58}" font-size="22" text-anchor="middle">🌟🌟🌟</text>` : ''}</g>`;
+  s += `</svg>`;
+  $('#mapWrap').innerHTML = s;
+}
+
+/* ---------- pauza ---------- */
+let pTimer = null;
+function openPause(){
+  $('#pause').classList.add('open'); let left = 60, ph = 0;
+  const t = () => { if(left % 4 === 0){ ph = 1 - ph; $('#breath').classList.toggle('in', ph === 1); $('#breathTxt').textContent = ph ? 'Udahni…' : 'Izdahni…'; } $('#pauseLeft').textContent = left + ' s'; if(left-- <= 0) closePause(); };
+  t(); clearInterval(pTimer); pTimer = setInterval(t, 1000);
+}
+function closePause(){ clearInterval(pTimer); $('#pause').classList.remove('open'); $('#breath').classList.remove('in'); }
+
+/* ---------- čitanje naglas (🔊) ---------- */
+const canSpeak = 'speechSynthesis' in window;
+let reading = null;
+function hrVoice(){ const v = speechSynthesis.getVoices(); return v.find(x => /^hr/i.test(x.lang)) || v.find(x => /^(sr|bs|sl)/i.test(x.lang)) || null; }
+function stopRead(){ if(!canSpeak) return; speechSynthesis.cancel(); if(reading) reading.classList.remove('reading'); reading = null; $$('.spk.on').forEach(b => { b.classList.remove('on'); b.textContent = '🔊'; }); $('#spkStop').hidden = true; }
+function textOf(el){
+  const c = el.cloneNode(true);
+  c.querySelectorAll('.spk, .spkbar, .row, .out, .fb, .nav, script, .qt .n').forEach(x => x.remove());
+  c.querySelectorAll('input, textarea').forEach(x => x.replaceWith(' … praznina … '));
+  c.querySelectorAll('select').forEach(x => x.replaceWith(' … '));
+  c.querySelectorAll('.opts').forEach(o => o.replaceWith(' Ponuđeni odgovori: ' + [...o.querySelectorAll('.opt')].map(b => b.textContent).join(', ili ') + '.'));
+  c.querySelectorAll('.tf button').forEach(x => x.remove());
+  c.querySelectorAll('li, tr, div, p, h2, h3, h4').forEach(x => x.append('. '));
+  return c.textContent.replace(/\d️?⃣/g, '').replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/[→↔·]/g, ', ').replace(/\s*\.\s*(\.\s*)+/g, '. ').replace(/\s+/g, ' ').trim();
+}
+function readEl(el, btn, src = el){
+  if(!canSpeak){ alert('Ovaj preglednik ne može čitati naglas. Probaj Chrome ili Edge.'); return; }
+  const same = reading === el; stopRead(); if(same) return;
+  const parts = textOf(src).match(/[^.!?]+[.!?]*/g) || [];
+  if(!parts.length) return;
+  reading = el; el.classList.add('reading');
+  if(btn){ btn.classList.add('on'); btn.textContent = '⏹'; }
+  $('#spkStop').hidden = false;
+  const voice = hrVoice();
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'hr-HR'; u.rate = .9; if(voice) u.voice = voice;
+    if(i === parts.length - 1) u.onend = () => { if(reading === el) stopRead(); };
+    speechSynthesis.speak(u);
+  });
+}
+function spkBtn(target, label = '🔊'){
+  const b = document.createElement('button'); b.className = 'spk'; b.type = 'button'; b.textContent = label; b.title = 'Poslušaj'; b.setAttribute('aria-label', 'Poslušaj naglas');
+  b.onclick = e => { e.stopPropagation(); readEl(target, b); }; return b;
+}
+// lekcije: gumb za cijelu lekciju + 🔊 na svakom okviru
+['l1', 'l2', 'l3', 'l4', 'dates'].forEach(id => {
+  const sec = $('#' + id), h2 = sec.querySelector('h2');
+  const bar = document.createElement('div'); bar.className = 'spkbar';
+  const all = document.createElement('button'); all.className = 'btn small'; all.type = 'button'; all.textContent = '🔊 Poslušaj cijelu lekciju';
+  all.onclick = () => { const wrap = document.createElement('div'); [...sec.children].filter(x => !x.matches('.nav, .spkbar') && !x.querySelector('[id$="q"]')).forEach(x => wrap.appendChild(x.cloneNode(true))); readFull(sec, wrap, all); };
+  bar.appendChild(all); h2.after(bar);
+  sec.querySelectorAll('.card, .box, .idea').forEach(box => { if(!box.querySelector('[id$="q"]')) box.prepend(spkBtn(box)); });
+});
+function readFull(sec, wrap, btn){
+  readEl(sec, null, wrap);
+  if(reading !== sec) return;
+  btn.textContent = '⏹ Zaustavi čitanje';
+  const reset = setInterval(() => { if(reading !== sec){ btn.textContent = '🔊 Poslušaj cijelu lekciju'; clearInterval(reset); } }, 400);
+}
+// pitanja: 🔊 uz svako pitanje (i ona koja se tek iscrtaju)
+function decorateQs(root = document){ root.querySelectorAll('.q').forEach(q => { const qt = q.querySelector('.qt'); if(qt && !qt.querySelector('.spk')) qt.appendChild(spkBtn(q)); }); }
+new MutationObserver(() => decorateQs()).observe(document.querySelector('main'), {childList: true, subtree: true});
+decorateQs();
+const goPlain = go; go = id => { stopRead(); goPlain(id); };
+if(canSpeak) speechSynthesis.getVoices();
+refresh();
+</script>
+</body>
+</html>
