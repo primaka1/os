@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engleski Unit 2 – čitanje: intervju s Raffom</title>
+<style>
+:root{--bg:#f3f7ff;--ink:#22263a;--muted:#646a85;--pri:#2f6fd6;--pri2:#e0567a;--ok:#13906b;--bad:#d63b52;--line:#dfe6f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#2f6fd6,#6b4ce6 60%,#e0567a);color:#fff;padding:10px 14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px rgba(30,40,120,.25)}
+header h1{margin:0;font-size:1.08rem;flex:1;min-width:190px;cursor:pointer}
+.nb{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.nb.on,.nb:hover{background:#fff;color:var(--pri)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 70px}
+.card{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(40,50,140,.08)}
+h2{margin:0 0 6px}h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(40,50,140,.08);font:inherit;color:inherit;display:flex;gap:12px;align-items:center}
+.tile:hover{border-color:#b9c9f5}
+.tile .ic{font-size:1.9rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#eaf0ff;flex:none}
+.tile b{display:block;line-height:1.25}.tile small{color:var(--muted)}
+.tile .got{display:block;font-size:.8rem;color:var(--ok);font-weight:700}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #1f4fa3}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1f4fa3}
+.btn.l{background:#e8efff;color:var(--pri);box-shadow:0 3px 0 #c6d5f6}
+.btn.p{background:var(--pri2);box-shadow:0 3px 0 #a8314f}
+.btn.s{padding:5px 11px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.para{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 3px 12px rgba(40,50,140,.07);border-left:6px solid #c9d6f6}
+.para.okq{border-left-color:var(--ok)}.para.badq{border-left-color:var(--bad)}
+.pn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;margin-right:8px}
+.ptext{font-size:1.05rem;line-height:1.7}
+.trl{display:none;margin-top:6px;background:#f6f2ff;border-radius:10px;padding:6px 12px;font-style:italic;color:#4b4565;font-size:.96rem}
+.trl.show{display:block}
+.ev{background:#fff1a8;border-radius:4px;padding:0 2px}
+.vw{border-bottom:2px dotted var(--pri2);cursor:help;position:relative}
+.vw:hover::after,.vw.show::after{content:attr(data-hr);position:absolute;left:0;bottom:125%;background:#22263a;color:#fff;font-size:.8rem;font-style:normal;padding:3px 8px;border-radius:7px;white-space:nowrap;z-index:5}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;font-size:.95rem}
+.qlist div{background:#f5f8ff;border-radius:10px;padding:6px 10px}
+.qlist div.used{opacity:.45;text-decoration:line-through}
+.qlist .hr{display:none;color:var(--muted);font-size:.85rem;font-style:italic}
+.showhr .qlist .hr{display:block}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid #c9d6f6;background:#fff}
+.qq{background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:10px;box-shadow:0 3px 12px rgba(40,50,140,.07);border-left:6px solid #c9d6f6}
+.qq.okq{border-left-color:var(--ok)}.qq.badq{border-left-color:var(--bad)}
+.qn{font-weight:800;color:var(--pri);margin-right:6px}
+.qt{font-size:1.06rem;margin-bottom:6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:inherit;font-size:.98rem;padding:6px 13px;border-radius:999px;border:2px solid #c9d6f6;background:#fff;cursor:pointer;color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--pri)}
+.chip.sel{background:#6b4ce6;border-color:#6b4ce6;color:#fff}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:#e6f7f0;color:#0b6b4e}.fb.bad{background:#fdeaee;color:#9e1b30}.fb.hint{background:#fff6dc;color:#6b4a00}
+.score{font-size:1.25rem;font-weight:800;text-align:center;padding:14px;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(40,50,140,.08);margin:12px 0}
+.tip{background:#eef4ff;border-radius:14px;padding:10px 14px;font-size:.95rem}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.wd{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.wd b{color:var(--pri)}
+.wd .ex{font-size:.85rem;color:var(--muted);margin-top:3px}
+.quizbox{text-align:center}.quizbox .prompt{font-size:1.6rem;font-weight:700;margin:8px 0}
+.quizbox .chips{justify-content:center}
+.prog{height:10px;background:#e2e9fb;border-radius:999px;overflow:hidden;margin-bottom:10px}
+.prog>div{height:100%;background:linear-gradient(90deg,#2f6fd6,#e0567a);transition:width .3s}
+.stk{border-radius:18px;padding:14px;text-align:center;color:#fff;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15),inset 0 0 0 3px rgba(255,255,255,.6);position:relative;overflow:hidden}
+.stk .se{font-size:3rem}.stk .sn{font-weight:800}.stk .sa{font-size:.78rem;opacity:.9}
+.stk::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:250% 100%;animation:sh 3.5s infinite}
+@keyframes sh{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.stk.lock{background:repeating-linear-gradient(45deg,#eceff6,#eceff6 8px,#f5f7fb 8px,#f5f7fb 16px)!important;color:#9aa0b5;box-shadow:inset 0 0 0 2px #dde2ee}
+.stk.lock::after{display:none}.stk.lock .se{filter:grayscale(1) opacity(.35)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.modal{position:fixed;inset:0;background:rgba(20,20,50,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;padding:20px;max-width:330px;width:100%;text-align:center}
+.mbox .stk{margin:12px auto;width:190px;animation:fl .8s}
+@keyframes fl{0%{transform:perspective(700px) rotateY(180deg) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+</style>
+</head>
+<body>
+<header>
+<h1 id="hl">🇬🇧 Unit 2 – Reading: Raff's interview</h1>
+<button class="nb" id="nTx">📖 Tekst</button>
+<button class="nb" id="nM">🧩 Zadatak 1</button>
+<button class="nb" id="nC">✅ Zadatak 2</button>
+<button class="nb" id="nX">✔️ True/False</button>
+<button class="nb" id="nW">📚 Riječi</button>
+<button class="nb" id="nA">🖼️ <span id="cnt">0/5</span></button>
+</header>
+<main id="app"></main>
+<footer>Engleski jezik · 7. razred · Unit 2 – čitanje · Vježba za test</footer>
+<script>
+"use strict";
+/* ===== TEKST ===== */
+const PARAS=[
+{n:0,en:"When you travel, only take what you really need. Things like a few shirts, trousers, slippers, a toothbrush, etc. are all must-haves. Try not to take your entire wardrobe with you. You don’t always need to look up to date – sometimes it’s better to keep it simple. Also, be ready to quickly unpack. When you arrive somewhere, get some rest before you go out. Trips make you really, really tired. It’s all about the place, not what you wear.",
+ hr:"Kad putuješ, ponesi samo ono što ti stvarno treba. Stvari poput nekoliko majica, hlača, papuča, četkice za zube i slično nužne su. Pokušaj ne ponijeti cijeli ormar odjeće. Ne moraš uvijek izgledati moderno – ponekad je bolje biti jednostavan. Također, budi spreman brzo raspakirati stvari. Kad negdje stigneš, odmori se prije nego što izađeš. Putovanja te jako, jako umaraju. Najvažnije je mjesto, a ne ono što nosiš.",
+ a:'B',ev:'only take what you really need'},
+{n:1,en:"Hi, Chloe! You can call me Raff for short. It has been a while since I was last interviewed so please don’t mind my answers. First and foremost, I’m mostly into travelling. It has been my passion since childhood. Second, I really like writing, particularly texts about my trips to different places. My younger sister is a fantastic artist, though. It looks like art, or at least some of it, runs in the family. Third, I love photography. Photos can add something more to a text, which is why my blog is something like a photo gallery with long descriptions.",
+ hr:"Bok, Chloe! Možeš me kratko zvati Raff. Prošlo je neko vrijeme otkad su me zadnji put intervjuirali, pa mi nemoj zamjeriti na odgovorima. Prije svega, najviše volim putovati. To mi je strast od djetinjstva. Drugo, jako volim pisati, posebno tekstove o svojim putovanjima na različita mjesta. Moja mlađa sestra je, doduše, fantastična umjetnica. Čini se da je umjetnost, ili barem dio nje, u obitelji. Treće, volim fotografiju. Fotografije mogu tekstu dodati nešto više i zato je moj blog nešto poput galerije fotografija s dugim opisima.",
+ a:'C',ev:'my blog is something like a photo gallery with long descriptions',why:'Raff objašnjava kako je postao bloger: voli putovati, pisati i fotografirati – i sve to spaja u svom blogu.'},
+{n:2,en:"I have never liked expensive things. Don’t get me wrong: I don’t like the cheapest things either but spending a lot of money on something that lasts for only a short while has never been my cup of tea. I also think that people should do what they like the most. If you like travelling, go for it! If you’re into sports, great! The worst thing you can do is – nothing.",
+ hr:"Nikad nisam volio skupe stvari. Nemoj me krivo shvatiti: ne volim ni najjeftinije stvari, ali trošiti puno novca na nešto što traje kratko nikad mi nije bilo po volji. Također mislim da ljudi trebaju raditi ono što najviše vole. Ako voliš putovati – samo naprijed! Ako voliš sport – super! Najgore što možeš raditi je – ništa.",
+ a:'H',ev:'spending a lot of money on something that lasts for only a short while has never been my cup of tea',why:'Govori o novcu: ne voli skupe stvari i ne želi trošiti puno na nešto što kratko traje.'},
+{n:3,en:"School has always been my family’s top priority. There were times when I thought I would fail a test, but I did my best not to. I really like our English, geography and visual arts classes. Teaching them is not the easiest thing to do, which is why I really appreciate our teachers. Believe me when I say this, but sometimes I really miss everyday classes, exams, PE… Routine is something most people don’t even think about.",
+ hr:"Škola je mojoj obitelji uvijek bila na prvom mjestu. Bilo je trenutaka kad sam mislio da ću pasti test, ali dao sam sve od sebe da ne padnem. Jako volim naše satove engleskog, geografije i likovne kulture. Predavati te predmete nije lako i zato jako cijenim naše nastavnike. Vjeruj mi, ali ponekad mi stvarno nedostaju svakodnevni satovi, ispiti, tjelesni… Rutina je nešto o čemu većina ljudi uopće ne razmišlja.",
+ a:'E',ev:'sometimes I really miss everyday classes, exams, PE',why:'Ključna riječ je „miss” (nedostajati): kad putuje, nedostaju mu svakodnevni satovi i rutina.'},
+{n:4,en:"I like watching TV, surfing the Internet and particularly watching YouTube videos. It’s there that I mostly come across new places my family and I could visit in the near future. Of course, sitting and looking in the same direction too much can give you headaches, but I often just go for a walk instead. Laziness is not the word that comes to people’s minds first when they think of me. I always do something. It relaxes me.",
+ hr:"Volim gledati televiziju, surfati internetom, a posebno gledati videozapise na YouTubeu. Ondje najčešće naiđem na nova mjesta koja bismo moja obitelj i ja mogli posjetiti u bliskoj budućnosti. Naravno, predugo sjedenje i gledanje u isti smjer može izazvati glavobolju, ali tada često jednostavno odem u šetnju. Lijenost nije riječ koja ljudima prva padne na pamet kad pomisle na mene. Uvijek nešto radim. To me opušta.",
+ a:'I',ev:'I like watching TV, surfing the Internet and particularly watching YouTube videos',why:'Nabraja što radi u slobodno vrijeme: TV, internet, YouTube, šetnja.'},
+{n:5,en:"I have always wanted to visit Thailand. I think it’s one of the most beautiful places in the world. It’s peaceful, quiet, and what I like the most about it, is that it’s a great family destination. It doesn’t cost a lot to go there, and the things you can see are truly beautiful. Feel free to join me in my travels! Remember: never stop taking steps forward!",
+ hr:"Oduvijek sam želio posjetiti Tajland. Mislim da je to jedno od najljepših mjesta na svijetu. Miran je i tih, a ono što mi se najviše sviđa jest to što je odlično odredište za obitelji. Ne košta puno otići onamo, a ono što možeš vidjeti zaista je prekrasno. Slobodno mi se pridruži na putovanjima! Zapamti: nikad ne prestaj ići naprijed!",
+ a:'D',ev:'I have always wanted to visit Thailand',why:'„I have always wanted to visit” = „Oduvijek sam želio posjetiti” – isto kao u pitanju D.'}
+];
+const QS={A:['How do you make travelling safe enough?','Kako putovanje činiš dovoljno sigurnim?'],B:['What equipment is required for travelling?','Koja je oprema potrebna za putovanje?'],C:['How did you decide to become a blogger?','Kako si odlučio postati bloger?'],D:['Where have you always wanted to travel?','Kamo si oduvijek želio putovati?'],E:['What do you miss the most when you’re not in class?','Što ti najviše nedostaje kad nisi na nastavi?'],F:['What do you usually do at school?','Što obično radiš u školi?'],G:['What does your family think about travelling?','Što tvoja obitelj misli o putovanju?'],H:['How much should we spend on things we like?','Koliko bismo trebali trošiti na stvari koje volimo?'],I:['Have you got any free-time activities?','Imaš li aktivnosti u slobodno vrijeme?']};
+const UNUSED={A:'Nigdje ne govori o sigurnosti (safe).',F:'Spominje školu (odlomak 3), ali ne opisuje što obično radi u školi – nego što mu nedostaje.',G:'Spominje obitelj, ali ne govori što obitelj misli o putovanju.'};
+
+const MC=[
+{q:"What has been Rafferty’s passion since childhood?",o:['Travelling.','Writing.','Photography.'],a:0,p:1,ev:'It has been my passion since childhood',hr:'Što je Raffova strast od djetinjstva?'},
+{q:"Raff thinks that photos…",o:['make blogs colourful.','make texts better.','make readers happy.'],a:1,p:1,ev:'Photos can add something more to a text',hr:'Raff misli da fotografije…'},
+{q:"He believes that things we like doing shouldn’t be…",o:['too dangerous.','too adventurous.','too expensive.'],a:2,p:2,ev:'I have never liked expensive things',hr:'Smatra da stvari koje volimo raditi ne bi smjele biti…'},
+{q:"Which classes are among Raff’s favourites?",o:['PE and computer science.','Languages and visual arts.','Computer science and languages.'],a:1,p:3,ev:'I really like our English, geography and visual arts classes',hr:'Koji su među Raffovim omiljenim predmetima?',why:'English je jezik (language) → languages and visual arts.'},
+{q:"He thinks that routine is…",o:['not something people think about a lot.','extremely important.','not very important.'],a:0,p:3,ev:'Routine is something most people don’t even think about',hr:'Misli da je rutina…'},
+{q:"What does he mostly like doing in his free time?",o:['Using a PC.','Walking.','Nothing.'],a:0,p:4,ev:'surfing the Internet and particularly watching YouTube videos',hr:'Što najviše voli raditi u slobodno vrijeme?',why:'Internet i YouTube = korištenje računala. U šetnju ide samo kad ga zaboli glava.'},
+{q:"Raff wants to visit Thailand mostly because…",o:['of its beauty and peace.','of its cheap prices.','it’s family-oriented.'],a:2,p:5,ev:'what I like the most about it, is that it’s a great family destination',hr:'Raff želi posjetiti Tajland najviše zato što…',why:'„what I like the MOST” – najviše mu se sviđa to što je odredište za obitelji. Ljepota i cijena su spomenute, ali nisu ono najvažnije.'}
+];
+const TF=[
+{q:'Raff has an older sister who is an artist.',a:false,p:1,ev:'My younger sister is a fantastic artist',hr:'Sestra je MLAĐA (younger).'},
+{q:'Raff says you should take your whole wardrobe on a trip.',a:false,p:0,ev:'Try not to take your entire wardrobe with you',hr:'Kaže da NE nosiš cijeli ormar.'},
+{q:'After you arrive somewhere, you should rest first.',a:true,p:0,ev:'get some rest before you go out',hr:'Prvo se odmori, pa izađi.'},
+{q:'Raff likes the cheapest things.',a:false,p:2,ev:'I don’t like the cheapest things either',hr:'Ne voli ni najjeftinije stvari.'},
+{q:'In Raff’s opinion, doing nothing is the worst thing.',a:true,p:2,ev:'The worst thing you can do is – nothing',hr:'Najgore je ne raditi ništa.'},
+{q:'School is very important to Raff’s family.',a:true,p:3,ev:'School has always been my family’s top priority',hr:'Škola im je na prvom mjestu.'},
+{q:'Raff never worried about failing a test.',a:false,p:3,ev:'There were times when I thought I would fail a test',hr:'Ponekad je mislio da će pasti test.'},
+{q:'Raff finds new places to visit on YouTube.',a:true,p:4,ev:'It’s there that I mostly come across new places',hr:'Na YouTubeu nalazi nova mjesta.'},
+{q:'People think Raff is lazy.',a:false,p:4,ev:'Laziness is not the word that comes to people’s minds first',hr:'Ljudi ga NE smatraju lijenim.'},
+{q:'It is expensive to travel to Thailand.',a:false,p:5,ev:'It doesn’t cost a lot to go there',hr:'Ne košta puno.'}
+];
+const WORDS=[
+['must-have','nešto nužno, obavezno','Slippers and a toothbrush are must-haves.','Papuče i četkica za zube su nužne.'],
+['wardrobe','ormar; sva odjeća (garderoba)','Don’t take your entire wardrobe.','Ne nosi cijeli ormar odjeće.'],
+['up to date','moderan, u trendu','You don’t always need to look up to date.','Ne moraš uvijek izgledati moderno.'],
+['keep it simple','neka bude jednostavno','Sometimes it’s better to keep it simple.','Ponekad je bolje da bude jednostavno.'],
+['unpack','raspakirati','Be ready to quickly unpack.','Budi spreman brzo raspakirati.'],
+['passion','strast','Travelling has been my passion.','Putovanje mi je strast.'],
+['childhood','djetinjstvo','It has been my passion since childhood.','To mi je strast od djetinjstva.'],
+['particularly','posebno, osobito','I like writing, particularly about trips.','Volim pisati, posebno o putovanjima.'],
+['it runs in the family','to je u obitelji (nasljedno)','It looks like art runs in the family.','Čini se da je umjetnost u obitelji.'],
+['description','opis','A photo gallery with long descriptions.','Galerija fotografija s dugim opisima.'],
+['expensive','skup','I have never liked expensive things.','Nikad nisam volio skupe stvari.'],
+['cheap','jeftin','I don’t like the cheapest things either.','Ne volim ni najjeftinije stvari.'],
+['last','trajati','Something that lasts for only a short while.','Nešto što traje samo kratko.'],
+['not my cup of tea','nije po mom ukusu','Shopping has never been my cup of tea.','Kupovina mi nikad nije bila po volji.'],
+['go for it!','samo naprijed!','If you like travelling, go for it!','Ako voliš putovati – samo naprijed!'],
+['top priority','glavni prioritet, na prvom mjestu','School has always been our top priority.','Škola nam je uvijek bila na prvom mjestu.'],
+['fail a test','pasti test','I thought I would fail a test.','Mislio sam da ću pasti test.'],
+['do my best','dati sve od sebe','I did my best.','Dao sam sve od sebe.'],
+['appreciate','cijeniti','I really appreciate our teachers.','Jako cijenim naše nastavnike.'],
+['miss','nedostajati','I miss everyday classes.','Nedostaju mi svakodnevni satovi.'],
+['routine','rutina, svakodnevica','Routine is something people don’t think about.','O rutini ljudi ne razmišljaju.'],
+['come across','naići na','I come across new places on YouTube.','Na YouTubeu naiđem na nova mjesta.'],
+['in the near future','u bliskoj budućnosti','We could visit it in the near future.','Mogli bismo ga posjetiti uskoro.'],
+['headache','glavobolja','Too much screen time can give you headaches.','Previše ekrana može izazvati glavobolju.'],
+['go for a walk','ići u šetnju','I often just go for a walk.','Često jednostavno odem u šetnju.'],
+['laziness','lijenost','Laziness is not the word for me.','Lijenost nije riječ za mene.'],
+['relax','opustiti','It relaxes me.','To me opušta.'],
+['peaceful','miran','Thailand is peaceful and quiet.','Tajland je miran i tih.'],
+['destination','odredište','It’s a great family destination.','Odlično je odredište za obitelji.'],
+['feel free to','slobodno (učini nešto)','Feel free to join me!','Slobodno mi se pridruži!'],
+['equipment','oprema','What equipment do you need?','Koja ti je oprema potrebna?'],
+['required','potreban, obavezan','Is a passport required?','Je li potrebna putovnica?']
+];
+const STK=[['vocab','📚','Ruksak riječi','🎒','#43cea2','#185a9d','Riječi: kviz ≥ 80 %'],['match','🧩','Avion','✈️','#2f6fd6','#6b4ce6','Zadatak 1 (spajanje) ≥ 80 %'],['mc','✅','Fotoaparat','📸','#f2994a','#e0567a','Zadatak 2 (A, B, C) ≥ 80 %'],['tf','✔️','Kofer','🧳','#11998e','#38ef7d','True/False ≥ 80 %'],['test','🏆','Tajland','🏝️','#f5b301','#ff7a00','Mini-test ≥ 80 %']];
+
+/* ===== POMOĆNO ===== */
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='engU2raff_v1';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+function updCnt(){$('cnt').textContent=Object.keys(ST).length+'/'+STK.length}
+function stkHTML(s){const has=ST[s[0]];return `<div class="stk${has?'':' lock'}" style="background:linear-gradient(145deg,${s[4]},${s[5]})"><div class="se">${s[3]}</div><div class="sn">${has?s[2]:'?'}</div><div class="sa">${has?'✔ ':'🔒 '}${s[6]}</div></div>`}
+function award(id){if(ST[id])return;ST[id]=1;try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}updCnt();const s=STK.find(x=>x[0]===id);confetti();
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><h2>🎉 Nova sličica!</h2>${stkHTML(s)}<div class="muted">Imaš ${Object.keys(ST).length} od ${STK.length}.</div><div class="actions" style="justify-content:center"><button class="btn l" data-a="c">Nastavi</button><button class="btn" data-a="a">🖼️ Album</button></div></div>`;
+ setTimeout(()=>document.body.appendChild(m),400);m.querySelector('[data-a=c]').onclick=()=>m.remove();m.querySelector('[data-a=a]').onclick=()=>{m.remove();album()}}
+function confetti(){const c=['#2f6fd6','#e0567a','#f5b301','#13906b','#6b4ce6'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+let VOICE=null;function lv(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis' in window){lv();speechSynthesis.onvoiceschanged=lv}
+function say(t,r=.9){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=r;speechSynthesis.speak(u)}
+function nav(w){['nTx','nM','nC','nX','nW','nA'].forEach(id=>$(id).classList.toggle('on',id===w));if('speechSynthesis' in window)speechSynthesis.cancel();window.scrollTo(0,0)}
+function gloss(t){let s=esc(t);const store=[];[...WORDS].sort((a,b)=>b[0].length-a[0].length).forEach(w=>{const k=w[0].replace(/^(it |not my |a )/,'').replace(/!$/,'');if(k.length<4)return;
+ const re=new RegExp('\\b('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i');s=s.replace(re,m=>{store.push(`<span class="vw" data-hr="${esc(w[1])}">${m}</span>`);return '\u0001'+(store.length-1)+'\u0002'})});
+ return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>store[+i])}
+function evHTML(t,ev){const s=esc(t),e=esc(ev),i=s.indexOf(e);return i<0?s:s.slice(0,i)+'<span class="ev">'+e+'</span>'+s.slice(i+e.length)}
+function chipGroup(c,opts){let sel=null,lock=false;c.innerHTML=opts.map((o,i)=>`<button class="chip" data-i="${i}">${o}</button>`).join('');
+ c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(lock)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i});
+ return{get:()=>sel,mark(cor){lock=true;c.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i;b.classList.remove('sel');if(i===cor)b.classList.add('good');else if(i===sel)b.classList.add('bad')})}}}
+function scoreBox(p,m,id){const pct=Math.round(p/m*100);if(pct>=80)award(id);return `<div class="score">Rezultat: ${p} / ${m} (${pct} %) ${pct>=90?'🌟 Excellent!':pct>=80?'👍 Great!':'💪 Pokušaj ponovno!'}<br><span style="font-size:.95rem;font-weight:600">${pct>=80?'Sličica je tvoja! 🖼️':'Za sličicu trebaš barem 80 %.'}</span></div>`}
+
+/* ===== STRANICE ===== */
+function home(){nav('');
+ app.innerHTML=`<div class="card"><h2>Priprema za test – čitanje 📖</h2><p class="muted">Chloe je za školske novine intervjuirala Rafferty (Raffa). Prvo pročitaj tekst (možeš uključiti prijevod i slušati ga), zatim riješi zadatke kao na testu. Za svaki zadatak riješen s barem 80 % točnih dobivaš sličicu.</p>
+ <div class="tip">💡 <b>Savjet za test:</b> u svakom pitanju podcrtaj ključnu riječ (npr. <i>miss, spend, always wanted</i>) i potraži je – ili riječ sličnog značenja – u tekstu.</div></div>
+ <div class="grid">
+ <button class="tile" data-g="text"><span class="ic">📖</span><span><b>Tekst s prijevodom</b><small>Čitaj, slušaj, pogledaj prijevod</small></span></button>
+ <button class="tile" data-g="match"><span class="ic">🧩</span><span><b>Zadatak 1: spoji pitanja s odlomcima</b><small>A–I → 1–5 (3 pitanja višak)</small>${ST.match?'<span class="got">✔ sličica</span>':''}</span></button>
+ <button class="tile" data-g="mc"><span class="ic">✅</span><span><b>Zadatak 2: zaokruži A, B ili C</b><small>7 pitanja</small>${ST.mc?'<span class="got">✔ sličica</span>':''}</span></button>
+ <button class="tile" data-g="tf"><span class="ic">✔️</span><span><b>Dodatno: True or False</b><small>10 tvrdnji za vježbu</small>${ST.tf?'<span class="got">✔ sličica</span>':''}</span></button>
+ <button class="tile" data-g="words"><span class="ic">📚</span><span><b>Riječi iz teksta</b><small>${WORDS.length} riječi + kviz</small>${ST.vocab?'<span class="got">✔ sličica</span>':''}</span></button>
+ <button class="tile" data-g="test"><span class="ic">🏆</span><span><b>Mini-test</b><small>Sve izmiješano, bez prijevoda</small>${ST.test?'<span class="got">✔ sličica</span>':''}</span></button>
+ <button class="tile" data-g="album"><span class="ic">🖼️</span><span><b>Album sličica</b><small>${Object.keys(ST).length} / ${STK.length}</small></span></button></div>`;
+ const G={text,match,mc,tf,words,test,album};app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>G[b.dataset.g]())}
+
+function text(){nav('nTx');
+ app.innerHTML=`<div class="card"><h2>Chloe’s interview with Rafferty</h2><p class="muted">Riječi s točkastom crtom pokazuju prijevod kad zadržiš miš na njima ili ih dodirneš.</p><div class="actions"><button class="btn l" id="tAll">🇭🇷 Prikaži sve prijevode</button><button class="btn l" id="sAll">🔊 Pročitaj cijeli tekst</button><button class="btn l" id="stop">⏹</button></div></div>
+ ${PARAS.map(p=>`<div class="para"><div><span class="pn">${p.n}</span>${p.n===0?'<span class="muted">(primjer)</span>':''} <button class="btn l s" data-sp="${p.n}">🔊</button> <button class="btn l s" data-tr="${p.n}">🇭🇷 prijevod</button></div><div class="ptext" style="margin-top:6px">${gloss(p.en)}</div><div class="trl" id="tr${p.n}">${p.hr}</div></div>`).join('')}
+ <div class="actions"><button class="btn" id="go">🧩 Riješi Zadatak 1 ▸</button></div>`;
+ let all=false;$('tAll').onclick=()=>{all=!all;document.querySelectorAll('.trl').forEach(t=>t.classList.toggle('show',all));$('tAll').textContent=all?'🇭🇷 Sakrij prijevode':'🇭🇷 Prikaži sve prijevode'};
+ $('sAll').onclick=()=>{speechSynthesis.cancel();PARAS.forEach(p=>{const u=new SpeechSynthesisUtterance(p.en);u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=.9;speechSynthesis.speak(u)})};$('stop').onclick=()=>speechSynthesis.cancel();
+ app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>say(PARAS[+b.dataset.sp].en));app.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>$('tr'+b.dataset.tr).classList.toggle('show'));
+ app.querySelectorAll('.vw').forEach(v=>v.onclick=()=>v.classList.toggle('show'));$('go').onclick=match}
+
+function match(){nav('nM');const letters=Object.keys(QS);
+ app.innerHTML=`<div class="card" id="qbox"><h2>🧩 Zadatak 1</h2><p>Read the text and match the questions (A–I) to the paragraphs (1–5). There are <b>three</b> questions that you do not need.</p>
+ <div class="actions" style="margin:0 0 8px"><button class="btn l s" id="qhr">🇭🇷 prijevod pitanja</button></div><div class="qlist">${letters.map(l=>`<div id="q${l}"><b>${l}</b> ${esc(QS[l][0])}<span class="hr">${QS[l][1]}</span></div>`).join('')}</div></div>
+ ${PARAS.map(p=>`<div class="para" id="p${p.n}"><div><span class="pn">${p.n}</span> ${p.n===0?'<b>B</b> <span class="muted">(primjer – već riješeno)</span>':`<select data-p="${p.n}"><option value="">– odaberi pitanje –</option>${letters.map(l=>`<option>${l}</option>`).join('')}</select>`} <button class="btn l s" data-tr="${p.n}">🇭🇷</button></div><div class="ptext" style="margin-top:6px" id="pt${p.n}">${esc(p.en)}</div><div class="trl" id="tr${p.n}">${p.hr}</div><div id="fb${p.n}"></div></div>`).join('')}
+ <div id="res"></div><div class="actions"><button class="btn p" id="chk">Provjeri ✔</button></div>`;
+ $('qhr').onclick=()=>$('qbox').classList.toggle('showhr');
+ app.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>$('tr'+b.dataset.tr).classList.toggle('show'));
+ const upd=()=>{const used=[...app.querySelectorAll('select')].map(s=>s.value).concat('B');letters.forEach(l=>$('q'+l).classList.toggle('used',used.includes(l)))};
+ app.querySelectorAll('select').forEach(s=>s.onchange=upd);upd();
+ $('chk').onclick=()=>{let p=0;PARAS.slice(1).forEach(P=>{const s=app.querySelector(`[data-p="${P.n}"]`),ok=s.value===P.a;if(ok)p++;s.disabled=true;
+   $('p'+P.n).classList.add(ok?'okq':'badq');$('pt'+P.n).innerHTML=evHTML(P.en,P.ev);
+   $('fb'+P.n).innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ Točno!':'✘ Točno je <b>'+P.a+'</b>.'} <b>${P.a}</b> – ${esc(QS[P.a][0])}<br>🔎 ${P.why}</div>`});
+  $('res').innerHTML=scoreBox(p,5,'match')+`<div class="card"><b>Pitanja koja nisu potrebna:</b><br>${Object.entries(UNUSED).map(([k,v])=>`<b>${k}</b> – ${esc(QS[k][0])} → ${v}`).join('<br>')}</div>`;
+  $('chk').outerHTML='<button class="btn" id="ag">↺ Ponovno</button> <button class="btn l" id="nx">✅ Zadatak 2 ▸</button>';$('ag').onclick=match;$('nx').onclick=mc;$('res').scrollIntoView({behavior:'smooth'})}}
+
+function qset(title,intro,items,makeOpts,id,again,nextBtn){
+ app.innerHTML=`<div class="card"><h2>${title}</h2><p>${intro}</p><div class="actions" style="margin:0"><button class="btn l s" id="showTxt">📖 Prikaži tekst</button></div><div id="txt" style="display:none;margin-top:10px">${PARAS.map(p=>`<p><span class="pn" style="width:24px;height:24px;font-size:.8rem">${p.n}</span>${esc(p.en)}</p>`).join('')}</div></div><div id="qs"></div><div id="res"></div><div class="actions" id="act"><button class="btn p" id="chk">Provjeri ✔</button></div>`;
+ $('showTxt').onclick=()=>{const t=$('txt');t.style.display=t.style.display==='none'?'block':'none'};
+ const qs=items.map((it,i)=>{const d=document.createElement('div');d.className='qq';const o=makeOpts(it);
+  d.innerHTML=`<div class="qt"><span class="qn">${i+1}.</span>${esc(it.q)}</div><div class="chips"></div><div class="actions" style="margin-top:6px"><button class="btn l s" data-h>💡 Trag</button><button class="btn l s" data-r>🇭🇷</button></div><div class="fbx"></div>`;
+  const g=chipGroup(d.querySelector('.chips'),o.opts);
+  d.querySelector('[data-h]').onclick=()=>{d.querySelector('.fbx').innerHTML=`<div class="fb hint">💡 Pogledaj odlomak <b>${it.p}</b>.</div>`};
+  d.querySelector('[data-r]').onclick=()=>{d.querySelector('.fbx').innerHTML=`<div class="fb hint">🇭🇷 ${esc(it.hr)}</div>`};
+  $('qs').appendChild(d);return{d,g,cor:o.cor,it}});
+ $('chk').onclick=()=>{let p=0;qs.forEach(({d,g,cor,it})=>{const ok=g.get()===cor;if(ok)p++;g.mark(cor);d.classList.add(ok?'okq':'badq');d.querySelectorAll('.btn.s').forEach(b=>b.remove());
+   const P=PARAS[it.p];d.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ Točno!':'✘ Netočno.'} 🔎 Odlomak ${it.p}: „<span class="ev">${esc(it.ev)}</span>”${it.why?'<br>'+it.why:''}${it.a===true||it.a===false?'<br>'+esc(it.hr):''}</div>`});
+  $('res').innerHTML=scoreBox(p,qs.length,id);$('act').innerHTML=`<button class="btn" id="ag">↺ Ponovno</button>${nextBtn?nextBtn[0]:''}`;$('ag').onclick=again;if(nextBtn)$('nb').onclick=nextBtn[1];$('res').scrollIntoView({behavior:'smooth'})}}
+
+function mc(){nav('nC');qset('✅ Zadatak 2','Read the interview again. Circle the correct answer: A, B, or C.',MC,it=>({opts:it.o.map((o,i)=>'ABC'[i]+') '+esc(o)),cor:it.a}),'mc',mc,['<button class="btn l" id="nb">✔️ True/False ▸</button>',tf])}
+function tf(){nav('nX');qset('✔️ True or False?','Dodatna vježba: je li tvrdnja točna (True) ili netočna (False)?',sh(TF),it=>({opts:['True','False'],cor:it.a?0:1}),'tf',tf,['<button class="btn l" id="nb">🏆 Mini-test ▸</button>',test])}
+
+function words(){nav('nW');
+ app.innerHTML=`<div class="card"><h2>📚 Riječi iz teksta</h2><p class="muted">Klikni karticu: čut ćeš riječ i rečenicu, a pojavit će se prijevod rečenice.</p><div class="actions"><button class="btn p" id="q1">🇬🇧→🇭🇷 Kviz</button><button class="btn p" id="q2">🇭🇷→🇬🇧 Kviz</button></div></div>
+ <div class="words">${WORDS.map((w,i)=>`<div class="wd" data-i="${i}"><b>${esc(w[0])}</b> – ${esc(w[1])}<div class="ex">💬 ${esc(w[2])}</div><div class="trl" style="font-size:.85rem">🇭🇷 ${esc(w[3])}</div></div>`).join('')}</div>`;
+ app.querySelectorAll('.wd').forEach(el=>el.onclick=()=>{const w=WORDS[+el.dataset.i];el.querySelector('.trl').classList.toggle('show');say(w[0]+'. '+w[2],.85)});
+ $('q1').onclick=()=>quiz(false);$('q2').onclick=()=>quiz(true)}
+function quiz(rev){const N=10,items=sh(WORDS).slice(0,N);let i=0,sc=0;
+ function draw(){if(i>=N){app.innerHTML=`<button class="btn l s" id="bk">← Riječi</button>${scoreBox(sc,N,'vocab')}<div class="actions" style="justify-content:center"><button class="btn" id="ag">↺ Ponovno</button></div>`;$('bk').onclick=words;$('ag').onclick=()=>quiz(rev);return}
+  const w=items[i],opts=sh([w,...sh(WORDS.filter(x=>x!==w)).slice(0,3)]),cor=opts.indexOf(w);
+  app.innerHTML=`<button class="btn l s" id="bk">← Riječi</button><div class="card quizbox" style="margin-top:10px"><div class="prog"><div style="width:${i/N*100}%"></div></div><div class="muted">${i+1} / ${N} · bodovi: ${sc}</div><div class="prompt">${esc(rev?w[1]:w[0])}</div><div class="muted">${rev?'Kako se kaže na engleskom?':'Što znači?'}</div><div class="chips" id="ch" style="margin-top:12px"></div><div id="f"></div></div>`;
+  $('bk').onclick=words;const g=chipGroup($('ch'),opts.map(o=>esc(rev?o[0]:o[1])));
+  $('ch').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{if($('nq'))return;const ok=g.get()===cor;if(ok)sc++;g.mark(cor);say(w[0],.85);
+   $('f').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ Correct!':'✘ Točno: <b>'+esc(rev?w[0]:w[1])+'</b>'}<br>💬 ${esc(w[2])} <i>(${esc(w[3])})</i></div><div class="actions" style="justify-content:center"><button class="btn" id="nq">Dalje ▸</button></div>`;$('nq').onclick=()=>{i++;draw()};$('nq').focus()}))}
+ draw()}
+
+function test(){nav('');
+ const items=[...sh(MC).slice(0,4),...sh(TF).slice(0,4)];
+ app.innerHTML=`<div class="card"><h2>🏆 Mini-test</h2><p>Kao na pravom testu: <b>bez prijevoda i bez tragova</b>. Prvo spoji odlomke s pitanjima, pa odgovori na pitanja.</p><p class="muted">Pitanja: ${Object.keys(QS).map(l=>`<b>${l}</b> ${esc(QS[l][0])}`).join(' · ')}</p></div>
+ ${PARAS.slice(1).map(p=>`<div class="para" id="p${p.n}"><div><span class="pn">${p.n}</span><select data-p="${p.n}"><option value="">–</option>${Object.keys(QS).map(l=>`<option>${l}</option>`).join('')}</select></div><div class="ptext" style="margin-top:6px">${esc(p.en)}</div><div id="fb${p.n}"></div></div>`).join('')}<div id="qs"></div><div id="res"></div><div class="actions" id="act"><button class="btn p" id="chk">Provjeri ✔</button></div>`;
+ const qs=items.map((it,i)=>{const d=document.createElement('div');d.className='qq';const tfq=typeof it.a==='boolean';const opts=tfq?['True','False']:it.o.map((o,k)=>'ABC'[k]+') '+esc(o)),cor=tfq?(it.a?0:1):it.a;
+  d.innerHTML=`<div class="qt"><span class="qn">${i+1}.</span>${esc(it.q)}</div><div class="chips"></div><div class="fbx"></div>`;const g=chipGroup(d.querySelector('.chips'),opts);$('qs').appendChild(d);return{d,g,cor,it}});
+ $('chk').onclick=()=>{let p=0,m=5+qs.length;PARAS.slice(1).forEach(P=>{const s=app.querySelector(`[data-p="${P.n}"]`),ok=s.value===P.a;if(ok)p++;s.disabled=true;$('p'+P.n).classList.add(ok?'okq':'badq');$('fb'+P.n).innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔':'✘ Točno je <b>'+P.a+'</b>.'} „<span class="ev">${esc(P.ev)}</span>”</div>`});
+  qs.forEach(({d,g,cor,it})=>{const ok=g.get()===cor;if(ok)p++;g.mark(cor);d.classList.add(ok?'okq':'badq');d.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔':'✘'} Odlomak ${it.p}: „<span class="ev">${esc(it.ev)}</span>”</div>`});
+  $('res').innerHTML=scoreBox(p,m,'test');$('act').innerHTML='<button class="btn" id="ag">↺ Novi mini-test</button>';$('ag').onclick=test;$('res').scrollIntoView({behavior:'smooth'})}}
+
+function album(){nav('nA');app.innerHTML=`<div class="card"><h2>🖼️ Album sličica</h2><p class="muted">Skupljeno: <b>${Object.keys(ST).length}</b> od ${STK.length}. Sličicu dobivaš kad zadatak riješiš s barem 80 % točnih. Klikni praznu sličicu i kreni!</p></div><div class="agrid">${STK.map(s=>`<div data-s="${s[0]}" style="cursor:pointer">${stkHTML(s)}</div>`).join('')}</div><div class="actions"><button class="btn l s" id="rs">↺ Obriši album</button></div>`;
+ const G={vocab:words,match,mc,tf,test};app.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>G[el.dataset.s]());
+ $('rs').onclick=()=>{if(confirm('Obrisati sve sličice?')){ST={};try{localStorage.removeItem(KEY)}catch(e){}updCnt();album()}}}
+
+$('hl').onclick=home;$('nTx').onclick=text;$('nM').onclick=match;$('nC').onclick=mc;$('nX').onclick=tf;$('nW').onclick=words;$('nA').onclick=album;
+updCnt();home();
+</script>
+</body>
+</html>
