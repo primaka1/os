@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemija 7 – Smjese tvari: priprema za test</title>
+<style>
+:root{--bg:#f6f8f4;--ink:#24302b;--muted:#5f6d67;--pri:#2e7d6b;--ok:#13906b;--bad:#d14b4b;--line:#e1e7e2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#2e7d6b,#2e86de 70%,#8e44ad);color:#fff;padding:10px 14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px rgba(20,60,50,.25)}
+header h1{margin:0;font-size:1.1rem;flex:1;min-width:190px;cursor:pointer}
+.nb{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.nb.on,.nb:hover{background:#fff;color:var(--pri)}
+main{max-width:960px;margin:0 auto;padding:18px 14px 70px}
+.card{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,60,50,.08)}
+h2{margin:0 0 6px}h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(30,60,50,.08);font:inherit;color:inherit;display:flex;gap:12px;align-items:center}
+.tile:hover{border-color:#a9d6c9}
+.tile .ic{font-size:1.8rem;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff}
+.tile b{display:block;line-height:1.25}.tile small{color:var(--muted)}
+.tile .got{display:block;font-size:.8rem;font-weight:700;color:var(--ok)}
+.tile.lockt .got{color:#999}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #1e5a4c}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1e5a4c}
+.btn.l{background:#e4f1ec;color:var(--pri);box-shadow:0 3px 0 #c3ddd3}
+.btn.v{background:#8e44ad;box-shadow:0 3px 0 #632f7a}
+.btn.s{padding:5px 11px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.head{border-radius:18px;padding:16px 20px;color:#fff;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.head .hi{font-size:2.4rem}
+.head h2{margin:0}
+.bit{border-left:6px solid var(--c,#2e7d6b)}
+.bit h3{color:var(--c,#2e7d6b)}
+.bit ul{margin:4px 0;padding-left:22px}.bit li{margin:4px 0}
+.zap{background:#fff6d6;border-radius:12px;padding:10px 14px;margin-top:8px}
+.zap::before{content:"⭐ Zapamti: ";font-weight:800}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef5f2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#f4f8f6;border-radius:12px;padding:10px 12px}
+.formula{font-size:1.25rem;font-weight:700;text-align:center;background:#eef4ff;border-radius:12px;padding:10px;margin:6px 0}
+.ph{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0 2px}
+.ph div{flex:1;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.phl{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700}
+.qq{background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:10px;box-shadow:0 3px 12px rgba(30,60,50,.07);border-left:6px solid #cfe2da}
+.qq.okq{border-left-color:var(--ok)}.qq.badq{border-left-color:var(--bad)}
+.qn{font-weight:800;color:var(--pri);margin-right:6px}
+.qt{font-size:1.06rem;margin-bottom:8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font:inherit;font-size:.97rem;padding:6px 13px;border-radius:999px;border:2px solid #cfe2da;background:#fff;cursor:pointer;color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--pri)}
+.chip.sel{background:#2e86de;border-color:#2e86de;color:#fff}
+.chip.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through}
+.num{font:inherit;font-size:1.05rem;width:130px;padding:6px 10px;border:2px solid #cfe2da;border-radius:10px;text-align:center}
+.num.good{border-color:var(--ok);background:#e6f7f0}.num.bad{border-color:var(--bad);background:#fdeaea}
+.fb{margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:#e6f7f0;color:#0b6b4e}.fb.bad{background:#fdeaea;color:#922}
+.score{font-size:1.25rem;font-weight:800;text-align:center;padding:14px;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(30,60,50,.08);margin:12px 0}
+.mapwrap{background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 16px rgba(30,60,50,.08);overflow-x:auto}
+.mapwrap svg{width:100%;min-width:720px;height:auto;display:block}
+.mapwrap svg .bn{cursor:pointer}
+.newb{animation:grow 1.2s ease}
+@keyframes grow{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;background:rgba(20,40,35,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;padding:22px;max-width:360px;width:100%;text-align:center}
+.mbox .bigi{font-size:4rem}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+@media print{header,footer,.actions,.noprint{display:none!important}body{background:#fff}.mapwrap{box-shadow:none}.mapwrap svg{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="hl">🧪 Smjese tvari – priprema za test</h1>
+<button class="nb" id="nH">🏠 Početna</button>
+<button class="nb" id="nMap">🧠 Umna mapa <span id="cnt">0/5</span></button>
+<button class="nb" id="nT">📝 Probni test</button>
+</header>
+<main id="app"></main>
+<footer>Kemija · 7. razred · 3. Smjese tvari (3.1 – 3.5)</footer>
+<script>
+"use strict";
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dec=x=>String(+x.toFixed(2)).replace('.',',');
+
+/* ================= CJELINE ================= */
+const SEC=[
+{id:'s1',n:'3.1',t:'Vrste smjesa',ic:'🥣',c:'#2e86de',
+leaves:['homogene – ne vidimo sastojke','heterogene – vidimo sastojke','otopine, legure, zrak','suspenzija, emulzija, pjena','dim i magla'],
+bit:`<div class="card bit"><h3>Što je smjesa?</h3><ul><li>Smjesa nastaje kad pomiješamo <b>dvije ili više tvari</b>.</li><li>Sastojci u smjesi <b>zadržavaju svoja svojstva</b> (šećer je i dalje sladak).</li><li>Sastav smjese je <b>promjenjiv</b> (malo ili puno šećera u čaju).</li><li>Sastojke možemo odijeliti <b>fizikalnim postupcima</b>.</li></ul>
+<table><tr><th>Čiste tvari (stalan sastav)</th><th>Smjese (promjenjiv sastav)</th></tr><tr><td><b>elementarne tvari</b> (željezo, kisik) i <b>kemijski spojevi</b> (voda, kuhinjska sol)</td><td>zrak, morska voda, granit, mlijeko, sok</td></tr></table></div>
+<div class="card bit"><h3>Homogene i heterogene smjese</h3><div class="two"><div class="box"><b>🔵 Homogene</b><br>Sastojke <b>ne vidimo</b> ni povećalom ni mikroskopom. Svaki dio smjese je isti.<br><i>Primjeri:</i> otopina soli ili šećera, morska voda, ocat, <b>zrak</b>, <b>legure</b>.</div><div class="box"><b>🟤 Heterogene</b><br>Sastojke <b>vidimo</b> golim okom ili mikroskopom.<br><i>Primjeri:</i> granit, pijesak i voda, juha s povrćem, mlijeko (kapljice masti pod mikroskopom), krv.</div></div></div>
+<div class="card bit"><h3>Vrste heterogenih smjesa</h3><table><tr><th>Vrsta</th><th>Što je u čemu?</th><th>Primjeri</th></tr><tr><td><b>suspenzija</b></td><td>čvrsto u tekućem</td><td>mutna voda, kreda u vodi, sok s pulpom</td></tr><tr><td><b>emulzija</b></td><td>tekuće u tekućem</td><td>ulje i voda, mlijeko, majoneza</td></tr><tr><td><b>pjena</b></td><td>plin u tekućem ili čvrstom</td><td>šlag, pjena za brijanje, stiropor</td></tr><tr><td><b>dim</b></td><td>čvrsto u plinu</td><td>dim iz dimnjaka</td></tr><tr><td><b>magla</b></td><td>tekuće u plinu</td><td>magla, sprej</td></tr></table></div>
+<div class="card bit"><h3>Legure i zrak – homogene smjese</h3><ul><li><b>Legure</b> su homogene smjese metala: <b>bronca</b> = bakar + kositar, <b>mjed</b> = bakar + cink, <b>čelik</b> = željezo + ugljik.</li><li><b>Zrak</b> je homogena smjesa plinova: oko <b>78 % dušika</b>, <b>21 % kisika</b> i oko 1 % ostalih plinova (argon, ugljikov dioksid…).</li></ul><div class="zap">homogeno = ne vidimo sastojke · heterogeno = vidimo sastojke</div></div>`,
+qs:[
+{q:'Što je smjesa?',o:['Dvije ili više tvari pomiješanih tako da zadržavaju svoja svojstva','Tvar stalnog sastava','Samo kemijski element','Tvar koja se ne može odijeliti'],e:'Sastojci smjese zadržavaju svoja svojstva i mogu se odijeliti.'},
+{q:'Koja je smjesa homogena?',o:['morska voda','granit','juha s povrćem','pijesak u vodi'],e:'U morskoj vodi sol je otopljena – ne vidimo je.'},
+{q:'Koja je smjesa heterogena?',o:['granit','zrak','ocat','mjed'],e:'U granitu golim okom vidimo različita zrnca.'},
+{q:'Ulje i voda nakon mućkanja čine…',o:['emulziju','suspenziju','pjenu','otopinu'],e:'Emulzija = tekuće u tekućem.'},
+{q:'Kreda pomiješana s vodom (mutna voda) je…',o:['suspenzija','emulzija','otopina','legura'],e:'Suspenzija = čvrsto u tekućem.'},
+{q:'Šlag je…',o:['pjena','dim','emulzija','suspenzija'],e:'Pjena = plin (zrak) u tekućem.'},
+{q:'Magla je smjesa…',o:['kapljica vode u zraku','čestica čađe u zraku','plina u vodi','dvaju metala'],e:'Magla = tekuće u plinu.'},
+{q:'Legura je homogena smjesa…',o:['metala','plinova','vode i soli','ulja i vode'],e:'Npr. bronca, mjed, čelik.'},
+{q:'Bronca je legura bakra i…',o:['kositra','cinka','željeza','zlata'],e:'Bronca = bakar + kositar; mjed = bakar + cink.'},
+{q:'Kojeg plina ima najviše u zraku?',o:['dušika','kisika','ugljikova dioksida','argona'],e:'Dušika ima oko 78 %, kisika oko 21 %.'},
+{q:'Što je čista tvar?',o:['destilirana voda','morska voda','zrak','sok od naranče'],e:'Destilirana voda je kemijski spoj – stalnog sastava.'},
+{q:'Sastav smjese je uvijek stalan.',tf:false,e:'Sastav smjese je promjenjiv.'},
+{q:'Elementarne tvari i kemijski spojevi su čiste tvari.',tf:true,e:'Čiste tvari imaju stalan sastav.'},
+{q:'Mlijeko je heterogena smjesa jer se pod mikroskopom vide kapljice masti.',tf:true,e:'Mlijeko je emulzija.'}]},
+{id:'s2',n:'3.2',t:'Otopine',ic:'🥤',c:'#16a085',
+leaves:['otapalo + otopljena tvar','topljivost (u 100 g vode)','zasićena / nezasićena','brže: usitni, miješaj, grij','kristalizacija'],
+bit:`<div class="card bit" style="--c:#16a085"><h3>Što je otopina?</h3><ul><li><b>Otopina</b> je <b>homogena smjesa</b> otapala i otopljene tvari.</li><li><b>Otapalo</b> – tvar koja otapa (najčešće <b>voda</b>).</li><li><b>Otopljena tvar</b> – tvar koja se otapa (šećer, sol…).</li></ul><div class="formula">otapalo + otopljena tvar = otopina</div></div>
+<div class="card bit" style="--c:#16a085"><h3>Topljivost</h3><ul><li><b>Topljivost</b> je najveća masa tvari koja se može otopiti u <b>100 g otapala</b> pri određenoj temperaturi.</li><li>Ovisi o vrsti tvari, vrsti otapala i <b>temperaturi</b>.</li><li>Topljivost većine <b>čvrstih tvari raste</b> kad temperatura raste.</li><li>Topljivost <b>plinova pada</b> kad temperatura raste (zato u toplom ribnjaku ima manje kisika, a topli sok brže izgubi mjehuriće).</li></ul></div>
+<div class="card bit" style="--c:#16a085"><h3>Zasićena i nezasićena otopina</h3><table><tr><th>Otopina</th><th>Značenje</th></tr><tr><td><b>nezasićena</b></td><td>može otopiti još tvari</td></tr><tr><td><b>zasićena</b></td><td>pri toj temperaturi ne može otopiti više – višak ostaje na dnu</td></tr><tr><td><b>razrijeđena / koncentrirana</b></td><td>malo / puno otopljene tvari</td></tr></table><p>Primjer: pri 20 °C u 100 g vode otopi se najviše oko <b>36 g</b> kuhinjske soli. Ako stavimo 40 g, oko 4 g ostane na dnu – otopina je zasićena.</p></div>
+<div class="card bit" style="--c:#16a085"><h3>Brže otapanje i kristalizacija</h3><ul><li>Tvar se brže otapa ako je <b>usitnimo</b>, <b>miješamo</b> i <b>zagrijavamo</b>.</li><li><b>Kristalizacija</b> – iz zasićene otopine izlučuju se kristali kad je <b>hladimo</b> ili kad otapalo <b>isparava</b>.</li></ul><div class="zap">topljivost se uvijek odnosi na 100 g otapala i određenu temperaturu</div></div>`,
+qs:[
+{q:'Otopina se sastoji od…',o:['otapala i otopljene tvari','samo vode','dvaju metala','kristala i plina'],e:'otapalo + otopljena tvar = otopina'},
+{q:'U otopini šećera u vodi otapalo je…',o:['voda','šećer','oboje','nijedno'],e:'Voda otapa šećer.'},
+{q:'Topljivost je…',o:['najveća masa tvari koja se može otopiti u 100 g otapala pri određenoj temperaturi','brzina otapanja tvari','masa cijele otopine','temperatura vrelišta otopine'],e:'Topljivost se odnosi na 100 g otapala.'},
+{q:'Otopina koja pri danoj temperaturi više ne može otopiti istu tvar je…',o:['zasićena','nezasićena','razrijeđena','heterogena'],e:'U zasićenoj otopini višak tvari ostaje na dnu.'},
+{q:'Kako ćeš ubrzati otapanje šećera?',o:['Usitnit ću ga, miješati i zagrijati.','Ohladit ću otopinu.','Dodat ću još šećera.','Ostavit ću ga na miru.'],e:'Usitnjavanje, miješanje i zagrijavanje ubrzavaju otapanje.'},
+{q:'Zašto ribe ljeti u toplom ribnjaku teže dišu?',o:['U toploj vodi otapa se manje kisika.','Voda je slanija.','U toploj vodi ima više kisika.','Ribe ne trebaju kisik.'],e:'Topljivost plinova pada kad temperatura raste.'},
+{q:'Izlučivanje kristala iz zasićene otopine hlađenjem ili isparavanjem zove se…',o:['kristalizacija','destilacija','sublimacija','filtracija'],e:'Tako nastaju kristali soli ili modre galice.'},
+{q:'Koje je najčešće otapalo?',o:['voda','ulje','alkohol','benzin'],e:'Voda otapa mnoge tvari.'},
+{q:'Pri 20 °C u 100 g vode otopi se najviše 36 g soli. Otopimo 30 g. Otopina je…',o:['nezasićena','zasićena','heterogena','legura'],e:'Može otopiti još 6 g – nezasićena je.'},
+{q:'U 100 g vode pri 20 °C stavimo 40 g soli (topljivost 36 g). Što se dogodi?',o:['4 g soli ostane neotopljeno na dnu','sve se otopi','voda proključa','nastane emulzija'],e:'40 g − 36 g = 4 g ostane na dnu.'},
+{q:'Topljivost većine čvrstih tvari raste kad temperatura raste.',tf:true,e:'U toploj vodi otopi se više šećera.'},
+{q:'Topljivost plinova u vodi raste kad vodu zagrijavamo.',tf:false,e:'Pada! Topli sok brže gubi mjehuriće.'},
+{q:'Otopina je homogena smjesa.',tf:true,e:'Otopljenu tvar ne vidimo.'}]},
+{id:'s3',n:'3.3',t:'Kisele i lužnate otopine',ic:'🍋',c:'#e67e22',
+leaves:['indikatori mijenjaju boju','pH < 7 kiselo 🍋','pH = 7 neutralno 💧','pH > 7 lužnato 🧼','oprez: kiselinu ulij u vodu'],
+bit:`<div class="card bit" style="--c:#e67e22"><h3>pH ljestvica (0 – 14)</h3><div class="ph">${['#c0392b','#d35400','#e67e22','#f39c12','#f1c40f','#c9d334','#8bc34a','#27ae60','#16a085','#1abc9c','#2e86de','#2c5aa0','#5b3fa8','#7d3c98','#6c3483'].map((c,i)=>`<div style="background:${c}">${i}</div>`).join('')}</div><div class="phl"><span>⬅ KISELO</span><span>NEUTRALNO (7)</span><span>LUŽNATO ➡</span></div>
+<table style="margin-top:10px"><tr><th>kisele (pH &lt; 7)</th><th>neutralne (pH = 7)</th><th>lužnate (pH &gt; 7)</th></tr><tr><td>limunov sok, ocat, sok od jabuke, gazirani sokovi, želučana kiselina</td><td>destilirana voda, otopina kuhinjske soli, otopina šećera</td><td>otopina sapuna, soda bikarbona u vodi, sredstva za čišćenje, vapnena voda</td></tr></table><div class="zap">što je pH manji – otopina je kiselija; što je veći – lužnatija</div></div>
+<div class="card bit" style="--c:#e67e22"><h3>Indikatori</h3><p><b>Indikatori</b> su tvari koje <b>mijenjaju boju</b> ovisno o tome je li otopina kisela, neutralna ili lužnata.</p><table><tr><th>Indikator</th><th>kiselo</th><th>neutralno</th><th>lužnato</th></tr><tr><td><b>lakmus</b></td><td>🔴 crven</td><td>🟣 ljubičast</td><td>🔵 plav</td></tr><tr><td><b>fenolftalein</b></td><td>⚪ bezbojan</td><td>⚪ bezbojan</td><td>🌸 ljubičasto-ružičast</td></tr><tr><td><b>univerzalni indikator</b></td><td>crven – narančast</td><td>zelen</td><td>plav – ljubičast</td></tr><tr><td><b>sok crvenog kupusa</b></td><td>crven – ružičast</td><td>ljubičast</td><td>zelen – žut</td></tr></table></div>
+<div class="card bit" style="--c:#e67e22"><h3>Oprez i neutralizacija</h3><ul><li>Jake kiseline i lužine <b>nagrizaju</b> kožu i oči – nosimo <b>zaštitne naočale i rukavice</b>.</li><li>Kiselinu razrjeđujemo tako da <b>kiselinu polako ulijevamo u vodu</b>, nikad obrnuto!</li><li><b>Neutralizacija</b> – kad kiseloj otopini dodamo lužnatu (ili obrnuto), otopina postaje neutralna.</li></ul></div>`,
+qs:[
+{q:'Indikatori su tvari koje…',o:['mijenjaju boju ovisno o kiselosti ili lužnatosti otopine','ubrzavaju otapanje','odjeljuju sastojke smjesa','mjere masu tvari'],e:'Npr. lakmus i fenolftalein.'},
+{q:'Plavi lakmus-papir u kiseloj otopini postane…',o:['crven','plav','zelen','bezbojan'],e:'Lakmus: kiselo crveno, lužnato plavo.'},
+{q:'Crveni lakmus-papir u lužnatoj otopini postane…',o:['plav','crven','žut','bezbojan'],e:'Lakmus: lužnato plavo.'},
+{q:'Fenolftalein u lužnatoj otopini postane…',o:['ljubičasto-ružičast','crven','žut','zelen'],e:'U kiseloj i neutralnoj otopini fenolftalein je bezbojan.'},
+{q:'Otopina s pH = 3 je…',o:['kisela','neutralna','lužnata'],e:'pH manji od 7 = kiselo.'},
+{q:'Otopina s pH = 7 je…',o:['neutralna','kisela','lužnata'],e:'pH = 7 = neutralno.'},
+{q:'Otopina s pH = 12 je…',o:['lužnata','kisela','neutralna'],e:'pH veći od 7 = lužnato.'},
+{q:'Što je kiselo?',o:['limunov sok','otopina sapuna','destilirana voda','otopina sode bikarbone'],e:'Limun ima pH oko 2.'},
+{q:'Što je lužnato?',o:['otopina sapuna','ocat','limunov sok','gazirani sok'],e:'Sapunica je lužnata.'},
+{q:'Što je neutralno?',o:['otopina kuhinjske soli','ocat','limunov sok','otopina sapuna'],e:'Otopina soli ima pH 7.'},
+{q:'Kako se pravilno razrjeđuje kiselina?',o:['Kiselinu polako ulijevamo u vodu.','Vodu ulijevamo u kiselinu.','Svejedno je.','Kiselinu prvo zagrijemo.'],e:'Uvijek kiselinu u vodu – nikad obrnuto!'},
+{q:'Što nosimo pri radu s kiselinama i lužinama?',o:['zaštitne naočale i rukavice','sunčane naočale','kapu','ništa posebno'],e:'Kiseline i lužine nagrizaju kožu i oči.'},
+{q:'Kad kiseloj otopini dodajemo lužnatu dok ne postane neutralna, to je…',o:['neutralizacija','destilacija','kristalizacija','sublimacija'],e:'Kiselo + lužnato → neutralno.'},
+{q:'Što je pH manji, otopina je kiselija.',tf:true,e:'pH 1 je jako kiselo.'},
+{q:'Sok crvenog kupusa može poslužiti kao prirodni indikator.',tf:true,e:'U kiselom je crven, u lužnatom zelen.'}]},
+{id:'s4',n:'3.4',t:'Odjeljivanje sastojaka iz smjesa',ic:'🧲',c:'#8e44ad',
+leaves:['magnet 🧲','filtracija i dekantiranje','isparavanje, kristalizacija','destilacija (vrelište)','sublimacija, kromatografija'],
+bit:`<div class="card bit" style="--c:#8e44ad"><h3>Postupci odjeljivanja</h3><table><tr><th>Postupak</th><th>Temelji se na…</th><th>Primjer</th></tr>
+<tr><td>🧲 <b>magnet</b></td><td>magnetičnosti</td><td>željezo i pijesak, strugotine čelika i bakra</td></tr>
+<tr><td>⏬ <b>taloženje i dekantiranje</b></td><td>gustoći (teže pada na dno); odlijevanje tekućine iznad taloga</td><td>pijesak i voda</td></tr>
+<tr><td>🧻 <b>filtracija</b></td><td>veličini čestica</td><td>pijesak ili kreda i voda</td></tr>
+<tr><td>💨 <b>isparavanje / kristalizacija</b></td><td>otapalo isparava, otopljena tvar ostaje</td><td>sol iz morske vode</td></tr>
+<tr><td>🌡️ <b>destilacija</b></td><td>različitim temperaturama vrelišta</td><td>destilirana voda, alkohol i voda</td></tr>
+<tr><td>☁️ <b>sublimacija</b></td><td>jedna tvar iz čvrstog stanja prelazi izravno u plin</td><td>jod i pijesak / jod i sol</td></tr>
+<tr><td>🫗 <b>lijevak za odjeljivanje</b></td><td>tekućine se ne miješaju i imaju različite gustoće</td><td>ulje i voda</td></tr>
+<tr><td>🎨 <b>kromatografija</b></td><td>različitom brzini kretanja tvari po papiru</td><td>boje u tinti flomastera</td></tr></table>
+<div class="zap">otopljenu tvar NE možemo odijeliti filtracijom – sitne čestice prolaze kroz filtar-papir</div></div>
+<div class="card bit" style="--c:#8e44ad"><h3>Destilacija – ukratko</h3><ul><li>Smjesu zagrijavamo → tekućina ispari → para se u <b>hladilu</b> ohladi → <b>destilat</b>.</li><li>Hladna voda u hladilu <b>ulazi dolje</b>, a <b>izlazi gore</b> i mora stalno teći.</li><li>Prokuhavanjem ne dobivamo destiliranu vodu – otopljene tvari ostaju u loncu (kamenac).</li></ul></div>`,
+qs:[
+{q:'Željezne strugotine i pijesak najlakše odijelimo…',o:['magnetom','filtracijom','destilacijom','sublimacijom'],e:'Magnet privlači željezo.'},
+{q:'Pijesak i vodu odijelit ćemo…',o:['filtracijom (ili dekantiranjem)','magnetom','sublimacijom','kromatografijom'],e:'Pijesak se ne otapa u vodi.'},
+{q:'Kako dobiti sol iz morske vode?',o:['isparavanjem','filtracijom','magnetom','dekantiranjem'],e:'Voda ispari, a sol ostaje.'},
+{q:'Kako iz morske vode dobiti čistu vodu?',o:['destilacijom','filtracijom','magnetom','dekantiranjem'],e:'Paru uhvatimo i ohladimo.'},
+{q:'Jod i pijesak odijelit ćemo…',o:['sublimacijom','filtracijom','magnetom','destilacijom'],e:'Jod zagrijavanjem sublimira.'},
+{q:'Ulje i vodu odijelit ćemo…',o:['lijevkom za odjeljivanje','filtracijom','magnetom','sublimacijom'],e:'Ulje pliva na vodi – donji sloj ispustimo.'},
+{q:'Boje u tinti flomastera odijelit ćemo…',o:['kromatografijom','destilacijom','magnetom','filtracijom'],e:'Boje putuju po papiru različitom brzinom.'},
+{q:'Odlijevanje tekućine iznad taloga zove se…',o:['dekantiranje','destilacija','filtracija','sublimacija'],e:'Talog ostaje na dnu posude.'},
+{q:'Destilacija se temelji na razlici u…',o:['temperaturama vrelišta','boji','magnetičnosti','veličini čestica'],e:'Tvar nižeg vrelišta prva ispari.'},
+{q:'Filtracija se temelji na razlici u…',o:['veličini čestica','temperaturi vrelišta','boji','mirisu'],e:'Veće čestice ostanu na filtar-papiru.'},
+{q:'Voda, alkohol i kreda – kojim redom odjeljujemo?',o:['filtracija, zatim destilacija','destilacija, zatim magnet','samo filtracija','sublimacija, zatim filtracija'],e:'Prvo uklonimo kredu, onda odvojimo alkohol od vode.'},
+{q:'Otopljenu sol možemo odijeliti od vode filtracijom.',tf:false,e:'Otopljene čestice prolaze kroz filtar-papir.'},
+{q:'U hladilu voda ulazi na donji, a izlazi na gornji otvor.',tf:true,e:'Tako je hladilo puno vode i bolje hladi.'},
+{q:'Prokuhavanjem vode iz slavine dobivamo destiliranu vodu.',tf:false,e:'Otopljene tvari ostaju u vodi.'}]},
+{id:'s5',n:'3.5',t:'Iskazivanje sastava smjesa',ic:'⚖️',c:'#c0392b',
+leaves:['w = m(X) : m(smjese)','φ = V(X) : V(smjese)','γ = m(X) : V(otopine)','zbroj udjela = 1 = 100 %'],
+bit:`<div class="card bit" style="--c:#c0392b"><h3>Maseni udio (w)</h3><div class="formula">w(X) = m(X) : m(smjese)</div><ul><li>Kaže <b>koliki dio mase</b> smjese čini sastojak X.</li><li>Nema mjernu jedinicu. Pomnožen sa 100 daje <b>postotak (%)</b>.</li><li>Zbroj masenih udjela svih sastojaka = <b>1 = 100 %</b>.</li><li>Masa otopine = masa otapala + masa otopljene tvari.</li></ul>
+<div class="box"><b>Primjer:</b> u 180 g vode otopimo 20 g soli.<br>m(otopine) = 180 g + 20 g = 200 g<br>w(soli) = 20 g : 200 g = 0,10 = <b>10 %</b></div></div>
+<div class="card bit" style="--c:#c0392b"><h3>Volumni udio (φ, fi)</h3><div class="formula">φ(X) = V(X) : V(smjese)</div><ul><li>Koristimo ga za smjese plinova i tekućina: zrak ima φ(dušika) ≈ 78 %.</li><li>Na bocama: „40 % vol.” znači da je 40 % volumena alkohol.</li></ul><div class="box"><b>Primjer:</b> u 250 mL otopine ima 50 mL alkohola → φ = 50 : 250 = 0,20 = <b>20 %</b></div></div>
+<div class="card bit" style="--c:#c0392b"><h3>Masena koncentracija (γ, gama)</h3><div class="formula">γ(X) = m(X) : V(otopine)</div><ul><li>Jedinica: <b>g/L</b> (grama po litri).</li></ul><div class="box"><b>Primjer:</b> u 0,5 L otopine je 10 g šećera → γ = 10 g : 0,5 L = <b>20 g/L</b></div><div class="zap">w – masa : masa · φ – volumen : volumen · γ – masa : volumen (g/L)</div></div>`,
+qs:[
+{q:'Maseni udio sastojka računamo kao…',o:['w = m(sastojka) : m(smjese)','w = m(smjese) : m(sastojka)','w = V : m','w = m · V'],e:'Dio podijeljen s cjelinom.'},
+{q:'Volumni udio označavamo slovom…',o:['φ (fi)','w','γ (gama)','m'],e:'φ = V(X) : V(smjese)'},
+{q:'Masena koncentracija ima jedinicu…',o:['g/L','%','g','L'],e:'γ = m : V → grama po litri.'},
+{q:'Na boci piše „12 % vol.”. Koji je to podatak?',o:['volumni udio','maseni udio','masena koncentracija','masa'],e:'„vol.” = volumni udio.'},
+{q:'Maseni udio nema mjernu jedinicu.',tf:true,e:'Grami se pokrate (g : g).'},
+{q:'Zbroj masenih udjela svih sastojaka smjese je 1 (100 %).',tf:true,e:'Svi dijelovi zajedno čine cjelinu.'},
+{q:'Masa otopine jednaka je samo masi otapala.',tf:false,e:'m(otopine) = m(otapala) + m(otopljene tvari).'}],
+gen:[
+()=>{const w=pick([5,10,15,20,25,40]),M=pick([100,200,250,400,500]),ms=w*M/100,mv=M-ms;return{q:`U ${mv} g vode otopimo ${ms} g soli. Koliki je maseni udio soli (u %)?`,num:w,unit:'%',e:`m(otopine) = ${mv} g + ${ms} g = ${M} g; w = ${ms} g : ${M} g = ${dec(w/100)} = ${w} %`}},
+()=>{const w=pick([2,4,5,10,20]),M=pick([150,200,250,300,500]);const a=w*M/100;return{q:`Koliko grama šećera treba za ${M} g otopine u kojoj je w(šećera) = ${w} %?`,num:a,unit:'g',e:`m(šećera) = w · m(otopine) = ${dec(w/100)} · ${M} g = ${dec(a)} g`}},
+()=>{const p=pick([5,10,12,20,40]),V=pick([100,200,250,500]),Va=p*V/100;return{q:`U ${V} mL otopine ima ${Va} mL alkohola. Koliki je volumni udio alkohola (u %)?`,num:p,unit:'%',e:`φ = ${Va} mL : ${V} mL = ${dec(p/100)} = ${p} %`}},
+()=>{const g=pick([10,20,40,50,100]),V=pick([0.25,0.5,2]),m=g*V;return{q:`U ${dec(V)} L otopine otopljeno je ${dec(m)} g šećera. Kolika je masena koncentracija šećera (u g/L)?`,num:g,unit:'g/L',e:`γ = ${dec(m)} g : ${dec(V)} L = ${g} g/L`}},
+()=>{const V=pick([10,50,100,200]),a=0.78*V;return{q:`U zraku je φ(dušika) = 78 %. Koliko je litara dušika u ${V} L zraka?`,num:+a.toFixed(2),unit:'L',e:`V(dušika) = 0,78 · ${V} L = ${dec(a)} L`}},
+()=>{const ms=pick([15,25,30,45]),mo=pick([150,300]);const w=+(ms/(ms+mo)*100).toFixed(2);return{q:`Kolač: ${mo} g brašna i ${ms} g kakaa. Koliki je maseni udio kakaa (u %)? (zaokruži na 2 decimale)`,num:w,unit:'%',tol:0.06,e:`m(smjese) = ${mo} g + ${ms} g = ${mo+ms} g; w = ${ms} : ${mo+ms} = ${dec(ms/(mo+ms))} ≈ ${dec(w)} %`}}]}
+];
+
+/* ================= STANJE ================= */
+const KEY='smjeseTvari_v1';let S={u:{},best:{},gold:false};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.u)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const nU=()=>SEC.filter(s=>S.u[s.id]).length;
+function updCnt(){$('cnt').textContent=nU()+'/'+SEC.length}
+function nav(w){['nH','nMap','nT'].forEach(id=>$(id).classList.toggle('on',id===w));window.scrollTo(0,0)}
+function confetti(){const c=['#2e86de','#16a085','#e67e22','#8e44ad','#c0392b','#f1c40f'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%6];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),4300)}}
+
+/* ================= UMNA MAPA ================= */
+const POS={s1:{x:420,y:210,sd:-1},s2:{x:420,y:560,sd:-1},s3:{x:880,y:140,sd:1},s4:{x:880,y:385,sd:1},s5:{x:880,y:625,sd:1}};
+function mapSVG(newId){const CX=650,CY=385;let lines='',nodes='',leaves='';
+ SEC.forEach(s=>{const p=POS[s.id],on=!!S.u[s.id],col=on?s.c:'#c5ccd3',ix=p.x-p.sd*115,cls=s.id===newId?' class="newb"':'';
+  lines+=`<path d="M${CX+p.sd*120},${CY} C${(CX+ix)/2},${CY} ${(CX+ix)/2},${p.y} ${ix},${p.y}" stroke="${col}" stroke-width="${on?9:4}" fill="none" stroke-linecap="round" ${on?'':'stroke-dasharray="10 9"'}/>`;
+  if(on){const n=s.leaves.length,ox=p.x+p.sd*115;let g='';s.leaves.forEach((t,i)=>{const ly=p.y+(i-(n-1)/2)*36,lx=p.x+p.sd*165;
+    g+=`<path d="M${ox},${p.y} C${ox+p.sd*25},${p.y} ${lx-p.sd*25},${ly} ${lx},${ly}" stroke="${s.c}" stroke-width="3" fill="none" opacity=".7"/><circle cx="${lx}" cy="${ly}" r="5" fill="${s.c}"/><text x="${lx+p.sd*10}" y="${ly+5}" text-anchor="${p.sd<0?'end':'start'}" font-size="15" fill="#24302b">${t}</text>`});
+   leaves+=`<g${cls} style="transform-origin:${p.x}px ${p.y}px">${g}</g>`}
+  nodes+=`<g class="bn" data-sec="${s.id}"${cls} style="transform-origin:${p.x}px ${p.y}px"><rect x="${p.x-115}" y="${p.y-29}" width="230" height="58" rx="29" fill="${on?s.c:'#eef0f3'}" stroke="${col}" stroke-width="3"/><text x="${p.x}" y="${p.y-3}" text-anchor="middle" font-size="16" font-weight="700" fill="${on?'#fff':'#8a939b'}">${on?s.ic+' '+s.n:'🔒 '+s.n}</text><text x="${p.x}" y="${p.y+16}" text-anchor="middle" font-size="13" fill="${on?'#fff':'#8a939b'}">${on?s.t:'riješi kviz'}</text></g>`});
+ const gold=S.gold;
+ return `<svg viewBox="0 0 1300 770" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">${lines}${leaves}${nodes}
+ <g><rect x="${CX-120}" y="${CY-40}" width="240" height="80" rx="40" fill="${gold?'#f1c40f':'#2e7d6b'}" stroke="${gold?'#d4a20b':'#1e5a4c'}" stroke-width="4"/><text x="${CX}" y="${CY+2}" text-anchor="middle" font-size="22" font-weight="800" fill="${gold?'#3b2a00':'#fff'}">SMJESE TVARI</text><text x="${CX}" y="${CY+25}" text-anchor="middle" font-size="13" fill="${gold?'#3b2a00':'#d8efe8'}">${gold?'🏆 majstor smjesa':nU()+' / 5 grana'}</text></g></svg>`}
+function mapPage(newId){nav('nMap');const all=nU()===SEC.length;
+ app.innerHTML=`<div class="card"><h2>🧠 Moja umna mapa</h2><p class="muted">Svaki kviz riješen s barem <b>80 %</b> točnih dodaje novu granu. ${all?(S.gold?'Mapa je potpuna, a riješio/la si i probni test – svaka čast! 🏆':'Sve grane su tu! Riješi <b>probni test</b> i središte mape postat će zlatno. 🏆'):'Klikni zaključanu granu i kreni učiti.'}</p></div>
+ <div class="mapwrap">${mapSVG(newId)}</div>
+ <div class="actions noprint"><button class="btn l" id="pr">🖨️ Ispiši umnu mapu</button>${all?'<button class="btn v" id="gt">📝 Probni test</button>':''}<button class="btn l" id="hm">🏠 Početna</button></div>`;
+ app.querySelectorAll('[data-sec]').forEach(g=>g.onclick=()=>section(SEC.findIndex(s=>s.id===g.dataset.sec)));
+ $('pr').onclick=()=>window.print();$('hm').onclick=home;if($('gt'))$('gt').onclick=test}
+
+/* ================= STRANICE ================= */
+function home(){nav('nH');
+ app.innerHTML=`<div class="card"><h2>3. Smjese tvari 🧪</h2><p>Za svaku cjelinu prvo pročitaj <b>bitno</b>, a zatim riješi <b>kviz</b>. Kad ga riješiš s barem 80 % točnih, u tvoju <b>umnu mapu</b> dodaje se nova grana. Kad su sve grane tu, riješi probni test.</p></div>
+ <div class="mapwrap noprint" style="margin-bottom:14px;cursor:pointer" id="mini">${mapSVG()}</div>
+ <div class="grid">${SEC.map((s,i)=>`<button class="tile${S.u[s.id]?'':' lockt'}" data-i="${i}"><span class="ic" style="background:${s.c}">${s.ic}</span><span><small>${s.n}</small><b>${s.t}</b><span class="got">${S.u[s.id]?'✔ grana u mapi'+(S.best[s.id]!=null?' · '+S.best[s.id]+' %':''):'🔒 grana još nije otključana'}</span></span></button>`).join('')}
+ <button class="tile" id="tt" style="grid-column:1/-1;background:linear-gradient(90deg,#fff6d6,#ffe9b0)"><span class="ic" style="background:#f1c40f">📝</span><span><b>Probni test – sve cjeline</b><small>15 pitanja kao na pravom testu</small><span class="got">${S.best.test!=null?'Najbolje: '+S.best.test+' %':''}</span></span></button></div>`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>section(+b.dataset.i));$('tt').onclick=test;$('mini').onclick=()=>mapPage()}
+
+function section(i){nav('');const s=SEC[i];
+ app.innerHTML=`<div class="head" style="background:linear-gradient(135deg,${s.c},#24302b)"><span class="hi">${s.ic}</span><div><div>${s.n}</div><h2>${s.t}</h2></div></div>
+ <div class="card" style="padding:10px 16px"><b>📌 Bitno</b> – pročitaj pažljivo, a zatim klikni „Kviz” na dnu.</div>${s.bit}
+ <div class="actions"><button class="btn" id="qz">✏️ Kviz: ${s.t} ▸</button><button class="btn l" id="hm">🏠 Početna</button></div>`;
+ $('qz').onclick=()=>quiz(i);$('hm').onclick=home}
+
+function chipGroup(c,opts){let sel=null,lock=false;c.innerHTML=opts.map((o,i)=>`<button class="chip" data-i="${i}">${o}</button>`).join('');
+ c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(lock)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i});
+ return{get:()=>sel,mark(cor){lock=true;c.querySelectorAll('.chip').forEach(b=>{const k=+b.dataset.i;b.classList.remove('sel');if(k===cor)b.classList.add('good');else if(k===sel)b.classList.add('bad')})}}}
+function makeQ(it){const d=document.createElement('div');d.className='qq';
+ if(it.num!==undefined){d.innerHTML=`<div class="qt">🧮 ${it.q}</div><input class="num" inputmode="decimal" autocomplete="off"> <b>${it.unit}</b><div class="fbx"></div>`;const inp=d.querySelector('input');
+  return{el:d,check(){const v=parseFloat(inp.value.replace(',','.'));const ok=!isNaN(v)&&Math.abs(v-it.num)<=(it.tol||0.01);inp.disabled=true;inp.classList.add(ok?'good':'bad');fb(d,ok,(ok?'':'Točno: <b>'+dec(it.num)+' '+it.unit+'</b>. ')+it.e);return ok}}}
+ const opts=it.tf!==undefined?['Točno','Netočno']:it.o,order=it.tf!==undefined?[0,1]:sh(opts.map((_,k)=>k)),cor=it.tf!==undefined?(it.tf?0:1):order.indexOf(0);
+ d.innerHTML=`<div class="qt">${it.tf!==undefined?'Točno ili netočno? ':''}${it.q}</div><div class="chips"></div><div class="fbx"></div>`;const g=chipGroup(d.querySelector('.chips'),order.map(k=>opts[k]));
+ return{el:d,check(){const ok=g.get()===cor;g.mark(cor);fb(d,ok,(ok?'':(it.tf!==undefined?'Tvrdnja je '+(it.tf?'točna':'netočna')+'. ':'Točno je: <b>'+opts[order[cor]]+'</b>. '))+(it.e||''));return ok}}}
+function fb(d,ok,h){d.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ Točno!':'✘ Netočno.'} ${h}</div>`}
+function runQs(title,sub,items,onDone,again){
+ app.innerHTML=`<div class="card"><h2>${title}</h2><p class="muted">${sub}</p></div><div id="qs"></div><div id="res"></div><div class="actions" id="act"><button class="btn" id="chk">Provjeri odgovore ✔</button></div>`;
+ const qs=items.map(makeQ);qs.forEach((q,k)=>{q.el.querySelector('.qt').insertAdjacentHTML('afterbegin',`<span class="qn">${k+1}.</span>`);$('qs').appendChild(q.el)});
+ $('chk').onclick=()=>{let p=0;qs.forEach(q=>{const ok=q.check();if(ok)p++;q.el.classList.add(ok?'okq':'badq')});const pct=Math.round(p/qs.length*100);
+  $('res').innerHTML=`<div class="score">Rezultat: ${p} / ${qs.length} (${pct} %) ${pct>=90?'🌟':pct>=80?'👍':'💪'}</div>`;$('act').innerHTML='';onDone(p,qs.length,pct);
+  $('act').insertAdjacentHTML('beforeend','<button class="btn l" id="ag">↺ Nova pitanja</button><button class="btn l" id="hm">🏠 Početna</button>');$('ag').onclick=again;$('hm').onclick=home;$('res').scrollIntoView({behavior:'smooth',block:'center'})}}
+
+function quizItems(s,n){let base=sh(s.qs);if(s.gen){const g=sh(s.gen).slice(0,Math.ceil(n/2)).map(f=>f());return sh([...base.slice(0,n-g.length),...g])}return base.slice(0,n)}
+function quiz(i){nav('');const s=SEC[i];
+ runQs(`${s.ic} Kviz ${s.n}: ${s.t}`,'Za novu granu umne mape trebaš barem 80 % točnih. Pitanja se svaki put miješaju.',quizItems(s,8),(p,m,pct)=>{
+  S.best[s.id]=Math.max(S.best[s.id]||0,pct);const nw=pct>=80&&!S.u[s.id];if(pct>=80)S.u[s.id]=true;save();updCnt();
+  if(pct>=80)$('act').insertAdjacentHTML('beforeend',`<button class="btn v" id="mp">🧠 Pogledaj umnu mapu</button>`);else $('act').insertAdjacentHTML('beforeend',`<button class="btn" id="rb">📌 Ponovi bitno</button>`);
+  if($('mp'))$('mp').onclick=()=>mapPage(s.id);if($('rb'))$('rb').onclick=()=>section(i);
+  if(nw){confetti();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="bigi">🧠</div><h2>Nova grana!</h2><p><b>${s.n} ${s.t}</b> je dodana u tvoju umnu mapu.</p><p class="muted">Grana: ${nU()} / ${SEC.length}</p><div class="actions" style="justify-content:center"><button class="btn l" data-a="c">Zatvori</button><button class="btn v" data-a="m">Pogledaj mapu</button></div></div>`;
+   setTimeout(()=>document.body.appendChild(m),500);m.querySelector('[data-a=c]').onclick=()=>m.remove();m.querySelector('[data-a=m]').onclick=()=>{m.remove();mapPage(s.id)}}},()=>quiz(i))}
+
+function test(){nav('nT');const items=sh(SEC.flatMap(s=>quizItems(s,3)));
+ runQs('📝 Probni test – Smjese tvari','15 pitanja iz svih cjelina (3.1 – 3.5). Riješi bez gledanja u bitno. S barem 80 % točnih središte umne mape postaje zlatno!',items,(p,m,pct)=>{
+  S.best.test=Math.max(S.best.test||0,pct);const o=pct>=90?5:pct>=78?4:pct>=63?3:pct>=50?2:1;const nw=pct>=80&&!S.gold;if(pct>=80)S.gold=true;save();
+  $('res').insertAdjacentHTML('beforeend',`<div class="score">Okvirna ocjena: ${o}</div>`);$('act').insertAdjacentHTML('beforeend','<button class="btn v" id="mp">🧠 Umna mapa</button>');$('mp').onclick=()=>mapPage();
+  if(nw){confetti();const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="bigi">🏆</div><h2>Majstor smjesa!</h2><p>Središte tvoje umne mape postalo je zlatno.</p><div class="actions" style="justify-content:center"><button class="btn l" data-a="c">Zatvori</button><button class="btn v" data-a="m">Pogledaj mapu</button></div></div>`;setTimeout(()=>document.body.appendChild(m),500);m.querySelector('[data-a=c]').onclick=()=>m.remove();m.querySelector('[data-a=m]').onclick=()=>{m.remove();mapPage()}}},test)}
+
+$('hl').onclick=home;$('nH').onclick=home;$('nMap').onclick=()=>mapPage();$('nT').onclick=test;
+updCnt();home();
+</script>
+</body>
+</html>
