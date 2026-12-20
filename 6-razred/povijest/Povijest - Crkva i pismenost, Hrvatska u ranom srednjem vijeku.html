@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Povijest – Crkva i pismenost u srednjem vijeku; Hrvatska u ranome srednjem vijeku</title>
+<style>
+:root{--bg:#f7f3ea;--ink:#2d2620;--muted:#6f655a;--pri:#8b2f2f;--ok:#2f7d4f;--bad:#b4442f;--line:#e7dccb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#6b1f1f,#8b2f2f 45%,#a8742b);color:#fff;padding:10px 14px;display:flex;gap:7px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 12px rgba(60,20,10,.3)}
+header h1{margin:0;font-size:1.05rem;flex:1;min-width:200px;cursor:pointer}
+.nb{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.nb.on,.nb:hover{background:#fff;color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 70px}
+.card{background:#fff;border-radius:18px;padding:16px 20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(60,40,20,.08)}
+h2{margin:0 0 6px}h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.pbar{height:14px;background:#efe5d4;border-radius:999px;overflow:hidden;margin:8px 0}
+.pbar>div{height:100%;background:linear-gradient(90deg,#8b2f2f,#d3a33d);transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.tile{background:#fff;border:2px solid transparent;border-radius:16px;padding:13px;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(60,40,20,.08);font:inherit;color:inherit;display:flex;gap:12px;align-items:center}
+.tile:hover{border-color:#d9b98b}
+.tile .ic{font-size:1.7rem;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff}
+.tile b{display:block;line-height:1.25}.tile small{color:var(--muted);display:block}
+.tile .st{font-size:.8rem;font-weight:700;color:var(--ok)}
+.tile.done{background:#f3faf4;border-color:#a9d6b6}
+.sec{font-size:.95rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:22px 4px 8px}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #5e1d1d}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5e1d1d}
+.btn.l{background:#f3e9da;color:var(--pri);box-shadow:0 3px 0 #dcc9ad}
+.btn.g{background:#2f7d4f;box-shadow:0 3px 0 #1f5636}
+.btn.au{background:#a8742b;box-shadow:0 3px 0 #79531c}
+.btn.s{padding:5px 11px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.head{border-radius:18px;padding:14px 18px;color:#fff;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.head .hi{font-size:2.2rem}.head h2{margin:0;font-size:1.3rem}
+.qbox{text-align:left}
+.qtext{font-size:1.25rem;font-weight:700;margin:6px 0 14px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{font:inherit;text-align:left;padding:11px 15px;border-radius:14px;border:2.5px solid #e2d5c1;background:#fff;cursor:pointer;color:var(--ink);font-size:1.02rem}
+.opt:hover{border-color:var(--pri)}
+.opt.good{background:#e3f4e8;border-color:var(--ok)}
+.opt.bad{background:#fbe9e4;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb.ok{background:#e3f4e8;color:#1f5636}.fb.bad{background:#fbe9e4;color:#7d2a1b}
+.leafchip{display:inline-block;background:#fff3d4;border:2px solid #e2c27a;border-radius:999px;padding:3px 12px;font-weight:700;margin-top:6px}
+.counter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.92rem;color:var(--muted);font-weight:600}
+.mapwrap{background:#fffdf8;border-radius:18px;padding:6px;box-shadow:0 4px 16px rgba(60,40,20,.08);overflow:auto}
+.mapwrap svg{width:100%;min-width:900px;height:auto;display:block}
+.mapwrap .bn{cursor:pointer}
+.newleaf{animation:pop 1s ease}
+@keyframes pop{0%{opacity:0}40%{opacity:1}}
+.modal{position:fixed;inset:0;background:rgba(40,20,10,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;padding:22px;max-width:380px;width:100%;text-align:center}
+.mbox .big{font-size:4rem}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.story p{font-size:1.12rem;line-height:1.85;margin:0 0 12px}
+.story .s{border-radius:6px;transition:background .2s;cursor:pointer}
+.story .s.now{background:#ffe9a8;box-shadow:0 0 0 3px #ffe9a8}
+.player{position:sticky;top:58px;z-index:10;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:linear-gradient(90deg,#fff4dc,#f6e3c6);border-radius:16px;padding:10px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(60,40,20,.1)}
+.player select{font:inherit;padding:5px 8px;border-radius:10px;border:2px solid #dcc9ad}
+.warn{background:#fff1d6;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.93rem}
+.chap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chap button{font:inherit;font-size:.85rem;padding:5px 10px;border-radius:999px;border:2px solid #e2d5c1;background:#fff;cursor:pointer}
+.chap button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+@media print{header,footer,.actions,.noprint,.player{display:none!important}body{background:#fff}.mapwrap{box-shadow:none;overflow:visible}.mapwrap svg{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="hl">📜 Povijest – 2. pisana provjera</h1>
+<button class="nb" id="nH">🏠 Početna</button>
+<button class="nb" id="nS">🎧 Priča</button>
+<button class="nb" id="nM">🧠 Umna mapa <span id="cnt"></span></button>
+</header>
+<main id="app"></main>
+<footer>Povijest · Crkva i pismenost u srednjem vijeku · Hrvatska u ranome srednjem vijeku</footer>
+<script>
+"use strict";
+/* ======================= LEKCIJE I PITANJA =======================
+   svako pitanje: [pitanje, [TOČAN odgovor, netočni...], ključni pojam za umnu mapu, objašnjenje, 'tf' (točno/netočno)] */
+const L=[
+{id:'L1',side:-1,t:'Crkva u srednjem vijeku',ic:'⛪',c:'#8b2f2f',qs:[
+['Koja je ustanova imala najveći utjecaj na razvoj kulture srednjeg vijeka?',['Crkva','vojska','trgovci','gradska vijeća'],'Crkva – najveći utjecaj na kulturu'],
+['Središte zapadne Crkve bio je…',['Rim, na čelu papa','Carigrad, na čelu patrijarh','Aachen, na čelu car','Split, na čelu nadbiskup'],'Zapad: Rim, papa, latinski'],
+['Središte istočne Crkve bio je Carigrad. Službeni jezik ondje bio je…',['grčki','latinski','hrvatski','njemački'],'Istok: Carigrad, patrijarh, grčki'],
+['Mise na Zapadu služile su se na latinskom jeziku.',['Točno','Netočno'],'mise na latinskom','','tf'],
+['Tko je osnovao benediktinski red?',['sveti Benedikt','sveti Franjo Asiški','sveti Duje','papa Ivan X.'],'sv. Benedikt – zaštitnik Europe','Sveti Benedikt je zaštitnik Europe.'],
+['Kada je osnovan benediktinski red?',['529. godine (6. st.) u Italiji','u 13. st. u Francuskoj','925. godine u Splitu','1054. godine u Carigradu'],'benediktinci – 529. (6. st.)'],
+['Što znači benediktinska krilatica „ora et labora”?',['moli i radi','uči i šuti','putuj i propovijedaj','živi u miru'],'„ora et labora” – moli i radi'],
+['Kako se nazivaju benediktinski samostani i tko je na njihovu čelu?',['opatije – opat','biskupije – biskup','županije – župan','kneževine – knez'],'opatija – opat'],
+['Zašto su samostani bili žarišta kulture?',['u njima se učilo čitati i pisati, prepisivale su se knjige, imali su knjižnice i škole','bili su vojne utvrde','u njima su živjeli kraljevi','ondje su se održavali sajmovi'],'samostani – žarišta kulture'],
+['Tko je i kada osnovao franjevce (red Male braće)?',['sveti Franjo Asiški u 13. st.','sveti Benedikt u 6. st.','Grgur Ninski u 10. st.','Konstantin u 9. st.'],'franjevci – sv. Franjo, 13. st.'],
+['Crkva je bila velik zemljoposjednik i od kralja je dobivala feude.',['Točno','Netočno'],'Crkva – velik zemljoposjednik','','tf']]},
+{id:'L2',side:-1,t:'Pokrštavanje Europe i hrvatskih zemalja',ic:'✝️',c:'#a8742b',qs:[
+['Prije pokrštavanja Hrvati su bili…',['mnogobošci','muslimani','pravoslavci','katolici'],'Hrvati prije – mnogobošci','Vjerovali su u mnogo bogova.'],
+['Kako su Franci provodili pokrštavanje?',['nasilno','mirno','nisu pokrštavali'],'mirno (Irci) i nasilno (Franci)','Irski misionari pokrštavali su mirno, a Franci i nasilno.'],
+['Tko su bili Konstantin (Ćiril) i Metod?',['braća, grčki misionari','franački kraljevi','rimski pape','hrvatski knezovi'],'Ćiril i Metod – grčki misionari'],
+['Tko je poslao Ćirila i Metoda Slavenima i na čiji zahtjev?',['bizantski car, na zahtjev velikomoravskog kneza','rimski papa, na zahtjev kralja Tomislava','franački kralj, na zahtjev kneza Branimira','carigradski patrijarh, na zahtjev Mađara'],'Velikomoravska (današnja Češka)'],
+['Koje je pismo sastavio Konstantin (Ćiril)?',['glagoljicu','ćirilicu','latinicu','grčki alfabet'],'Konstantin → glagoljica'],
+['Glagoljica je dobila ime po glagolu „glagoljati”. Što on znači?',['govoriti','pisati','moliti','pjevati'],'glagoljati = govoriti'],
+['Tko je sastavio ćirilicu?',['Kliment Ohridski, Konstantinov učenik','Konstantin','Metod','Grgur Ninski'],'Kliment Ohridski → ćirilica','Nazvao ju je u čast Ćirila. Danas se njome služe istočni Slaveni.'],
+['Što je papa učinio 880. godine?',['dopustio bogoslužje na narodnom jeziku','zabranio glagoljicu','okrunio Tomislava','ukinuo Ninsku biskupiju'],'880. – bogoslužje na narodnom jeziku','Nakon Metodove smrti to je ponovno zabranjeno (franački utjecaj).'],
+['Kamo su otišli Metodovi učenici kad su protjerani iz Velikomoravske?',['u Hrvatsku, Makedoniju i Bugarsku','u Francusku','u Rim','u Englesku'],'Metodovi učenici → Hrvatska'],
+['Koji je hrvatski knez dopustio slavensko bogoslužje?',['Branimir','Trpimir','Domagoj','Ljudevit Posavski'],'Branimir – slavensko bogoslužje'],
+['U kojem su se stoljeću Hrvati pokrštavali u većem broju?',['u 9. st.','u 6. st.','u 11. st.','u 13. st.'],'pokrštavanje u većem broju – 9. st.'],
+['Koji je grad bio najvažnije crkveno središte pod bizantskom vlašću?',['Split','Nin','Knin','Sisak'],'Split – crkveno središte (Bizant)'],
+['Gdje je u 9. st. osnovana hrvatska biskupija neovisna o Splitu?',['u Ninu','u Zadru','u Kninu','u Sisku'],'Ninska biskupija – 9. st.'],
+['Tko je imao važnu ulogu u pokrštavanju Hrvata?',['franački misionari i benediktinci, bizantski svećenici i Metodovi učenici','samo arapski trgovci','samo Mlečani','samo Mađari'],'misionari: Franci, Bizant, Metodovi učenici']]},
+{id:'L3',side:-1,t:'Crkveni sabori i raskol',ic:'🏛️',c:'#6b4c9a',qs:[
+['Kada je održan prvi crkveni sabor u Splitu?',['925.','928.','1054.','1060.'],'925. – 1. sabor u Splitu'],
+['Koga se biralo na saboru 925.?',['metropolita – crkvenog poglavara za Hrvatsku i Dalmaciju','kralja Hrvatske','papu','bana'],'metropolit – poglavar Crkve'],
+['Koliko je bilo kandidata za metropolita i iz kojih gradova?',['tri – iz Nina, Splita i Zadra','dva – iz Splita i Zadra','četiri – iz Nina, Splita, Zadra i Knina','jedan – iz Splita'],'3 kandidata: Nin, Split, Zadar'],
+['Tko je bio kandidat iz Nina?',['biskup Grgur Ninski','nadbiskup Ivan','biskup Formin','kralj Tomislav'],'Grgur Ninski – kandidat Nina','Razlog: Ninska biskupija bila je najveća. Iz Splita je bio nadbiskup Ivan, a iz Zadra biskup Formin.'],
+['Za što se zalagao Grgur Ninski?',['za slavenski jezik i glagoljicu','za latinski jezik i latinicu','za grčki jezik','za zabranu bogoslužja'],'Grgur – slavenski jezik i glagoljica'],
+['Zašto je na saboru pobijedio Split?',['splitska crkva bila je nasljednica salonitanske crkve','Split je bio glavni grad bizantske Dalmacije','Split je imao najveću biskupiju','Split je bio Tomislavova prijestolnica'],'Split pobjeđuje – nasljednik Salone','Zadar je bio glavni grad bizantske Dalmacije, a Nin je imao najveću biskupiju.'],
+['Tko je zaštitnik Splita?',['sveti Duje (Dujam)','sveti Stjepan','sveti Benedikt','sveti Đurađ'],'sv. Duje – zaštitnik Splita'],
+['Kako je Grgur Ninski reagirao na ishod sabora?',['bio je nezadovoljan i žalio se papi','bio je zadovoljan','postao je metropolit','otišao je u Carigrad'],'Grgur nezadovoljan – žali se papi'],
+['Što je odlučeno na drugom crkvenom saboru 928.?',['ukinuta je Ninska biskupija i zabranjeno slavensko bogoslužje','okrunjen je Tomislav','osnovana je Zagrebačka biskupija','svećenicima je zabranjeno ženiti se'],'928. – Nin ukinut, slav. misa zabranjena'],
+['Koje se godine dogodio crkveni raskol?',['1054.','925.','1060.','1102.'],'1054. – crkveni raskol'],
+['Na koje se dvije Crkve podijelila kršćanska Crkva?',['zapadnu – Katoličku (papa) i istočnu – Pravoslavnu (patrijarh)','franačku i bizantsku','hrvatsku i ugarsku','splitsku i ninsku'],'Katolička (papa) i Pravoslavna'],
+['Što je bio uzrok crkvenog raskola?',['vjersko-politički sukob Istoka i Zapada','rat s Mađarima','smrt kralja Zvonimira','sukob Splita i Nina'],'uzrok: sukob Istoka i Zapada']]},
+{id:'L4',side:-1,t:'Razvoj pismenosti i kulture',ic:'✒️',c:'#2f6d8b',qs:[
+['Koja su se tri pisma upotrebljavala na hrvatskom tlu u srednjem vijeku?',['latinica, glagoljica i ćirilica','latinica, grčki alfabet i runsko pismo','samo glagoljica','glagoljica, hijeroglifi i latinica'],'3 pisma: latinica, glagoljica, ćirilica'],
+['Koje je od ta tri pisma najstarije?',['latinica','glagoljica','ćirilica'],'latinica – najstarija'],
+['Kada se glagoljica pojavljuje u Hrvatskoj?',['krajem 9. st.','u 6. st.','krajem 12. st.','1396. godine'],'glagoljica – kraj 9. st.'],
+['Gdje su nastali najstariji hrvatski kameni glagoljski spomenici?',['u Istri i na Kvarneru','u Slavoniji','u Dubrovniku','u Zagrebu'],'spomenici: Istra i Kvarner'],
+['Kada je nastala Bašćanska ploča?',['oko 1100. godine','852. godine','925. godine','1396. godine'],'Bašćanska ploča – oko 1100.'],
+['Gdje je pronađena Bašćanska ploča?',['u samostanu sv. Lucije u Baškoj na otoku Krku','u Ninu','u Kninu','na otoku Cresu'],'sv. Lucija, Baška, Krk'],
+['Po čemu je Bašćanska ploča osobito važna?',['prvi se put na hrvatskom jeziku spominje naslov i ime vladara: „Zvonimir, kralj hrvatski”','to je najstariji spomenik s imenom Hrvat','to je prvi spomen hrvatskog imena u pisanom dokumentu','napisana je ćirilicom'],'„Zvonimir, kralj hrvatski”','Napisana je glagoljicom na hrvatskom jeziku.'],
+['Gdje se danas čuva Bašćanska ploča?',['u zgradi HAZU (Hrvatske akademije znanosti i umjetnosti) u Zagrebu','u Baškoj','u Rimu','u Splitu'],'čuva se u HAZU u Zagrebu'],
+['Kakva je Valunska ploča (11. st., otok Cres)?',['dvojezična – glagoljica (starohrvatski) i latinica (latinski)','napisana samo ćirilicom','najstariji spomen Zagreba','Trpimirova darovnica'],'Valunska ploča – dvojezična'],
+['O čemu govori glagoljski natpis iz Župe dubrovačke (11. st.)?',['o gradnji crkve sv. Đurđa','o krunidbi Zvonimira','o saboru u Splitu','o smrti Tomislava'],'Župa dubrovačka – crkva sv. Đurđa'],
+['Kada se u Hrvatskoj pojavljuje ćirilica i kako je još zovemo?',['krajem 12. st. – bosančica (hrvatska ćirilica)','krajem 9. st. – glagoljica','u 6. st. – latinica','1054. – grčko pismo'],'ćirilica – bosančica, 12. st.'],
+['Za vladavine kojeg kralja je 1060. u Splitu održan treći crkveni sabor?',['Petra Krešimira IV.','Tomislava','Dmitra Zvonimira','Stjepana Držislava'],'1060. – sabor, Petar Krešimir IV.'],
+['Što je odlučeno na saboru 1060.?',['Crkva je uređena prema zapadnom uzoru: svećenici se ne smiju ženiti, a tko ne zna latinski ne smije biti zaređen','dopušteno je slavensko bogoslužje','osnovana je Ninska biskupija','izabran je metropolit Grgur Ninski'],'Crkva prema zapadnom uzoru','Svećenici nisu smjeli nositi ni dugu kosu i bradu.'],
+['Gdje su se najprije nalazile škole u srednjem vijeku?',['u sklopu samostana (benediktinci, franjevci, dominikanci)','u kraljevskim dvorima','na tržnicama','u vojarnama'],'škole u samostanima'],
+['Kakve se škole osnivaju krajem 11. i u 12. st.?',['građanske škole','vojne škole','samo samostanske škole','glazbene škole'],'građanske škole – kraj 11./12. st.'],
+['Gdje je osnovano prvo sveučilište u Europi?',['u Bologni (11. st.)','u Parizu','u Zadru','u Carigradu'],'Bologna – prvo sveučilište','Kasnije su osnovana sveučilišta u Parizu i Padovi.'],
+['Gdje je i kada osnovano prvo hrvatsko sveučilište?',['u Zadru 1396.','u Zagrebu 1094.','u Splitu 925.','u Ninu 1100.'],'Zadar 1396. – 1. hrvatsko sveučilište']]},
+{id:'L5',side:1,t:'Prve sklavinije',ic:'🗺️',c:'#2f7d4f',qs:[
+['Što je sklavinija?',['bizantski naziv za slavenske države – „zemlja Slavena”','franačka vojska','crkveni red','vrsta pisma'],'sklavinija = zemlja Slavena'],
+['Gdje se nalazila Panonska Hrvatska (Donja Panonija) i koje joj je bilo središte?',['između Drave i Save, središte Sisak','južno od Save, središte Nin','između Cetine i Neretve, središte Omiš','u Istri, središte Pula'],'Panonska Hrvatska – Sisak'],
+['Gdje se nalazila Primorska Hrvatska?',['južno od Save','između Drave i Save','između Cetine i Neretve','sjeverno od Drave'],'Primorska Hrvatska – južno od Save'],
+['Između kojih se rijeka nalazila Paganija (Neretvanska kneževina)?',['između Cetine i Neretve','između Drave i Save','između Krke i Zrmanje','između Kupe i Une'],'Paganija – Cetina i Neretva','Središta su bila Omiš i Makarska.'],
+['Tko je bio na čelu sklavinije i kako su se zato počele zvati?',['knez – kneževine','kralj – kraljevstva','župan – županije','opat – opatije'],'na čelu knez → kneževine'],
+['Na što su se dijelile kneževine i tko je bio na čelu?',['na županije – na čelu župan (i županijska skupština)','na biskupije – na čelu biskup','na opatije – na čelu opat','na banovine – na čelu kralj'],'županije – župan'],
+['Što je odlučeno mirom u Aachenu 812. godine?',['podjela teritorija između Franačke i Bizanta','krunidba kralja Tomislava','osnivanje Ninske biskupije','crkveni raskol'],'812. – mir u Aachenu'],
+['Što je mirom u Aachenu ostalo pod vlašću Bizanta?',['dalmatinski gradovi i otoci','Istra','Panonska Hrvatska','Primorska Hrvatska'],'Bizant – dalmatinski gradovi i otoci','Franačkoj su pripale Istra, Primorska i Panonska Hrvatska.'],
+['Hrvatskim kneževinama vladali su domaći knezovi, ali su priznavali franačku vlast.',['Točno','Netočno'],'domaći knezovi, franačka vlast','','tf'],
+['Čiji je knez bio Ljudevit Posavski?',['knez Donje Panonije sa sjedištem u Sisku','knez Primorske Hrvatske','knez Paganije','bizantski car'],'Ljudevit Posavski – Sisak (Siscia)'],
+['Protiv koga je Ljudevit Posavski podigao ustanak?',['protiv franačke vlasti','protiv Bizanta','protiv Mađara','protiv Mlečana'],'ustanak protiv Franaka'],
+['Što je učinio Borna, knez Primorske Hrvatske?',['pridružio se Francima','pomogao je Ljudevitu','postao je bizantski car','osnovao je Zagreb'],'Borna – na strani Franaka','Franci su mu pomogli u sukobima s dalmatinskim gradovima pod Bizantom.'],
+['Ljudevit Posavski je na kraju pobijedio Franke.',['Netočno','Točno'],'Ljudevit – poražen','Nakon više godina borbe Ljudevit je poražen.','tf']]},
+{id:'L6',side:1,t:'Hrvatske kneževine u 9. st.',ic:'🛡️',c:'#2d6a6a',qs:[
+['Tko je začetnik dinastije Trpimirovića?',['knez Trpimir','knez Domagoj','knez Branimir','kralj Tomislav'],'Trpimir – začetnik Trpimirovića'],
+['Koja je bila prijestolnica kneza Trpimira?',['Klis (blizu Splita)','Knin','Biograd','Nin'],'Klis – Trpimirova prijestolnica'],
+['Kada je nastala Trpimirova darovnica?',['852.','879.','925.','1102.'],'Trpimirova darovnica – 852.'],
+['Zašto je Trpimirova darovnica važna?',['to je prvi spomen hrvatskog imena u pisanom dokumentu','napisana je glagoljicom','to je najstariji kameni spomenik','spominje Zvonimira'],'prvi pisani spomen hrvatskog imena'],
+['Kako se Trpimir naziva u darovnici?',['„milošću Božjom knez Hrvata”','„kralj Hrvatske i Dalmacije”','„najgori knez Slavena”','„okrunjeni”'],'„milošću Božjom knez Hrvata”'],
+['Gdje je Trpimir dao podići prvi benediktinski samostan u Hrvatskoj?',['u Rižinicama (između Solina i Klisa)','u Baškoj na Krku','u Zadru','u Šibeniku'],'Rižinice – 1. benediktinski samostan'],
+['Trpimir je priznavao vrhovnu franačku vlast, ali je vladao gotovo samostalno i osnovao je Ninsku biskupiju.',['Točno','Netočno'],'Trpimir – osnovao Ninsku biskupiju','','tf'],
+['Protiv koga je uspješno ratovao knez Domagoj?',['protiv Mlečana i Arapa','protiv Franaka','protiv Mađara','protiv Bugara'],'Domagoj – snažna mornarica'],
+['Kako su Domagoja nazivali Mlečani?',['„najgori knez Slavena”','„slavni knez Domagoj”','„kralj Hrvata”','„okrunjeni”'],'„najgori knez Slavena”','A papa ga je zvao „slavni knez Domagoj”.'],
+['Domagoj i Branimir nisu bili iz dinastije Trpimirovića.',['Točno','Netočno'],'Domagoj i Branimir – nisu Trpimirovići','','tf'],
+['Kojem je papi pisao knez Branimir?',['Ivanu VIII.','Ivanu X.','Grguru VII.','Benediktu'],'Branimir piše papi Ivanu VIII.'],
+['Što znači to što je papa 879. blagoslovio Branimira i njegovu zemlju?',['to je prvo priznanje neovisne hrvatske vlasti','to je prva krunidba hrvatskog kralja','tada je osnovana Ninska biskupija','tada je zabranjena glagoljica'],'879. – prvo priznanje neovisnosti'],
+['Što piše na kamenom ulomku iz Šopota kraj Benkovca?',['„dux Croatorum” – knez Hrvata','„Zvonimir, kralj hrvatski”','„ora et labora”','„milošću Božjom kralj”'],'Šopot – „dux Croatorum”','To je najstariji kameni spomenik s imenom Hrvat!'],
+['Kako je bilo u vrijeme kneza Branimira?',['razdoblje mira; Venecija plaća pristojbu za plovidbu','stalni ratovi s Mađarima','Hrvatska je pod vlašću Venecije','Hrvatska je podijeljena na dvije Crkve'],'Venecija plaća pristojbu']]},
+{id:'L7',side:1,t:'Hrvatsko kraljevstvo u 10. st.',ic:'👑',c:'#b8860b',qs:[
+['Kada je vladao kralj Tomislav?',['u prvoj polovici 10. st.','u 8. st.','u 11. st.','u 12. st.'],'Tomislav – 1. polovica 10. st.'],
+['Iz koje je dinastije bio Tomislav?',['Trpimirovića','Arpadovića','Svačića','Domagojevića'],'Tomislav – dinastija Trpimirovića'],
+['Koga je Tomislav pobijedio nakon što su opustošili Donju Panoniju?',['Mađare','Franke','Arape','Mlečane'],'pobjeda nad Mađarima'],
+['Na čijoj je strani bio Tomislav u ratu Bizanta i Bugarske?',['na strani Bizanta – porazio je vojsku bugarskog cara Simeona','na strani Bugarske','ni na čijoj strani','na strani Franaka'],'pobjeda nad carem Simeonom'],
+['Što je Tomislav dobio od bizantskog cara?',['upravu nad dalmatinskim gradovima i otocima','krunu, mač i žezlo','Istru','Zagrebačku biskupiju'],'uprava nad dalmatinskim gradovima'],
+['Tomislav je prvi hrvatski vladar koji je vladao…',['od rijeke Drave do Jadranskog mora','samo Panonskom Hrvatskom','i Ugarskom','do Carigrada'],'vlada od Drave do Jadrana','Ujedinio je Hrvatsku i Dalmaciju.'],
+['Koji je papa Tomislava nazvao kraljem?',['Ivan X.','Ivan VIII.','Grgur VII.','sveti Benedikt'],'papa Ivan X. – Tomislav „kralj”'],
+['Tko je prvi hrvatski vladar za kojeg SIGURNO znamo da je bio okrunjen?',['Stjepan Držislav','Tomislav','Trpimir','Branimir'],'Stjepan Držislav – sigurno okrunjen'],
+['Tko je okrunio Stjepana Držislava za kralja Hrvatske i Dalmacije?',['bizantski car','rimski papa','ugarski kralj','franački kralj'],'okrunio ga bizantski car'],
+['Koje je znakove kraljevske časti dobio Stjepan Držislav?',['krunu, mač i žezlo','štit i koplje','prsten i plašt','ključeve grada'],'kruna, mač i žezlo'],
+['Što znači ime Stjepan na grčkom?',['okrunjeni','hrabri','mudri','sveti'],'Stjepan = okrunjeni'],
+['Koja je bila prijestolnica Stjepana Držislava?',['Knin','Klis','Biograd','Nin'],'Knin – Držislavova prijestolnica'],
+['Što je dala sagraditi kraljica Jelena, majka Stjepana Držislava?',['dvije crkve kraj Solina – sv. Stjepana i sv. Marije','samostan u Rižinicama','grad Šibenik','crkvu sv. Lucije u Baškoj'],'kraljica Jelena – crkve kraj Solina','U njima su pokapani vladari Trpimirovići; natpis s njezina groba otkriva važne podatke o dinastiji.']]},
+{id:'L8',side:1,t:'Hrvatsko kraljevstvo u 11. st. i kraj',ic:'⚔️',c:'#7a3b2e',qs:[
+['Što se dogodilo oko 1000. godine?',['Venecija je prvi put zavladala cijelom istočnom obalom Jadrana (od Poreča do Dubrovnika)','Tomislav je okrunjen','osnovana je Ninska biskupija','dogodio se crkveni raskol'],'Venecija ~1000. – istočna obala'],
+['Kada je vladao Petar Krešimir IV.?',['1058. – 1074.','925. – 928.','1075. – 1089.','852. – 879.'],'Petar Krešimir IV. (1058.–1074.)'],
+['Gdje je okrunjen Petar Krešimir IV. i gdje mu je bila prijestolnica?',['u Biogradu','u Kninu','u Solinu','u Klisu'],'Biograd – prijestolnica'],
+['Koji je grad dao sagraditi Petar Krešimir IV.?',['Šibenik','Zadar','Split','Zagreb'],'Šibenik – kraljev grad'],
+['Kakva je bila Hrvatska u vrijeme Petra Krešimira IV.?',['teritorijalno najveća','najmanja u povijesti','pod vlašću Venecije','bez kralja'],'Hrvatska najveća'],
+['U vrijeme Petra Krešimira IV. osnovani su brojni benediktinski samostani (npr. sv. Marije u Zadru).',['Točno','Netočno'],'samostan sv. Marije u Zadru','','tf'],
+['Tko je ban?',['kraljev namjesnik','crkveni poglavar','papin izaslanik','gradonačelnik'],'ban – kraljev namjesnik'],
+['Što je Dmitar Zvonimir bio prije nego što je postao kralj?',['ban u Slavoniji','opat u samostanu','biskup u Ninu','mletački dužd'],'Zvonimir – ban u Slavoniji'],
+['Tko je i gdje okrunio Zvonimira 1075. godine?',['izaslanik pape Grgura VII. u Solinu','bizantski car u Carigradu','ugarski kralj u Budimu','splitski nadbiskup u Splitu'],'1075. – krunidba u Solinu'],
+['Što je značilo to da je Zvonimir postao papin vazal?',['dobio je papinu zaštitu','morao je ratovati protiv pape','izgubio je krunu','postao je pravoslavac'],'Zvonimir – papin vazal'],
+['Koja je bila Zvonimirova prijestolnica?',['Knin','Biograd','Šibenik','Zagreb'],'Knin – Zvonimirova prijestolnica'],
+['Čija je sestra bila Zvonimirova žena Jelena?',['ugarskog kralja Ladislava Arpadovića','bizantskog cara','pape Grgura VII.','kralja Tomislava'],'Jelena – sestra Ladislava Arpadovića'],
+['Zašto su nakon Zvonimirove smrti počele borbe za prijestolje?',['Zvonimir nije imao muških nasljednika','napali su Arapi','papa ga je svrgnuo','Hrvatska se raspala na sklavinije'],'nema muških nasljednika'],
+['Što je Ladislav Arpadović utemeljio 1094.?',['Zagrebačku biskupiju','sveučilište u Zadru','grad Šibenik','Ninsku biskupiju'],'1094. – Zagrebačka biskupija','Ladislav je zauzeo Slavoniju do Gvozda.'],
+['Što je Felicijanova isprava iz 1134.?',['najstariji spomen Zagrebačke biskupije','najstariji spomen hrvatskog imena','najstariji glagoljski spomenik','Zvonimirova krunidbena isprava'],'Felicijanova isprava (1134.)'],
+['Kojeg je domaćeg vladara podržao drugi dio plemstva i gdje je okrunjen?',['Petra Svačića (Snačića) – u Kninu','Stjepana Držislava – u Biogradu','Domagoja – u Ninu','Ladislava – u Solinu'],'Petar Svačić – okrunjen u Kninu']]}
+];
+const SHORT={"L1": "Crkva u srednjem vijeku", "L2": "Pokrštavanje", "L3": "Sabori i raskol", "L4": "Pismenost i kultura", "L5": "Prve sklavinije", "L6": "Kneževine u 9. st.", "L7": "Kraljevstvo u 10. st.", "L8": "Kraljevstvo u 11. st."};L.forEach(l=>{l.sh=SHORT[l.id];l.qs.forEach((q,i)=>q.id=l.id+'_'+i)});
+const TOTAL=L.reduce((s,l)=>s+l.qs.length,0);
+
+/* ======================= PRIČA ======================= */
+const STORY=[
+{t:'1. Crkva u srednjem vijeku',p:[
+'Bok! Ja sam brat Martin, mladi pisar iz jednoga benediktinskog samostana. Povest ću te na putovanje kroz srednji vijek. Sjedni udobno i slušaj.',
+'U srednjem vijeku najveći utjecaj na kulturu imala je Crkva. Na Zapadu je središte bio Rim. Na čelu Crkve bio je papa, a mise su se služile na latinskom jeziku. Na Istoku je središte bio Carigrad. Na čelu Crkve bio je patrijarh, a službeni jezik bio je grčki.',
+'Moj red osnovao je sveti Benedikt, godine 529., u šestom stoljeću, u Italiji. Danas ga zovemo zaštitnikom Europe. Naš samostan zove se opatija, a vodi ga opat. Naše geslo je „ora et labora”, što znači „moli i radi”. Zato kod nas nema lijenčarenja!',
+'U samostanu učimo čitati i pisati. Ja po cijele dane prepisujem knjige, slovo po slovo. Imamo knjižnicu i školu, a bavimo se i znanošću. Zato kažu da su samostani žarišta kulture.',
+'Mnogo kasnije, u trinaestom stoljeću, sveti Franjo Asiški osnovat će franjevce, red Male braće. I on je bio iz Italije. A Crkva je bila i velik zemljoposjednik – od kraljeva je dobivala posjede, feude.']},
+{t:'2. Pokrštavanje Europe i hrvatskih zemalja',p:[
+'Davno prije nego što sam ja došao u samostan, Hrvati nisu bili kršćani. Bili su mnogobošci – vjerovali su u mnogo bogova.',
+'Kršćanstvo se po Europi širilo na dva načina. Neki su ga širili mirno, poput irskih misionara. Drugi, poput Franaka, širili su ga i nasilno.',
+'Sada slušaj priču o dvojici braće, Konstantinu i Metodu. Bili su grčki misionari. Velikomoravski knez, u današnjoj Češkoj, zamolio je bizantskog cara da mu pošalje učitelje, i car je poslao njih dvojicu. Oni su Slavenima propovijedali na slavenskom jeziku i tako su slabili utjecaj franačkih misionara.',
+'Konstantin je sastavio novo pismo, prilagođeno slavenskom jeziku – glagoljicu. Ime dolazi od riječi „glagoljati”, što znači „govoriti”. Kasnije je njegov učenik Kliment Ohridski sastavio ćirilicu i nazvao je u čast Ćirila. Ćirilicom se i danas služe istočni Slaveni.',
+'Godine 880. papa je dopustio bogoslužje na narodnom jeziku. No nakon Metodove smrti to je ponovno zabranjeno, a njegovi učenici protjerani su iz Velikomoravske. Otišli su u Hrvatsku, Makedoniju i Bugarsku. Hrvatski knez Branimir dopustio im je slavensko bogoslužje.',
+'Hrvati su se pokrštavali dugo, a u većem broju u devetom stoljeću. Pomagali su franački misionari i benediktinci, bizantski svećenici i Metodovi učenici. Najvažnije crkveno središte bio je Split, pod bizantskom vlašću. U devetom stoljeću u Ninu je osnovana hrvatska biskupija, neovisna o Splitu.']},
+{t:'3. Crkveni sabori i raskol',p:[
+'A sada – velika svađa! Godine 925. u Splitu se okupio prvi crkveni sabor. Trebalo je izabrati metropolita, jednog crkvenog poglavara za cijelu Hrvatsku i Dalmaciju.',
+'Kandidata su bila tri. Iz Nina biskup Grgur, jer je Ninska biskupija bila najveća. Iz Splita nadbiskup Ivan, jer je splitska crkva nasljednica stare salonitanske crkve i čuva svetog Duju, zaštitnika Splita. I iz Zadra biskup Formin, jer je Zadar bio glavni grad bizantske Dalmacije.',
+'Pobijedio je Split! Grgur Ninski bio je nezadovoljan i požalio se papi. On se zalagao za slavenski jezik i glagoljicu u crkvi.',
+'Ali 928. održan je drugi crkveni sabor u Splitu. Ninska biskupija je ukinuta, a slavensko bogoslužje zabranjeno. U to je vrijeme kralj Tomislav ujedinio Hrvatsku i Dalmaciju.',
+'Najveća svađa dogodila se 1054. godine – crkveni raskol. Zbog vjersko-političkog sukoba Istoka i Zapada jedinstvena kršćanska Crkva podijelila se na dvije: zapadnu, Katoličku, na čelu s rimskim papom, i istočnu, Pravoslavnu, na čelu s carigradskim patrijarhom.']},
+{t:'4. Razvoj pismenosti i kulture',p:[
+'Ja sam pisar, pa mi je ovo najdraži dio! Na hrvatskom tlu u srednjem vijeku pisalo se trima pismima: latinicom, koja je najstarija, glagoljicom i ćirilicom.',
+'Glagoljica se u Hrvatskoj pojavila krajem devetog stoljeća. Najstariji kameni glagoljski spomenici nalaze se u Istri i na Kvarneru. Najvažnija je Bašćanska ploča, nastala oko 1100. godine. Pronađena je u samostanu svete Lucije u Baškoj, na otoku Krku. Napisana je glagoljicom, na hrvatskom jeziku, i na njoj se prvi put na hrvatskom jeziku spominje naslov i ime vladara: „Zvonimir, kralj hrvatski”. Danas se čuva u Zagrebu, u zgradi Hrvatske akademije znanosti i umjetnosti.',
+'Važne su i Valunska ploča s otoka Cresa iz jedanaestog stoljeća, koja je dvojezična, na glagoljici i latinici, te glagoljski natpis iz Župe dubrovačke, koji govori o gradnji crkve svetog Đurđa.',
+'Ćirilica se kod nas pojavila krajem dvanaestog stoljeća. Zovemo je bosančica ili hrvatska ćirilica.',
+'Godine 1060., u vrijeme kralja Petra Krešimira Četvrtog, u Splitu je održan još jedan crkveni sabor. Crkva u Hrvatskoj uređena je prema zapadnom uzoru. Svećenici se nisu smjeli ženiti ni nositi dugu kosu i bradu, a tko nije znao latinski, nije smio biti zaređen.',
+'Latinski je bio službeni jezik zapadne Europe. Škole su najprije bile u samostanima benediktinaca, franjevaca i dominikanaca, a krajem jedanaestog i u dvanaestom stoljeću osnivaju se i građanske škole. Prvo sveučilište u Europi osnovano je u Bologni, a kasnije i u Parizu i Padovi. Prvo hrvatsko sveučilište osnovano je u Zadru, 1396. godine.']},
+{t:'5. Prve sklavinije',p:[
+'A sada ću ti pročitati stare kronike o Hrvatima. Bizantinci su slavenske zemlje zvali sklavinije – zemlje Slavena.',
+'Panonska Hrvatska ili Donja Panonija nalazila se između Drave i Save, sa središtem u Sisku. Primorska Hrvatska nalazila se južno od Save. Paganija ili Neretvanska kneževina bila je između Cetine i Neretve, sa središtima u Omišu i Makarskoj. Postojale su i Zahumlje, Travunija i Bosna.',
+'Na čelu sklavinije bio je knez, pa su ih prozvali kneževinama. Kneževine su se dijelile na županije, a na čelu županije bio je župan sa županijskom skupštinom.',
+'Godine 812. sklopljen je mir u Aachenu. Franačka i Bizant podijelili su teritorij: dalmatinski gradovi i otoci ostali su pod Bizantom, a Franačkoj su pripale Istra, Primorska i Panonska Hrvatska. Domaći knezovi su vladali, ali su priznavali franačku vlast.',
+'Ljudevit Posavski, knez Donje Panonije sa sjedištem u Sisku, podigao je ustanak protiv franačke vlasti. Borna, knez Primorske Hrvatske, pridružio se Francima, jer su mu pomagali u sukobima s dalmatinskim gradovima pod Bizantom. Nakon više godina borbe Ljudevit je poražen.']},
+{t:'6. Hrvatske kneževine u 9. stoljeću',p:[
+'U devetom stoljeću na scenu stupa knez Trpimir, začetnik dinastije Trpimirovića. Prijestolnica mu je bila Klis, blizu Splita. Priznavao je vrhovnu franačku vlast, ali je vladao gotovo samostalno, i osnovao je Ninsku biskupiju.',
+'Godine 852. nastala je Trpimirova darovnica, u kojoj se Trpimir naziva „milošću Božjom knez Hrvata”. To je prvi spomen hrvatskog imena u pisanom dokumentu! Trpimir je dao podići i prvi benediktinski samostan u Hrvatskoj, u Rižinicama, između Solina i Klisa.',
+'Zatim knez Domagoj, koji nije bio Trpimirović. Imao je snažnu mornaricu i uspješno je ratovao protiv Mlečana i Arapa. Mlečani su ga zvali „najgorim knezom Slavena”, a papa „slavnim knezom Domagojem”.',
+'Pa knez Branimir, koji također nije bio Trpimirović. Franačka i Bizant tada su oslabili, pa je vladao samostalno. Bilo je to razdoblje mira, a Venecija je plaćala pristojbu za plovidbu. Branimir je pisao papi Ivanu Osmom, koji je 879. godine blagoslovio njega i njegovu zemlju. To je bilo prvo priznanje neovisne hrvatske vlasti!',
+'Branimirovo ime sačuvano je na čak pet kamenih ulomaka. Ulomak iz Šopota kraj Benkovca najstariji je kameni spomenik s imenom Hrvat – na latinskom na njemu piše „dux Croatorum”, knez Hrvata. U Branimirovo vrijeme dolaze i učenici Ćirila i Metoda, s glagoljicom i slavenskim bogoslužjem.']},
+{t:'7. Hrvatsko kraljevstvo u 10. stoljeću',p:[
+'Deseto stoljeće je stoljeće kraljeva! Kralj Tomislav, iz dinastije Trpimirovića, vladao je u prvoj polovici desetog stoljeća. Mađari su opustošili Donju Panoniju, ali ih je Tomislav pobijedio.',
+'U ratu Bizanta i Bugarske Tomislav je stao na stranu Bizanta i porazio vojsku bugarskog cara Simeona. Od bizantskog cara dobio je upravu nad dalmatinskim gradovima i otocima. Tako je pod svojom vlašću ujedinio Hrvatsku i Dalmaciju i postao prvi hrvatski vladar koji vlada od rijeke Drave do Jadranskog mora. Papa Ivan Deseti nazvao ga je kraljem!',
+'U drugoj polovici stoljeća vladao je Stjepan Držislav. On je prvi hrvatski vladar za kojeg sigurno znamo da je bio okrunjen. Okrunio ga je bizantski car za kralja Hrvatske i Dalmacije i poslao mu znakove kraljevske časti: krunu, mač i žezlo. Ime Stjepan na grčkom znači „okrunjeni”. Prijestolnica mu je bila Knin.',
+'Njegova majka, kraljica Jelena, dala je u blizini Solina sagraditi dvije crkve, svetog Stjepana i svete Marije. U njima su se pokapali vladari iz dinastije Trpimirovića, a natpis s groba kraljice Jelene otkriva važne podatke o toj dinastiji.']},
+{t:'8. Hrvatsko kraljevstvo u 11. stoljeću i kraj',p:[
+'Oko 1000. godine Venecija je prvi put u povijesti zavladala cijelom istočnom obalom Jadrana, od Poreča do Dubrovnika.',
+'Ali onda dolazi kralj Petar Krešimir Četvrti, koji je vladao od 1058. do 1074. godine. Bio je kralj Hrvatske i Dalmacije, okrunjen u Biogradu, svojoj prijestolnici. Dao je sagraditi Šibenik, kao kraljevo privremeno boravište, a osnovani su i brojni benediktinski samostani, poput svete Marije u Zadru. U njegovo vrijeme Hrvatska je bila teritorijalno najveća. Zapisao je: „svemogući Bog proširio je naše kraljevstvo na kopnu i moru”.',
+'U vrijeme Petra Krešimira Dmitar Zvonimir bio je ban u Slavoniji – a ban je kraljev namjesnik. Godine 1075. u Solinu ga je okrunio izaslanik pape Grgura Sedmog, za kralja Hrvatske i Dalmacije. Zvonimir je postao papin vazal i dobio papinu zaštitu. Prijestolnica mu je bila Knin. Sjećaš se Bašćanske ploče? Na njoj piše upravo „Zvonimir, kralj hrvatski”.',
+'Zvonimirova žena Jelena bila je sestra ugarskog kralja Ladislava Arpadovića. Zvonimir nije imao muških nasljednika, pa su nakon njegove smrti počele borbe za prijestolje. Jelena je, uz potporu dijela plemstva, pozvala brata Ladislava da preuzme vlast. Ladislav je zauzeo Slavoniju do Gvozda i 1094. godine utemeljio Zagrebačku biskupiju. Njezin najstariji spomen nalazi se u Felicijanovoj ispravi iz 1134. godine.',
+'Drugi dio plemstva htio je domaćeg vladara i podržao je Petra Svačića, koji je okrunjen za kralja u Kninu.',
+'I tako, dragi moj prijatelju, završava naše putovanje kroz rani srednji vijek. Sad znaš sve što treba. Samo naprijed – odgovori na pitanja i nacrtaj svoju umnu mapu!']}
+];
+
+/* ======================= STANJE ======================= */
+const KEY='povijest2pp_v1';let S={ok:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.ok)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const nOk=()=>Object.keys(S.ok).length;
+const lDone=l=>l.qs.filter(q=>S.ok[q.id]).length;
+function updCnt(){$('cnt').textContent=nOk()+'/'+TOTAL}
+function nav(w){['nH','nS','nM'].forEach(id=>$(id).classList.toggle('on',id===w));stopStory();window.scrollTo(0,0)}
+function confetti(){const c=['#8b2f2f','#a8742b','#2f7d4f','#2f6d8b','#6b4c9a','#d3a33d'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%6];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),4300)}}
+const PRAISE=['Točno! 🎉','Bravo! 👏','Odlično! 🌟','Tako je! ✅','Svaka čast! 🙌'];
+
+/* ======================= UMNA MAPA ======================= */
+function mapSVG(newKey){const W=1500,ROW=27,GAP=46;
+ const left=L.filter(l=>l.side<0),right=L.filter(l=>l.side>0);
+ const colH=arr=>arr.reduce((s,l)=>s+l.qs.length*ROW+GAP,0);const H=Math.max(colH(left),colH(right))+60;const CX=W/2,CY=H/2;
+ let lines='',leaves='',nodes='';
+ [left,right].forEach(col=>{let y=(H-colH(col))/2+GAP/2;col.forEach(l=>{const n=l.qs.length,h=n*ROW,by=y+h/2,sd=l.side,bx=CX+sd*265,done=lDone(l),any=done>0,full=done===n,colr=any?l.c:'#cbbfae';
+   lines+=`<path d="M${CX+sd*135},${CY} C${CX+sd*190},${CY} ${bx-sd*170},${by} ${bx-sd*115},${by}" stroke="${colr}" stroke-width="${any?8:4}" fill="none" stroke-linecap="round" ${any?'':'stroke-dasharray="10 9"'}/>`;
+   l.qs.forEach((q,i)=>{const ly=y+i*ROW+ROW/2,lx=bx+sd*165,ox=bx+sd*115,ok=!!S.ok[q.id],nw=newKey===q.id;
+    leaves+=`<g${nw?' class="newleaf"':''}><path d="M${ox},${by} C${ox+sd*25},${by} ${lx-sd*25},${ly} ${lx},${ly}" stroke="${ok?l.c:'#e2d8c8'}" stroke-width="${ok?2.5:1.5}" fill="none"/><circle cx="${lx}" cy="${ly}" r="${ok?5.5:3.5}" fill="${ok?l.c:'#d8ccb8'}"/>${ok?`<text x="${lx+sd*10}" y="${ly+5}" text-anchor="${sd<0?'end':'start'}" font-size="15" fill="#2d2620"${nw?' font-weight="700"':''}>${esc(q[2])}</text>`:''}</g>`});
+   nodes+=`<g class="bn" data-l="${l.id}"><rect x="${bx-115}" y="${by-30}" width="230" height="60" rx="30" fill="${any?l.c:'#f1ebe0'}" stroke="${colr}" stroke-width="3"/><text x="${bx}" y="${by-5}" text-anchor="middle" font-size="14.5" font-weight="700" fill="${any?'#fff':'#8d8273'}">${l.ic} ${full?'✔ ':''}${esc(l.sh)}</text><text x="${bx}" y="${by+15}" text-anchor="middle" font-size="12.5" fill="${any?'#fff':'#8d8273'}">${done} / ${n} pojmova</text></g>`;
+   y+=h+GAP})});
+ const all=nOk()===TOTAL;
+ const hub=`<g><rect x="${CX-135}" y="${CY-62}" width="270" height="124" rx="26" fill="${all?'#d3a33d':'#5e1d1d'}" stroke="${all?'#a8742b':'#3e1212'}" stroke-width="4"/>
+ <text x="${CX}" y="${CY-28}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">⛪ CRKVA I PISMENOST</text><text x="${CX}" y="${CY-10}" text-anchor="middle" font-size="12.5" fill="#f3e3c6">u srednjem vijeku</text>
+ <line x1="${CX-100}" y1="${CY+2}" x2="${CX+100}" y2="${CY+2}" stroke="#f3e3c6" stroke-width="1.5"/>
+ <text x="${CX}" y="${CY+24}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">👑 HRVATSKA</text><text x="${CX}" y="${CY+42}" text-anchor="middle" font-size="12.5" fill="#f3e3c6">u ranome srednjem vijeku${all?' 🏆':''}</text></g>`;
+ return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><text x="${CX-265}" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="#8b2f2f">CRKVA I PISMENOST</text><text x="${CX+265}" y="30" text-anchor="middle" font-size="17" font-weight="800" fill="#2f7d4f">HRVATSKA U RANOM SREDNJEM VIJEKU</text>${lines}${leaves}${nodes}${hub}</svg>`}
+function mapPage(newKey){nav('nM');const all=nOk()===TOTAL;
+ app.innerHTML=`<div class="card"><h2>🧠 Moja umna mapa</h2><p class="muted">Svaki točan odgovor ucrtava jedan ključni pojam. Iscrtano: <b>${nOk()}</b> od ${TOTAL} pojmova.${all?' <b>Mapa je potpuna – spreman/spremna si za test! 🏆</b>':''}</p><div class="pbar"><div style="width:${nOk()/TOTAL*100}%"></div></div></div>
+ <div class="mapwrap">${mapSVG(newKey)}</div><div class="actions noprint"><button class="btn l" id="pr">🖨️ Ispiši umnu mapu</button><button class="btn l" id="hm">🏠 Početna</button></div>`;
+ app.querySelectorAll('[data-l]').forEach(g=>g.onclick=()=>lesson(L.findIndex(l=>l.id===g.dataset.l)));$('pr').onclick=()=>window.print();$('hm').onclick=home}
+
+/* ======================= POČETNA ======================= */
+function home(){nav('nH');const n=nOk();
+ const tile=(l,i)=>{const d=lDone(l),full=d===l.qs.length;return `<button class="tile${full?' done':''}" data-i="${i}"><span class="ic" style="background:${l.c}">${full?'✔':l.ic}</span><span><b>${l.t}</b><small>${l.qs.length} pitanja</small><span class="st" style="color:${full?'#2f7d4f':'#a8742b'}">${full?'✔ sve točno – grana gotova':d?'🧠 '+d+' / '+l.qs.length+' pojmova':''}</span></span></button>`};
+ app.innerHTML=`<div class="card"><h2>📜 Priprema za 2. pisanu provjeru</h2><p><b>Crkva i pismenost u srednjem vijeku · Hrvatska u ranome srednjem vijeku</b></p><p class="muted">1️⃣ Poslušaj <b>priču</b> brata Martina – ona prepričava sve lekcije. 2️⃣ Prođi kroz sva pitanja. Ako pogriješiš, pitanje se vraća na kraj dok ga ne riješiš točno. 3️⃣ Svaki točan odgovor ucrtava ključni pojam u tvoju <b>umnu mapu</b>.</p>
+ <div class="pbar"><div style="width:${n/TOTAL*100}%"></div></div><div class="muted">Umna mapa: <b>${n}</b> / ${TOTAL} pojmova</div>
+ <div class="actions"><button class="btn au" id="st">🎧 Poslušaj priču</button><button class="btn" id="go">▶ ${n?'Nastavi':'Kreni'} s pitanjima</button><button class="btn l" id="mp">🧠 Umna mapa</button></div></div>
+ <div class="sec">⛪ Crkva i pismenost u srednjem vijeku</div><div class="grid">${L.slice(0,4).map((l,i)=>tile(l,i)).join('')}</div>
+ <div class="sec">👑 Hrvatska u ranome srednjem vijeku</div><div class="grid">${L.slice(4).map((l,i)=>tile(l,i+4)).join('')}</div>
+ ${n?'<div class="actions"><button class="btn l s" id="rs">↺ Kreni ispočetka (briše mapu)</button></div>':''}`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lesson(+b.dataset.i));
+ $('st').onclick=()=>story(0);$('mp').onclick=()=>mapPage();$('go').onclick=()=>{const i=L.findIndex(l=>lDone(l)<l.qs.length);i<0?mapPage():lesson(i)};
+ if($('rs'))$('rs').onclick=()=>{if(confirm('Obrisati sve odgovore i umnu mapu?')){S={ok:{}};save();updCnt();home()}}}
+
+/* ======================= PITANJA ======================= */
+function lesson(i){nav('');const l=L[i];let queue=l.qs.filter(q=>!S.ok[q.id]);
+ if(!queue.length){lessonDone(i,true);return}
+ let wrongTotal=0;
+ function draw(){if(!queue.length){lessonDone(i);return}const q=queue[0],tf=q[4]==='tf';const d=lDone(l);
+  const opts=tf?['Točno','Netočno']:sh(q[1]);const cor=q[1][0];
+  app.innerHTML=`<div class="head" style="background:linear-gradient(135deg,${l.c},#2d2620)"><span class="hi">${l.ic}</span><div><div style="opacity:.85">Lekcija ${i+1} od ${L.length}</div><h2>${l.t}</h2></div></div>
+  <div class="card qbox"><div class="counter"><span>🧠 ${d} / ${l.qs.length} pojmova ove lekcije</span><span>Preostalo pitanja: ${queue.length}</span></div><div class="pbar"><div style="width:${d/l.qs.length*100}%;background:${l.c}"></div></div>
+  <div class="qtext">${tf?'Točno ili netočno? ':''}${esc(q[0])}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>
+  <div class="actions noprint"><button class="btn l s" id="st">🎧 Poslušaj ovaj dio priče</button><button class="btn l s" id="mp">🧠 Umna mapa</button><button class="btn l s" id="hm">🏠 Početna</button></div>`;
+  $('st').onclick=()=>story(i);$('mp').onclick=()=>mapPage();$('hm').onclick=home;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=opts[+b.dataset.k],ok=v===cor;app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.k]===cor)x.classList.add('good')});
+   if(ok){S.ok[q.id]=1;save();updCnt();queue.shift();
+    $('fb').innerHTML=`<div class="fb ok"><b>${pick(PRAISE)}</b> ${q[3]?esc(q[3]):''}<br>Novi pojam u umnoj mapi: <span class="leafchip">🧠 ${esc(q[2])}</span></div><div class="actions"><button class="btn g" id="nx">Dalje ▸</button></div>`}
+   else{b.classList.add('bad');wrongTotal++;queue.push(queue.shift());
+    $('fb').innerHTML=`<div class="fb bad"><b>Nije točno.</b> Točan odgovor je: <b>${esc(cor)}</b>. ${q[3]?esc(q[3]):''}<br>🔁 Zapamti ga – ovo pitanje vratit će se kasnije!</div><div class="actions"><button class="btn" id="nx">Dalje ▸</button></div>`}
+   $('nx').onclick=draw;$('nx').focus()})}
+ draw()}
+function lessonDone(i,already){const l=L[i],nx=L.findIndex(x=>lDone(x)<x.qs.length),all=nOk()===TOTAL;
+ if(!already)confetti();
+ app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:4rem">${all?'🏆':'🧠'}</div><h2>${all?'Umna mapa je potpuna!':'Grana „'+esc(l.t)+'” je gotova!'}</h2><p>${all?'Odgovorio/la si točno na <b>svih '+TOTAL+' pitanja</b>. Spreman/spremna si za pisanu provjeru! 🎉':'Svi ključni pojmovi ove lekcije ucrtani su u tvoju umnu mapu.'}</p>
+ <div class="actions" style="justify-content:center"><button class="btn au" id="mp">🧠 Pogledaj umnu mapu</button>${nx>=0?`<button class="btn" id="nx">Sljedeća lekcija: ${esc(L[nx].t)} ▸</button>`:''}<button class="btn l" id="hm">🏠 Početna</button></div></div>`;
+ $('mp').onclick=()=>mapPage();$('hm').onclick=home;if($('nx'))$('nx').onclick=()=>lesson(nx)}
+
+/* ======================= PRIČA (čitanje naglas) ======================= */
+let VOICE=null,VOICES=[];
+function loadV(){if(!('speechSynthesis' in window))return;VOICES=speechSynthesis.getVoices();VOICE=VOICES.find(v=>/^hr/i.test(v.lang))||VOICES.find(v=>/^(sr|bs|sl)/i.test(v.lang))||null}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=()=>{loadV();const w=$('vwarn');if(w)w.style.display=VOICE?'none':'block'}}
+let SENTS=[],cur=0,playing=false,rate=0.95;
+function stopStory(){playing=false;if('speechSynthesis' in window)speechSynthesis.cancel();const b=$('pp');if(b)b.textContent='▶ Slušaj'}
+function speakFrom(k){if(!('speechSynthesis' in window)){alert('Ovaj preglednik ne može čitati naglas. Pokušaj u Edgeu ili Chromeu na mobitelu.');return}
+ speechSynthesis.cancel();cur=k;playing=true;$('pp').textContent='⏸ Pauza';
+ const step=()=>{if(!playing)return;if(cur>=SENTS.length){stopStory();document.querySelectorAll('.s.now').forEach(x=>x.classList.remove('now'));return}
+  document.querySelectorAll('.s.now').forEach(x=>x.classList.remove('now'));const el=SENTS[cur];el.classList.add('now');el.scrollIntoView({block:'center',behavior:'smooth'});
+  const u=new SpeechSynthesisUtterance(el.dataset.t);u.lang='hr-HR';if(VOICE)u.voice=VOICE;u.rate=rate;u.onend=()=>{if(!playing)return;cur++;step()};u.onerror=()=>{if(!playing)return;cur++;step()};speechSynthesis.speak(u)};
+ step()}
+function story(ch){nav('nS');
+ const split=t=>t.split(/(?<=[.!?][”"]?)\s+(?=[A-ZČĆŽŠĐ„])/).map(x=>x+' ');
+ app.innerHTML=`<div class="card"><h2>🎧 Priča brata Martina</h2><p class="muted">Brat Martin, mladi pisar iz benediktinskog samostana, prepričava sve lekcije. Klikni ▶ i slušaj. Klik na bilo koju rečenicu počinje čitanje od nje.</p>
+ <div class="warn" id="vwarn" style="display:${VOICE?'none':'block'}">⚠️ Na ovom uređaju možda nema hrvatskog glasa, pa čitanje može zvučati čudno. Najbolje radi u pregledniku <b>Microsoft Edge</b> ili na <b>Android mobitelu</b>. Priču možeš i čitati sam/a.</div>
+ <div class="chap">${STORY.map((c,k)=>`<button data-c="${k}" class="${k===ch?'on':''}">${c.t}</button>`).join('')}<button data-c="all" class="${ch==='all'?'on':''}">📖 Cijela priča</button></div></div>
+ <div class="player noprint"><button class="btn au" id="pp">▶ Slušaj</button><button class="btn l s" id="rw">⏮ Od početka</button><label>Brzina <select id="rt"><option value="0.8">sporije</option><option value="0.95" selected>normalno</option><option value="1.1">brže</option></select></label>${ch!=='all'&&ch<L.length?`<button class="btn s" id="toQ">✏️ Pitanja iz ove lekcije ▸</button>`:''}</div>
+ <div class="card story" id="sty">${(ch==='all'?STORY:[STORY[ch]]).map(c=>`<h3>${c.t}</h3>`+c.p.map(p=>'<p>'+split(p).map(s=>`<span class="s" data-t="${esc(s.trim())}">${esc(s)}</span>`).join('')+'</p>').join('')).join('')}</div>
+ <div class="actions">${ch!=='all'&&ch>0?`<button class="btn l" id="pv">◂ Prethodno poglavlje</button>`:''}${ch!=='all'&&ch<STORY.length-1?`<button class="btn l" id="nc">Sljedeće poglavlje ▸</button>`:''}<button class="btn" id="go">✏️ Na pitanja</button></div>`;
+ SENTS=[...document.querySelectorAll('#sty .s')];cur=0;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>story(b.dataset.c==='all'?'all':+b.dataset.c));
+ SENTS.forEach((s,k)=>s.onclick=()=>speakFrom(k));
+ $('pp').onclick=()=>{if(playing){playing=false;speechSynthesis.cancel();$('pp').textContent='▶ Nastavi'}else speakFrom(cur)};
+ $('rw').onclick=()=>speakFrom(0);$('rt').onchange=e=>{rate=+e.target.value;if(playing)speakFrom(cur)};
+ if($('toQ'))$('toQ').onclick=()=>lesson(ch);if($('pv'))$('pv').onclick=()=>story(ch-1);if($('nc'))$('nc').onclick=()=>story(ch+1);
+ $('go').onclick=()=>{if(ch!=='all'&&ch<L.length)lesson(ch);else{const i=L.findIndex(l=>lDone(l)<l.qs.length);i<0?mapPage():lesson(i)}}}
+
+$('hl').onclick=home;$('nH').onclick=home;$('nS').onclick=()=>story(0);$('nM').onclick=()=>mapPage();
+updCnt();home();
+</script>
+</body>
+</html>
