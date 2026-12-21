@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika 8 – Omjeri u geometriji i podatcima (priprema za 3. ispit)</title>
+<style>
+:root{--bg:#fbf7ec;--ink:#1f2a33;--muted:#56626c;--pri:#1f6f8b;--ok:#2e7d4f;--bad:#b5532c;--line:#e6dcc6;--fs:21px;--ls:.02em;--lh:1.75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Tahoma,"Segoe UI",Arial,sans-serif;font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);word-spacing:.08em}
+body.wide{--ls:.08em;--lh:2}
+header{position:sticky;top:0;z-index:30;background:#1f6f8b;color:#fff;padding:8px 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+header h1{font-size:.85rem;margin:0;flex:1;min-width:150px;cursor:pointer;font-weight:700}
+.hb{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;padding:4px 10px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+.hb:hover{background:#fff;color:#1f6f8b}
+main{max-width:820px;margin:0 auto;padding:16px 12px 90px}
+.card{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:14px;border:2px solid var(--line)}
+h2{font-size:1.15em;margin:0 0 8px}h3{font-size:1em;margin:0 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:.88em}
+.k{background:#fff0a8;padding:0 5px;border-radius:6px;font-weight:700}
+.f{display:block;text-align:center;font-size:1.15em;font-weight:700;background:#e9f4f8;border-radius:14px;padding:10px;margin:8px 0;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;font:inherit;text-align:left;color:inherit;font-size:.85em}
+.tile:hover{border-color:var(--pri)}
+.tile .ic{font-size:1.6rem;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;background:#e3f0f4}
+.tile.done{background:#eef8f1;border-color:#9fd3b2}
+.tile b{display:block;line-height:1.3}
+.btn{font:inherit;font-size:.9em;font-weight:700;border:none;border-radius:14px;padding:11px 18px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 0 #134a5d}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #134a5d}
+.btn:disabled{background:#b9c4c8;box-shadow:none;cursor:default}
+.btn.l{background:#e6f0f3;color:var(--pri);box-shadow:0 4px 0 #c2d6dd}
+.btn.y{background:#f0b429;color:#3a2a00;box-shadow:0 4px 0 #c08a10}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #1d5634}
+.btn.s{padding:5px 11px;font-size:.75em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.spk{float:right;margin:0 0 6px 8px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 10px}.dots span{width:20px;height:8px;border-radius:5px;background:#e2d9c6}.dots span.d{background:var(--ok)}.dots span.c{background:#f0b429}
+.q{font-size:1.05em;font-weight:700;margin:6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{font:inherit;font-size:.95em;text-align:left;padding:11px 15px;border-radius:14px;border:3px solid #d6dee2;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--pri)}.opt.good{background:#e3f4e8;border-color:var(--ok)}.opt.bad{background:#fbece4;border-color:var(--bad)}
+.num{font:inherit;font-size:1.1em;width:170px;padding:8px 10px;border:3px solid #cdd6da;border-radius:12px;text-align:center}
+.num:focus{outline:none;border-color:var(--pri)}
+.msg{border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.92em}
+.msg.ok{background:#e3f4e8}.msg.bad{background:#fbece4}.msg.hint{background:#fff5d6}
+.hint-step{border-left:5px solid #f0b429;padding-left:10px;margin:6px 0}
+.svgbox{background:#f7fbfc;border-radius:16px;padding:6px;margin:8px 0;text-align:center}
+.svgbox svg{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:.85em;margin:6px 0}
+td,th{border:2px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}th{background:#eef5f7}
+.steps-nav{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.calc{position:fixed;right:12px;bottom:12px;z-index:40;background:#fff;border:3px solid var(--pri);border-radius:18px;padding:10px;width:250px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none}
+.calc input{width:100%;font:inherit;font-size:1.1em;padding:6px;border:2px solid #cdd6da;border-radius:10px;text-align:right;margin-bottom:6px}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.calc button{font:inherit;font-size:.9em;padding:8px 0;border-radius:10px;border:2px solid #cdd6da;background:#f5f9fa;cursor:pointer}
+.calc button.op{background:#e3f0f4;font-weight:700}
+.badge{font-size:3.5rem}
+.warn{background:#fff1d6;border-radius:12px;padding:8px 12px;font-size:.8em;margin-bottom:10px}
+@media (max-width:560px){body{--fs:18px}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="home">📐 Omjeri u geometriji i podatcima</h1>
+<span class="hb" id="stars">⭐ 0</span>
+<button class="hb" id="cbtn">🧮 Kalkulator</button>
+<button class="hb" id="fminus">A−</button><button class="hb" id="fplus">A+</button>
+<button class="hb" id="sp">↔ Razmak</button>
+</header>
+<main id="app"></main>
+<div class="calc" id="calc"><input id="cin" inputmode="decimal" placeholder="0"><div class="keys">
+<button>7</button><button>8</button><button>9</button><button class="op">÷</button>
+<button>4</button><button>5</button><button>6</button><button class="op">×</button>
+<button>1</button><button>2</button><button>3</button><button class="op">−</button>
+<button>0</button><button>,</button><button class="op">=</button><button class="op">+</button>
+<button class="op">(</button><button class="op">)</button><button class="op">²</button><button class="op">C</button></div></div>
+<script>
+"use strict";
+/* ============ POMOĆNO ============ */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const D=x=>String(+(+x).toFixed(2)).replace('.',',');
+const FR=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px"><span style="border-bottom:2px solid currentColor;padding:0 4px">${n}</span><span style="padding:0 4px">${d}</span></span>`;
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+function parseAns(s){s=String(s).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/cm²|cm2|cm|mm|°|%/g,'');if(!s)return NaN;if(s.includes('/')){const [a,b]=s.split('/').map(Number);return b?a/b:NaN}return Number(s)}
+
+/* čitanje naglas */
+let HR=null;function lv(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();HR=v.find(x=>/^hr/i.test(x.lang))||v.find(x=>/^(sr|bs|sl)/i.test(x.lang))||null}
+if('speechSynthesis' in window){lv();speechSynthesis.onvoiceschanged=lv}
+function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();t=String(t).replace(/<[^>]+>/g,' ').replace(/\|/g,' ').replace(/:/g,' prema ').replace(/·|×/g,' puta ').replace(/≅/g,' sukladno ').replace(/∼/g,' slično ').replace(/²/g,' na kvadrat ').replace(/≠/g,' različito od ').replace(/</g,' manje od ').replace(/>/g,' veće od ').replace(/\s+/g,' ');
+ const u=new SpeechSynthesisUtterance(t);u.lang='hr-HR';if(HR)u.voice=HR;u.rate=.85;speechSynthesis.speak(u)}
+const spk=t=>('speechSynthesis' in window)?`<button class="btn l s spk" data-say="${encodeURIComponent(t)}">🔊</button>`:'';
+function bindSay(r){r.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.say)))}
+
+/* ============ CRTEŽI ============ */
+function tri(L,ang){ // trokut s oznakama stranica: L={a,b,c} tekst, ang={A,B,C}
+ return `<svg viewBox="0 0 300 190" width="300" font-family="Verdana" font-size="15"><polygon points="30,165 270,165 110,25" fill="#e9f4f8" stroke="#1f6f8b" stroke-width="3"/>
+ <text x="150" y="186" text-anchor="middle" font-weight="bold">${L.c||''}</text><text x="205" y="90" font-weight="bold">${L.a||''}</text><text x="40" y="90" font-weight="bold">${L.b||''}</text>
+ <text x="14" y="172">${L.A||'A'}</text><text x="276" y="172">${L.B||'B'}</text><text x="104" y="18">${L.C||'C'}</text>
+ ${ang&&ang.A?`<text x="52" y="157" fill="#b5532c" font-size="13">${ang.A}</text>`:''}${ang&&ang.B?`<text x="222" y="157" fill="#b5532c" font-size="13">${ang.B}</text>`:''}${ang&&ang.C?`<text x="100" y="52" fill="#b5532c" font-size="13">${ang.C}</text>`:''}</svg>`}
+function twoTri(a,b){return `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${a}${b}</div>`}
+function circSVG(){return `<svg viewBox="0 0 320 240" width="320" font-family="Verdana" font-size="13">
+ <circle cx="150" cy="120" r="95" fill="#f2f9fb" stroke="#1f6f8b" stroke-width="3"/><circle cx="150" cy="120" r="4"/><text x="132" y="112">S</text>
+ <line x1="150" y1="120" x2="245" y2="120" stroke="#b5532c" stroke-width="3"/><text x="190" y="113" fill="#b5532c" font-weight="bold">r</text>
+ <line x1="82" y1="53" x2="218" y2="187" stroke="#2e7d4f" stroke-width="3"/><text x="70" y="48" fill="#2e7d4f" font-weight="bold">d (promjer)</text>
+ <line x1="70" y1="170" x2="190" y2="210" stroke="#8e44ad" stroke-width="3"/><text x="40" y="225" fill="#8e44ad" font-weight="bold">tetiva</text>
+ <text x="250" y="70" fill="#555">kružnica k(S, r)</text></svg>`}
+function partsSVG(){return `<svg viewBox="0 0 320 220" width="320" font-family="Verdana" font-size="13"><circle cx="130" cy="110" r="90" fill="#fff" stroke="#1f6f8b" stroke-width="3"/>
+ <path d="M130,110 L220,110 A90,90 0 0,1 175,188 Z" fill="#f6d27a" stroke="#b58a10" stroke-width="2"/>
+ <path d="M66,46 A90,90 0 0,1 194,46 Z" fill="#a8d8c3" stroke="#2e7d4f" stroke-width="2"/>
+ <path d="M50,150 A90,90 0 0,0 100,195" fill="none" stroke="#c0392b" stroke-width="6"/>
+ <text x="230" y="160" fill="#8a6408" font-weight="bold">kružni isječak</text><text x="200" y="30" fill="#2e7d4f" font-weight="bold">kružni odsječak</text><text x="8" y="210" fill="#c0392b" font-weight="bold">kružni luk</text></svg>`}
+function twoCirc(r1,r2,d){const sc=Math.min(22,240/(r1+r2+d+0.01));const x1=160-(d*sc)/2,x2=x1+d*sc;
+ return `<svg viewBox="0 0 320 200" width="320" font-family="Verdana" font-size="13"><circle cx="${x1}" cy="100" r="${r1*sc}" fill="none" stroke="#1f6f8b" stroke-width="3"/><circle cx="${x2}" cy="100" r="${r2*sc}" fill="none" stroke="#b5532c" stroke-width="3"/><circle cx="${x1}" cy="100" r="3"/><circle cx="${x2}" cy="100" r="3"/>${d>0?`<line x1="${x1}" y1="100" x2="${x2}" y2="100" stroke="#555" stroke-dasharray="4 3"/>`:''}<text x="${x1-14}" y="118">S₁</text><text x="${x2+4}" y="118">S₂</text></svg>`}
+function lineCirc(r,d){const sc=60/r,x=150+d*sc;return `<svg viewBox="0 0 320 200" width="320" font-family="Verdana" font-size="13"><circle cx="150" cy="100" r="60" fill="#f2f9fb" stroke="#1f6f8b" stroke-width="3"/><circle cx="150" cy="100" r="3"/><text x="134" y="96">S</text><line x1="${Math.min(x,310)}" y1="10" x2="${Math.min(x,310)}" y2="190" stroke="#b5532c" stroke-width="3"/><line x1="150" y1="100" x2="${Math.min(x,310)}" y2="100" stroke="#555" stroke-dasharray="4 3"/><text x="${(150+Math.min(x,310))/2-4}" y="92">d</text><text x="${Math.min(x,300)-14}" y="22" fill="#b5532c">p</text></svg>`}
+function balls(cnt){const cols={žutih:'#f4c430',crvenih:'#e04b3a',plavih:'#3a7bd5',zelenih:'#3aa65b',bijelih:'#ffffff'};let s='',i=0;Object.entries(cnt).forEach(([k,n])=>{for(let j=0;j<n;j++){s+=`<circle cx="${22+(i%10)*28}" cy="${22+Math.floor(i/10)*28}" r="11" fill="${cols[k]}" stroke="#555"/>`;i++}});
+ return `<svg viewBox="0 0 300 ${30+Math.ceil(i/10)*28}" width="300">${s}</svg>`}
+function blocks(parts,cols=['#3a7bd5','#e04b3a','#2e7d4f']){let s='',x=6,i=0;const w=Math.min(26,280/parts.reduce((a,b)=>a+b,0));parts.forEach((p,k)=>{for(let j=0;j<p;j++){s+=`<rect x="${x}" y="10" width="${w-3}" height="34" rx="5" fill="${cols[k%3]}"/>`;x+=w}x+=8});return `<svg viewBox="0 0 ${x+6} 54" width="${Math.min(320,x+6)}">${s}</svg>`}
+function parallelSVG(){return `<svg viewBox="0 0 300 220" width="300" font-family="Verdana" font-size="14"><polygon points="30,200 270,200 30,20" fill="#e9f4f8" stroke="#1f6f8b" stroke-width="3"/><line x1="30" y1="80" x2="190" y2="200" stroke="#b5532c" stroke-width="3"/>
+ <text x="14" y="18">A</text><text x="14" y="86">D</text><text x="14" y="212">?</text><text x="186" y="216">E</text><text x="272" y="216">?</text><text x="120" y="150" fill="#b5532c">∥</text><text x="210" y="120" fill="#1f6f8b">∥</text></svg>`}
+
+/* konstrukcija: dijeljenje dužine */
+function divSVG(n,step,mark){const A={x:30,y:50},B={x:390,y:50},u={x:.86,y:.51},s=300/n;const P=i=>({x:A.x+u.x*s*i,y:A.y+u.y*s*i});const Pn=P(n),v={x:B.x-Pn.x,y:B.y-Pn.y};
+ let g=`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#1f2a33" stroke-width="4"/><circle cx="${A.x}" cy="${A.y}" r="5"/><circle cx="${B.x}" cy="${B.y}" r="5"/><text x="${A.x-6}" y="${A.y-12}" font-weight="bold">A</text><text x="${B.x-4}" y="${B.y-12}" font-weight="bold">B</text>`;
+ if(step>=2)g+=`<line x1="${A.x}" y1="${A.y}" x2="${A.x+u.x*(s*n+40)}" y2="${A.y+u.y*(s*n+40)}" stroke="#777" stroke-width="2"/>`;
+ if(step>=3)for(let i=1;i<=n;i++){const p=P(i);g+=`<line x1="${p.x-6*u.y}" y1="${p.y+6*u.x}" x2="${p.x+6*u.y}" y2="${p.y-6*u.x}" stroke="#b5532c" stroke-width="3"/><text x="${p.x-14}" y="${p.y+20}" font-size="11" fill="#b5532c">${i}</text>`}
+ if(step>=4)g+=`<line x1="${Pn.x}" y1="${Pn.y}" x2="${B.x}" y2="${B.y}" stroke="#1f6f8b" stroke-width="3"/>`;
+ if(step>=5)for(let i=1;i<n;i++){if(mark&&i!==mark)continue;const p=P(i),t=(A.y-p.y)/v.y,x=p.x+t*v.x;g+=`<line x1="${p.x}" y1="${p.y}" x2="${x}" y2="${A.y}" stroke="#1f6f8b" stroke-width="2" stroke-dasharray="${mark?'':'6 4'}"/><circle cx="${x}" cy="${A.y}" r="${mark?6:4}" fill="${mark?'#e04b3a':'#1f6f8b'}"/>${mark?`<text x="${x-5}" y="${A.y-12}" font-weight="bold" fill="#e04b3a">T</text>`:''}`}
+ return `<svg viewBox="0 0 420 270" width="420" font-family="Verdana" font-size="15">${g}</svg>`}
+
+/* ============ CJELINE ============ */
+const SEC=[
+{id:'s1',t:'Omjer i razmjer',ic:'⚖️',
+learn:[
+{h:'Što je omjer?',b:`<p><span class="k">Omjer</span> uspoređuje dva broja dijeljenjem.</p><span class="f">a : b = ${FR('a','b')}</span><p>Omjer možemo <b>skratiti</b> kao razlomak: 12 : 18 = 2 : 3 (oba broja dijelimo sa 6).</p>`},
+{h:'Što je razmjer?',b:`<p><span class="k">Razmjer</span> je jednakost dvaju omjera: a : b = c : d.</p><p>Pravilo „<b>vanjski puta vanjski = unutarnji puta unutarnji</b>”:</p><span class="f">a · d = b · c</span><p><b>Primjer:</b> x : 3 = 12 : 15 → 15 · x = 3 · 12 → 15x = 36 → x = 36 : 15 = <b>2,4</b></p>`},
+{h:'Podjela u zadanom omjeru',b:`<p>Opseg trokuta je 48 cm, a stranice su u omjeru 3 : 4 : 5.</p>${blocks([3,4,5])}<ol><li>Zbroji dijelove: 3 + 4 + 5 = <b>12 dijelova</b>.</li><li>Jedan dio: 48 : 12 = <b>4 cm</b>.</li><li>a = 3 · 4 = 12 cm, b = 4 · 4 = 16 cm, c = 5 · 4 = 20 cm.</li></ol>`}],
+qs:()=>[
+...Array.from({length:2},()=>{const b=rnd(2,6),x=rnd(2,9),m=rnd(2,4),c=x*m,d=b*m;return{q:`Izračunaj x: <span class="k">x : ${b} = ${c} : ${d}</span>`,type:'num',ans:x,hints:[`Vanjski puta vanjski = unutarnji puta unutarnji: x · ${d} = ${b} · ${c}`,`x · ${d} = ${b*c}`,`x = ${b*c} : ${d} = ${x}`]}}),
+{q:`Izračunaj x: <span class="k">x : 3 = 12 : 15</span>`,type:'num',ans:2.4,hints:['15 · x = 3 · 12','15x = 36','x = 36 : 15 = 2,4 (ili 12/5)']},
+(()=>{const [p,q]=pick([[12,18,2,3],[10,15,2,3],[8,12,2,3],[6,9,2,3],[14,21,2,3],[12,16,3,4]].map(z=>z));const a=pick([[12,18],[10,25],[8,12],[15,20],[6,14]]);const g=gcd(a[0],a[1]),r=`${a[0]/g} : ${a[1]/g}`;const wr=[`${a[0]/2} : ${a[1]/2}`,`${a[1]/g} : ${a[0]/g}`,`${a[0]/g+1} : ${a[1]/g}`].filter(x=>x!==r);return{q:`Skrati omjer do kraja: <span class="k">${a[0]} : ${a[1]}</span>`,type:'mc',o:[r,...[...new Set(wr)].slice(0,3)],hints:[`Pronađi najveći broj kojim su djeljiva oba broja: ${g}.`,`${a[0]} : ${g} = ${a[0]/g}, ${a[1]} : ${g} = ${a[1]/g}`]}})(),
+...Array.from({length:2},()=>{const [p,q,r]=pick([[3,4,5],[2,3,4],[1,2,3],[2,2,3],[3,5,7]]),k=rnd(2,6),o=k*(p+q+r),which=pick([0,1,2]),nm=['a','b','c'][which],val=[p,q,r][which]*k;
+ return{q:`Opseg trokuta je <b>${o} cm</b>. Stranice su u omjeru <span class="k">a : b : c = ${p} : ${q} : ${r}</span>. Kolika je stranica <b>${nm}</b> (u cm)?`,svg:blocks([p,q,r]),type:'num',ans:val,hints:[`Zbroji dijelove: ${p} + ${q} + ${r} = ${p+q+r}`,`Jedan dio: ${o} : ${p+q+r} = ${k} cm`,`${nm} = ${[p,q,r][which]} · ${k} = ${val} cm`]}})]},
+{id:'s2',t:'Dijeljenje dužine',ic:'📏',
+learn:[
+{h:'Dijeljenje dužine na jednake dijelove',b:`<p>Dužinu AB dijelimo na <b>n jednakih dijelova</b> konstrukcijom. Klikni „Sljedeći korak” i gledaj.</p><div id="cons"></div>`,cons:{n:7}},
+{h:'Dijeljenje točkom u zadanom omjeru',b:`<p>Točka T dijeli dužinu AB u omjeru <b>6 : 3</b> → |AT| : |TB| = 6 : 3.</p><ol><li>Zbroji: 6 + 3 = <b>9 jednakih dijelova</b> nanesi na zraku.</li><li>Spoji 9. oznaku s točkom B.</li><li>Kroz <b>6. oznaku</b> povuci paralelu → dobiješ točku <b>T</b>.</li></ol><div id="cons"></div>`,cons:{n:9,mark:6}}],
+qs:()=>[
+{q:'Dužinu AB treba podijeliti na 7 jednakih dijelova. Koliko jednakih dijelova nanosimo šestarom na zraku iz točke A?',type:'mc',o:['7','6','8','14'],hints:['Koliko dijelova želimo dobiti – toliko i nanosimo.']},
+{q:'Točka T dijeli dužinu AB u omjeru 6 : 3. Koliko ukupno jednakih dijelova nanosimo na zraku?',type:'mc',o:['9','6','3','18'],hints:['Zbroji brojeve iz omjera: 6 + 3.']},
+{q:'Kroz koju oznaku povlačimo paralelu da dobijemo T (omjer 6 : 3)?',type:'mc',o:['kroz 6. oznaku','kroz 3. oznaku','kroz 9. oznaku','kroz 1. oznaku'],hints:['|AT| ima 6 dijelova – brojimo od točke A.']},
+{q:'Posljednju oznaku na zraci spajamo s točkom B. Kako crtamo ostale crte?',type:'mc',o:['paralelno s tom dužinom','okomito na AB','kroz točku A','bilo kako'],hints:['Sve crte moraju biti međusobno paralelne.']},
+{q:'Čime nanosimo jednake dijelove na zraku?',type:'mc',o:['šestarom','kutomjerom','rukom, od oka','olovkom bez ravnala'],hints:['Treba nam alat koji „prenosi” jednaku duljinu.']},
+(()=>{const [m,n,L]=pick([[6,3,5.4],[2,3,5],[3,1,6],[1,4,7.5],[3,2,6.5]]),one=L/(m+n);return{q:`|AB| = ${D(L)} cm. Točka T dijeli AB u omjeru ${m} : ${n}. Koliko je |AT| (u cm)?`,svg:blocks([m,n]),type:'num',ans:+(one*m).toFixed(2),hints:[`Ukupno dijelova: ${m} + ${n} = ${m+n}`,`Jedan dio: ${D(L)} : ${m+n} = ${D(one)} cm`,`|AT| = ${m} · ${D(one)} = ${D(one*m)} cm`]}})()]},
+{id:'s3',t:'Sličnost trokuta',ic:'🔺',
+learn:[
+{h:'Slični trokuti',b:`<p>Dva trokuta su <span class="k">slična</span> (pišemo ∆ABC ∼ ∆A'B'C') ako su im:</p><ul><li><b>odgovarajući kutovi jednaki</b>: α = α', β = β', γ = γ'</li><li><b>odgovarajuće stranice proporcionalne</b></li></ul><span class="f">${FR("a'",'a')} = ${FR("b'",'b')} = ${FR("c'",'c')} = k</span><p><b>k</b> je <span class="k">koeficijent sličnosti</span>. Ako je k &gt; 1, trokut je povećan; ako je k &lt; 1, smanjen.</p>`},
+{h:'Četiri poučka o sličnosti',b:`<table><tr><th>Poučak</th><th>Što moramo znati?</th></tr><tr><td><b>SSS</b></td><td>sve <b>tri stranice</b> proporcionalne</td></tr><tr><td><b>KK</b></td><td><b>dva kuta</b> jednaka (onda je jednak i treći)</td></tr><tr><td><b>SKS</b></td><td><b>dvije stranice</b> proporcionalne i <b>kut između njih</b> jednak</td></tr><tr><td><b>SSK</b></td><td><b>dvije stranice</b> proporcionalne i jednak <b>kut nasuprot većoj</b> od njih</td></tr></table><p class="muted">💡 Kod SKS vrh kuta mora biti <b>u sredini</b>, između tih dviju stranica.</p>`},
+{h:'Primjer iz bilježnice (SSS)',b:`${twoTri(tri({a:'12',b:'18',c:'20',A:'A',B:'C',C:'B'}),tri({a:'3',b:'4,5',c:'5',A:'Q',B:'U',C:'T'}))}<p>20 : 5 = 4 · 18 : 4,5 = 4 · 12 : 3 = 4 → sve tri jednake → <b>k = 4</b>, poučak <b>SSS</b>.</p>`}],
+qs:()=>[
+{q:'Trokuti imaju dva para jednakih kutova. Koji poučak koristimo?',type:'mc',o:['KK','SSS','SKS','SSK'],hints:['K = kut. Koliko kutova znamo?']},
+{q:'Sve tri stranice jednog trokuta proporcionalne su stranicama drugog. Koji je to poučak?',type:'mc',o:['SSS','KK','SKS','SSK'],hints:['S = stranica. Tri stranice.']},
+{q:'Dvije stranice su proporcionalne i kut između njih je jednak. Koji je to poučak?',type:'mc',o:['SKS','SSK','SSS','KK'],hints:['Kut je u sredini, između dviju stranica: S – K – S.']},
+{q:'Dvije stranice su proporcionalne i jednak je kut nasuprot većoj stranici. Koji je to poučak?',type:'mc',o:['SSK','SKS','KK','SSS'],hints:['Kut nije između stranica – nalazi se nasuprot: S – S – K.']},
+(()=>{const a=rnd(2,8),k=pick([2,3,4,1.5,2.5]),a2=a*k;return{q:`Trokuti su slični. a = ${a} cm, a' = ${D(a2)} cm. Koliki je koeficijent sličnosti k?`,type:'num',ans:k,hints:[`k = a' : a`,`k = ${D(a2)} : ${a}`,`k = ${D(k)}`]}})(),
+(()=>{const b=rnd(2,9),k=pick([2,3,1.5,2.5]),a=rnd(3,9);return{q:`∆ABC ∼ ∆A'B'C', k = ${D(k)}. Stranica b = ${b} cm. Kolika je stranica b' (u cm)?`,type:'num',ans:+(b*k).toFixed(2),hints:[`b' = k · b`,`b' = ${D(k)} · ${b}`,`b' = ${D(b*k)} cm`]}})(),
+{q:'Trokut ima kutove 50° i 60°. Koliki je treći kut?',svg:tri({},{A:'50°',B:'60°',C:'?'}),type:'num',ans:70,hints:['Zbroj kutova u trokutu je 180°.','γ = 180° − 50° − 60°','γ = 70°']}]},
+{id:'s4',t:'Opseg i površina sličnih trokuta',ic:'📊',
+learn:[
+{h:'Opseg sličnih trokuta',b:`<p>Opsezi sličnih trokuta odnose se <b>kao odgovarajuće stranice</b>:</p><span class="f">${FR("o'",'o')} = k</span><p><b>Primjer:</b> o = 78 mm, k = 3/2 → o' = 78 · 3 : 2 = <b>117 mm</b>.</p>`},
+{h:'Površina sličnih trokuta',b:`<p>Površine se odnose kao <b>kvadrat</b> koeficijenta sličnosti:</p><span class="f">${FR("P'",'P')} = k²</span><p><b>Primjer:</b> k = 2,5, P = 12 cm² → P' = 12 · 2,5² = 12 · 6,25 = <b>75 cm²</b>.</p><p class="muted">💡 Ako je trokut 2 puta veći, površina je 2 · 2 = 4 puta veća!</p>`}],
+qs:()=>[
+...Array.from({length:2},()=>{const o=rnd(10,40),k=pick([2,3,1.5,0.5]);return{q:`Opseg trokuta je o = ${o} cm. Sličan trokut ima koeficijent k = ${D(k)}. Koliki je njegov opseg o' (u cm)?`,type:'num',ans:+(o*k).toFixed(2),hints:["o' = k · o",`o' = ${D(k)} · ${o}`,`o' = ${D(o*k)} cm`]}}),
+{q:'Površina trokuta je 12 cm². Sličan trokut ima k = 2,5. Kolika je njegova površina P\' (u cm²)?',type:'num',ans:75,hints:["P' = k² · P","k² = 2,5 · 2,5 = 6,25","P' = 6,25 · 12 = 75 cm²"]},
+...Array.from({length:2},()=>{const P=rnd(3,15),k=pick([2,3]);return{q:`Površina trokuta je P = ${P} cm². Sličan trokut ima k = ${k}. Kolika je njegova površina P' (u cm²)?`,type:'num',ans:P*k*k,hints:["P' = k² · P",`k² = ${k} · ${k} = ${k*k}`,`P' = ${k*k} · ${P} = ${P*k*k} cm²`]}}),
+{q:'Ako trokut povećamo 3 puta (k = 3), koliko puta se poveća njegova površina?',type:'mc',o:['9 puta','3 puta','6 puta','27 puta'],hints:['Površina raste s k².','3² = 3 · 3']},
+{q:'Ako trokut povećamo 2 puta (k = 2), koliko puta se poveća njegov opseg?',type:'mc',o:['2 puta','4 puta','8 puta','ne mijenja se'],hints:['Opseg raste isto kao stranice – s k.']}]},
+{id:'s5',t:'Primjena sličnosti (paralelne dužine)',ic:'📐',
+learn:[
+{h:'Paralelna dužina u trokutu',b:`${parallelSVG()}<p>Ako je <b>DE ∥ BC</b>, onda su trokuti <b>ADE i ABC slični</b> (poučak KK – kutovi uz paralelne crte su jednaki).</p><p>Zato možemo postaviti razmjer:</p><span class="f">${FR('|AD|','|AB|')} = ${FR('|DE|','|BC|')}</span>`},
+{h:'Primjer iz bilježnice',b:`<p>Manji trokut: stranica x i hipotenuza 30. Veći trokut: stranica x + 6 i hipotenuza 40.</p><span class="f">${FR('30','40')} = ${FR('x','x + 6')}</span><ol><li>Unakrsno množi: 40 · x = 30 · (x + 6)</li><li>40x = 30x + 180</li><li>40x − 30x = 180 → 10x = 180</li><li><b>x = 18</b></li></ol>`}],
+qs:()=>[
+...Array.from({length:2},()=>{const k=pick([2,3,1.5]),ad=rnd(2,6),de=rnd(3,8);const ab=ad*k,bc=de*k;return{q:`DE ∥ BC. |AD| = ${ad} cm, |AB| = ${D(ab)} cm, |DE| = ${de} cm. Koliko je |BC| (u cm)?`,svg:parallelSVG(),type:'num',ans:+bc.toFixed(2),hints:[`|AD| : |AB| = |DE| : |BC|`,`k = |AB| : |AD| = ${D(ab)} : ${ad} = ${D(k)}`,`|BC| = ${D(k)} · ${de} = ${D(bc)} cm`]}}),
+{q:'Riješi: 30/40 = x/(x + 6). Koliko je x?',type:'num',ans:18,hints:['40 · x = 30 · (x + 6)','40x = 30x + 180 → 10x = 180','x = 18']},
+{q:'Zašto su trokuti ADE i ABC slični ako je DE ∥ BC?',type:'mc',o:['jer imaju jednake kutove (poučak KK)','jer su im sve stranice jednake','jer su oba pravokutna','nisu slični'],hints:['Paralelne crte stvaraju jednake kutove.']},
+(()=>{const [k1,x]=pick([[2,4],[3,5],[2,6],[3,2]]);return{q:`Manji trokut ima stranicu 6 cm, a sličan veći trokut odgovarajuću stranicu ${6*k1} cm. Druga stranica manjeg trokuta je ${x} cm. Kolika je odgovarajuća stranica većeg?`,type:'num',ans:x*k1,hints:[`k = ${6*k1} : 6 = ${k1}`,`${x} · ${k1}`,`= ${x*k1} cm`]}})()]},
+{id:'s6',t:'Kružnica i krug',ic:'⭕',
+learn:[
+{h:'Kružnica i krug',b:`${circSVG()}<ul><li><span class="k">Kružnica</span> k(S, r) je skup svih točaka ravnine <b>jednako udaljenih</b> od središta S.</li><li><span class="k">Krug</span> je dio ravnine omeđen kružnicom, <b>zajedno</b> s točkama kružnice.</li><li><b>Polumjer (r)</b> – dužina od središta do kružnice.</li><li><b>Tetiva</b> – dužina koja spaja dvije točke kružnice.</li><li><b>Promjer (d)</b> – najdulja tetiva, prolazi kroz S. <b>d = 2 · r</b></li></ul>`},
+{h:'Dijelovi kruga',b:`${partsSVG()}<ul><li><b>Kružni luk</b> – dio kružnice između dviju točaka.</li><li><b>Kružni odsječak</b> – dio kruga omeđen tetivom i lukom.</li><li><b>Kružni isječak</b> – dio kruga omeđen s dva polumjera i lukom („kriška pizze”).</li></ul>`},
+{h:'Kružnica kroz zadane točke',b:`<ul><li>Kroz <b>dvije točke</b> A i B prolazi <b>beskonačno mnogo</b> kružnica – središta su im na simetrali dužine AB.</li><li>Kroz <b>tri točke koje ne leže na istom pravcu</b> prolazi <b>točno jedna</b> kružnica. Središte je u sjecištu simetrala stranica trokuta.</li><li><b>Kolinearne točke</b> – točke na istom pravcu.</li></ul>`}],
+qs:()=>[
+{q:'Kako zovemo dužinu od središta kružnice do točke na kružnici?',type:'mc',o:['polumjer','promjer','tetiva','luk'],hints:['Označavamo je slovom r.']},
+{q:'Kako zovemo najdulju tetivu kružnice?',type:'mc',o:['promjer','polumjer','luk','tangenta'],hints:['Prolazi kroz središte S.']},
+(()=>{const r=pick([2,2.5,3,3.5,4,5,6]);return{q:`Polumjer kružnice je r = ${D(r)} cm. Koliki je promjer d (u cm)?`,type:'num',ans:2*r,hints:['d = 2 · r',`d = 2 · ${D(r)}`,`d = ${D(2*r)} cm`]}})(),
+(()=>{const d=pick([6,8,10,7,12]);return{q:`Promjer kružnice je d = ${d} cm. Koliki je polumjer r (u cm)?`,type:'num',ans:d/2,hints:['r = d : 2',`r = ${d} : 2`,`r = ${D(d/2)} cm`]}})(),
+{q:'Dio kruga omeđen s dva polumjera i lukom zove se…',svg:partsSVG(),type:'mc',o:['kružni isječak','kružni odsječak','kružni luk','tetiva'],hints:['Izgleda kao kriška pizze.']},
+{q:'Dio kruga omeđen tetivom i lukom zove se…',type:'mc',o:['kružni odsječak','kružni isječak','promjer','polumjer'],hints:['Tetiva „odsiječe” dio kruga.']},
+{q:'Koliko kružnica prolazi kroz tri točke koje ne leže na istom pravcu?',type:'mc',o:['točno jedna','dvije','beskonačno mnogo','nijedna'],hints:['Središte je u sjecištu simetrala – a sjecište je samo jedno.']},
+{q:'Koliko kružnica prolazi kroz dvije točke A i B?',type:'mc',o:['beskonačno mnogo','točno jedna','dvije','nijedna'],hints:['Središte može biti bilo gdje na simetrali dužine AB.']}]},
+{id:'s7',t:'Međusobni položaj kružnica',ic:'⚪',
+learn:[
+{h:'Dvije kružnice',b:`<p>Neka je d = |S₁S₂| udaljenost središta, a r₁ ≥ r₂ polumjeri.</p><table><tr><th>Uvjet</th><th>Položaj</th><th>Zajedničke točke</th></tr>
+<tr><td>d &gt; r₁ + r₂</td><td>nemaju zajedničkih točaka (jedna izvan druge)</td><td>0</td></tr>
+<tr><td>d = r₁ + r₂</td><td><b>dodiruju se izvana</b></td><td>1</td></tr>
+<tr><td>r₁ − r₂ &lt; d &lt; r₁ + r₂</td><td><b>sijeku se</b></td><td>2</td></tr>
+<tr><td>d = r₁ − r₂</td><td><b>dodiruju se iznutra</b></td><td>1</td></tr>
+<tr><td>d &lt; r₁ − r₂</td><td>jedna je unutar druge</td><td>0</td></tr></table>
+<div style="display:flex;flex-wrap:wrap;justify-content:center">${twoCirc(2,1.5,5)}${twoCirc(2,1.5,3.5)}${twoCirc(2,1.5,2.2)}${twoCirc(3.5,2,1.5)}</div><p class="muted">💡 Uvijek prvo izračunaj <b>r₁ + r₂</b> i <b>r₁ − r₂</b>, pa usporedi s d.</p>`}],
+qs:()=>{const C=[['nemaju zajedničkih točaka (izvan)',(r1,r2)=>r1+r2+rnd(1,3)],['dodiruju se izvana',(r1,r2)=>r1+r2],['sijeku se',(r1,r2)=>r1-r2+1+(r2>1?rnd(0,r2*2-2):0)],['dodiruju se iznutra',(r1,r2)=>r1-r2],['jedna je unutar druge',(r1,r2)=>Math.max(0,r1-r2-1)]];
+ return sh(C).slice(0,5).map(([name,f])=>{let r1=rnd(3,6),r2=rnd(1,r1-1);let d=f(r1,r2);if(name==='jedna je unutar druge'&&r1-r2<2){r1=5;r2=2;d=1}if(name==='sijeku se'&&!(d>r1-r2&&d<r1+r2))d=r1-r2+1;
+  return{q:`r₁ = ${r1} cm, r₂ = ${r2} cm, |S₁S₂| = ${d} cm. Kakav je međusobni položaj kružnica?`,type:'mc',o:[name,...C.map(c=>c[0]).filter(x=>x!==name).slice(0,3)],after:twoCirc(r1,r2,d),hints:[`r₁ + r₂ = ${r1} + ${r2} = ${r1+r2};  r₁ − r₂ = ${r1} − ${r2} = ${r1-r2}`,`Usporedi d = ${d} s brojevima ${r1+r2} i ${r1-r2}.`]}})}},
+{id:'s8',t:'Pravac i kružnica',ic:'➖',
+learn:[
+{h:'Pravac i kružnica',b:`<p>d = udaljenost središta S od pravca p, r = polumjer.</p><table><tr><th>Uvjet</th><th>Pravac je…</th><th>Točke</th></tr><tr><td>d &gt; r</td><td>pravac i kružnica nemaju zajedničkih točaka</td><td>0</td></tr><tr><td>d = r</td><td><b>tangenta</b> – dodiruje kružnicu u <b>diralištu</b></td><td>1</td></tr><tr><td>d &lt; r</td><td><b>sekanta</b> – siječe kružnicu</td><td>2</td></tr></table><div style="display:flex;flex-wrap:wrap;justify-content:center">${lineCirc(2,3)}${lineCirc(2,2)}${lineCirc(2,1)}</div>`},
+{h:'Tangenta je okomita na polumjer',b:`<p><span class="k">Tangenta je okomita na polumjer</span> u diralištu – zatvaraju <b>pravi kut (90°)</b>.</p><p><b>Konstrukcija:</b> nacrtaj polumjer SD i produlji ga. U točki D konstruiraj okomicu – to je tangenta.</p><p><b>Zadatak s kutovima:</b> u pravokutnom trokutu (kut 90° između polumjera i tangente) zbroj druga dva kuta je 90°. Ako je α = 23°, drugi kut je 90° − 23° = <b>67°</b>.</p>`}],
+qs:()=>[
+...sh([['nemaju zajedničkih točaka',2,1],['tangenta (1 zajednička točka)',0,0],['sekanta (2 zajedničke točke)',-1,-2]]).map(([n,a,b])=>{const r=rnd(2,5),d=Math.max(0,r+(n.startsWith('tang')?0:rnd(Math.min(a,b),Math.max(a,b))||a));return{q:`Polumjer kružnice je r = ${r} cm. Udaljenost središta od pravca je d = ${d} cm. Što je pravac?`,type:'mc',o:[n,...['nemaju zajedničkih točaka','tangenta (1 zajednička točka)','sekanta (2 zajedničke točke)'].filter(x=>x!==n)],after:lineCirc(r,d),hints:[`Usporedi d = ${d} i r = ${r}.`,'d > r → nema točaka; d = r → tangenta; d < r → sekanta']}}),
+{q:'Kako zovemo točku u kojoj tangenta dodiruje kružnicu?',type:'mc',o:['diralište','središte','sjecište','vrh'],hints:['Tangenta „dira” kružnicu.']},
+{q:'Koliki kut zatvaraju tangenta i polumjer u diralištu?',type:'mc',o:['90°','45°','60°','180°'],hints:['Tangenta je okomita na polumjer.']},
+(()=>{const a=rnd(15,70);return{q:`Polumjer i tangenta zatvaraju pravi kut. U nastalom pravokutnom trokutu jedan šiljasti kut je ${a}°. Koliki je drugi šiljasti kut?`,type:'num',ans:90-a,hints:['Zbroj kutova u trokutu je 180°, a jedan je 90°.','Druga dva kuta zajedno imaju 90°.',`90° − ${a}° = ${90-a}°`]}})()]},
+{id:'s9',t:'Vjerojatnost',ic:'🎲',
+learn:[
+{h:'Slučajni pokus',b:`<ul><li><span class="k">Slučajni pokus</span> – pokus koji pri ponavljanju pod istim uvjetima daje <b>različite, nepredvidive ishode</b> (bacanje kocke, izvlačenje kuglice).</li><li><span class="k">Elementarni događaj</span> – jedan mogući ishod pokusa.</li></ul>`},
+{h:'Vjerojatnost događaja',b:`<span class="f">P(A) = ${FR('broj povoljnih ishoda','ukupan broj ishoda')}</span><p><b>Primjer:</b> u košari su 4 žute, 7 crvenih i 5 plavih kuglica – ukupno <b>16</b>.</p>${balls({žutih:4,crvenih:7,plavih:5})}<ul><li>P(žuta) = 4/16 = <b>1/4</b></li><li>P(plava) = <b>5/16</b></li></ul><p class="muted">💡 Vjerojatnost je uvijek između 0 i 1. Odgovor možeš upisati kao razlomak (npr. 5/16) ili decimalni broj.</p>`}],
+qs:()=>{const out=[];for(let t=0;t<3;t++){const c={žutih:rnd(1,6),crvenih:rnd(1,7),plavih:rnd(1,6)},tot=c.žutih+c.crvenih+c.plavih,k=pick(Object.keys(c)),n=c[k],g=gcd(n,tot);
+ out.push({q:`U košari je ${c.žutih} žutih, ${c.crvenih} crvenih i ${c.plavih} plavih kuglica. Izvlačimo jednu. Kolika je vjerojatnost da je ${k.replace('ih','a')}? (upiši razlomak, npr. 3/10)`,svg:balls(c),type:'num',ans:n/tot,frac:true,hints:[`Ukupno kuglica: ${c.žutih} + ${c.crvenih} + ${c.plavih} = ${tot}`,`Povoljnih (${k}): ${n}`,`P = ${n}/${tot}${g>1?` = ${n/g}/${tot/g}`:''}`]})}
+ return [...out,
+ {q:'Bacamo kocku (brojevi 1 – 6). Kolika je vjerojatnost da padne paran broj?',type:'num',ans:0.5,frac:true,hints:['Parni brojevi: 2, 4, 6 – to su 3 povoljna ishoda.','Ukupno ishoda: 6','P = 3/6 = 1/2']},
+ {q:'Bacamo kocku. Kolika je vjerojatnost da padne broj veći od 4?',type:'num',ans:2/6,frac:true,hints:['Veći od 4: 5 i 6 – 2 povoljna ishoda.','P = 2/6','= 1/3']},
+ {q:'Što je slučajni pokus?',type:'mc',o:['pokus koji pod istim uvjetima daje različite, nepredvidive ishode','pokus kojem uvijek znamo ishod','svaki školski pokus','računanje vjerojatnosti'],hints:['Sjeti se bacanja kocke – znamo li što će pasti?']},
+ {q:'Vjerojatnost nekog događaja može biti…',type:'mc',o:['između 0 i 1','veća od 1','negativna','samo 0 ili 1'],hints:['0 = nemoguće, 1 = sigurno.']}]}}
+];
+
+/* ============ STANJE ============ */
+const KEY='mat8omjeri_v1';let S={done:{},stars:0};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.done)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const updStars=()=>$('stars').textContent='⭐ '+S.stars;
+const PR=['Bravo! 🌟','Točno! 👏','Odlično! 💪','Super! ✅','Tako je! 🎉'];
+
+/* ============ POČETNA ============ */
+function home(){if('speechSynthesis' in window)speechSynthesis.cancel();const n=SEC.filter(s=>S.done[s.id]).length;
+ app.innerHTML=`<div class="card">${spk('Bok! Pripremamo se za treći ispit znanja: Omjeri u geometriji i podatcima. Odaberi temu. Prvo pročitaj ili poslušaj objašnjenje, a onda vježbaj. Ako ne znaš, klikni pomoć. Kalkulator je gore desno.')}<h2>📐 3. ispit znanja: Omjeri u geometriji i podatcima</h2><p>Odaberi temu. Prvo <b>nauči</b> (možeš i <b>poslušati</b> 🔊), a onda <b>vježbaj</b>.</p><ul><li>💡 Ne znaš? Klikni <b>Pomoć</b> – pokazat će ti korak po korak.</li><li>🧮 <b>Kalkulator</b> je gore u izborniku.</li><li>🔁 Pogriješio/la si? Pitanje se vrati kasnije – nema žurbe.</li></ul><p class="muted">Gotovo: <b>${n}</b> od ${SEC.length} tema</p></div>
+ <div class="grid">${SEC.map((s,i)=>`<button class="tile${S.done[s.id]?' done':''}" data-i="${i}"><span class="ic">${S.done[s.id]?'✅':s.ic}</span><span><b>${i+1}. ${s.t}</b>${S.done[s.id]?'<span class="muted">riješeno</span>':''}</span></button>`).join('')}</div>`;
+ bindSay(app);app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));window.scrollTo(0,0)}
+
+/* ============ UČENJE ============ */
+function learn(i,k){const s=SEC[i],c=s.learn[k];if('speechSynthesis' in window)speechSynthesis.cancel();
+ app.innerHTML=`<button class="btn l s" id="bk">← Teme</button><div class="card" style="margin-top:10px"><div class="muted">${s.ic} ${s.t} · Nauči ${k+1} / ${s.learn.length}</div>${spk(c.h+'. '+c.b)}<h2>${c.h}</h2>${c.b}</div>
+ <div class="row"><button class="btn l" id="pv" ${k===0?'style="visibility:hidden"':''}>◂ Natrag</button>${k<s.learn.length-1?'<button class="btn" id="nx">Dalje ▸</button>':'<button class="btn y" id="go">✏️ Vježbaj ▸</button>'}<button class="btn l" id="skip">Preskoči na vježbu</button></div>`;
+ bindSay(app);$('bk').onclick=home;$('pv').onclick=()=>learn(i,k-1);if($('nx'))$('nx').onclick=()=>learn(i,k+1);if($('go'))$('go').onclick=()=>practice(i);$('skip').onclick=()=>practice(i);
+ if(c.cons){let st=1;const box=$('cons');const draw=()=>{const txt=['1. Nacrtaj dužinu AB.','2. Iz točke A nacrtaj zraku (pod bilo kojim kutom).',`3. Šestarom nanesi ${c.cons.n} jednakih dijelova na zraku.`,`4. Spoji ${c.cons.n}. oznaku s točkom B.`,c.cons.mark?`5. Kroz ${c.cons.mark}. oznaku povuci paralelu – dobiješ točku T.`:'5. Kroz ostale oznake povuci paralele s tom dužinom.','✅ Gotovo! Dužina je podijeljena.'][Math.min(st,6)-1];
+  box.innerHTML=`<div class="svgbox">${divSVG(c.cons.n,Math.min(st,5),c.cons.mark)}</div><p class="k" style="display:block">${txt}</p><div class="steps-nav"><button class="btn l s" id="cp">◂</button><button class="btn s" id="cn">${st>=6?'↺ Ponovi':'Sljedeći korak ▸'}</button><button class="btn l s" id="cs">🔊</button></div>`;
+  $('cp').onclick=()=>{st=Math.max(1,st-1);draw()};$('cn').onclick=()=>{st=st>=6?1:st+1;draw()};$('cs').onclick=()=>speak(txt)};draw()}
+ window.scrollTo(0,0)}
+
+/* ============ VJEŽBA ============ */
+function practice(i){const s=SEC[i];let queue=s.qs(),total=queue.length,done=0;
+ function draw(){if(!queue.length)return finish();const q=queue[0];let hintN=0,wrong=0,solved=false;
+  const dots=Array.from({length:total},(_,k)=>`<span class="${k<done?'d':k===done?'c':''}"></span>`).join('');
+  const opts=q.type==='mc'?sh(q.o):null;
+  app.innerHTML=`<button class="btn l s" id="bk">← Teme</button><div class="card" style="margin-top:10px"><div class="muted">${s.ic} ${s.t} · točno: ${done} / ${total}</div><div class="dots">${dots}</div>
+  ${spk(q.q+(opts?' Ponuđeno: '+opts.join('; '):''))}<div class="q">${q.q}</div>${q.svg?`<div class="svgbox">${q.svg}</div>`:''}
+  ${q.type==='mc'?`<div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`:`<div class="row"><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="${q.frac?'npr. 3/8':'upiši broj'}"><button class="btn" id="ck">Provjeri</button></div>`}
+  <div id="hb"></div><div id="m"></div><div class="row"><button class="btn y s" id="hp">💡 Pomoć</button><button class="btn l s" id="lr">📖 Ponovi gradivo</button></div></div>`;
+  bindSay(app);$('bk').onclick=home;$('lr').onclick=()=>learn(i,0);
+  $('hp').onclick=()=>{if(hintN<q.hints.length){$('hb').insertAdjacentHTML('beforeend',`<div class="hint-step">💡 ${q.hints[hintN]} ${spk(q.hints[hintN])}</div>`);bindSay($('hb'));hintN++}if(hintN>=q.hints.length)$('hp').disabled=true};
+  const ok=()=>{solved=true;if(!wrong&&!hintN){S.stars++;save();updStars()}queue.shift();done++;
+   $('m').innerHTML=`<div class="msg ok"><b>${pick(PR)}</b>${!wrong&&!hintN?' +1 ⭐':''}</div>${q.after?`<div class="svgbox">${q.after}</div>`:''}<div class="row"><button class="btn g" id="nx">Dalje ▸</button></div>`;$('nx').onclick=draw;$('nx').focus();speak(pick(PR).replace(/[^\p{L}\s!]/gu,''))};
+  const bad=(corTxt)=>{wrong++;if(wrong>=2){queue.push(queue.shift());$('m').innerHTML=`<div class="msg bad">Točan odgovor je: <b>${corTxt}</b>.<br>${q.hints.map(h=>'• '+h).join('<br>')}<br>🔁 Ovo pitanje vratit će se kasnije.</div>${q.after?`<div class="svgbox">${q.after}</div>`:''}<div class="row"><button class="btn" id="nx">Dalje ▸</button></div>`;$('nx').onclick=draw;solved=true}
+   else{$('m').innerHTML=`<div class="msg hint">Nije još. 🙂 Pokušaj ponovno ili klikni <b>💡 Pomoć</b>.</div>`;if(hintN===0)$('hp').click()}};
+  if(q.type==='mc')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(solved)return;const v=opts[+b.dataset.k];if(v===q.o[0]){b.classList.add('good');app.querySelectorAll('.opt').forEach(x=>x.disabled=true);ok()}else{b.classList.add('bad');b.disabled=true;bad(q.o[0]);if(solved)app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.k]===q.o[0])x.classList.add('good')})}});
+  else{const ni=$('ni');ni.focus();const chk=()=>{if(solved)return;const v=parseAns(ni.value);if(isNaN(v)){$('m').innerHTML='<div class="msg hint">Upiši broj (možeš i razlomak, npr. 3/4). 🙂</div>';return}
+    if(Math.abs(v-q.ans)<=0.011){ni.disabled=true;$('ck').disabled=true;ok()}else bad(q.frac?`${D(q.ans)} (${q.hints[q.hints.length-1].replace(/^P = /,'')})`:D(q.ans))};$('ck').onclick=chk;ni.onkeydown=e=>{if(e.key==='Enter')chk()}}
+  window.scrollTo(0,0)}
+ function finish(){S.done[s.id]=true;save();const nx=SEC.findIndex((x,k)=>k>i&&!S.done[x.id]);
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="badge">🏅</div><h2>Tema „${s.t}” je riješena!</h2><p>Sve zadatke riješio/la si točno. Svaka čast! 🎉</p>${spk('Bravo! Tema '+s.t+' je riješena.')}
+  <div class="row" style="justify-content:center"><button class="btn l" id="ag">↺ Vježbaj još (novi brojevi)</button>${nx>=0?`<button class="btn" id="nx">Sljedeća tema: ${SEC[nx].t} ▸</button>`:''}<button class="btn l" id="hm">Teme</button></div></div>`;
+  bindSay(app);$('ag').onclick=()=>practice(i);$('hm').onclick=home;if($('nx'))$('nx').onclick=()=>learn(nx,0);speak('Bravo! Tema je riješena.')}
+ draw()}
+
+/* ============ KALKULATOR I POSTAVKE ============ */
+const cin=$('cin');$('cbtn').onclick=()=>{const c=$('calc');c.style.display=c.style.display==='block'?'none':'block'};
+document.querySelectorAll('#calc button').forEach(b=>b.onclick=()=>{const t=b.textContent;
+ if(t==='C'){cin.value='';return}
+ if(t==='='){try{const e=cin.value.replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/(\d+(?:\.\d+)?|\))²/g,'($1)**2');if(!/^[\d.+\-*/()\s]+$/.test(e.replace(/\*\*/g,'*')))throw 0;const r=Function('"use strict";return ('+e+')')();cin.value=String(+r.toFixed(6)).replace('.',',')}catch(e){cin.value='greška'}return}
+ cin.value+=t});
+let fs=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||21;
+try{const p=JSON.parse(localStorage.getItem(KEY+'_ui')||'{}');if(p.fs)fs=p.fs;if(p.wide)document.body.classList.add('wide')}catch(e){}
+const applyFs=()=>{document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem(KEY+'_ui',JSON.stringify({fs,wide:document.body.classList.contains('wide')}))}catch(e){}};applyFs();
+$('fplus').onclick=()=>{fs=Math.min(30,fs+2);applyFs()};$('fminus').onclick=()=>{fs=Math.max(16,fs-2);applyFs()};$('sp').onclick=()=>{document.body.classList.toggle('wide');applyFs()};
+$('home').onclick=home;updStars();home();
+</script>
+</body>
+</html>
