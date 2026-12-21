@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geografija 8 – Azija: test za ponavljanje</title>
+<style>
+:root{--bg:#f5f1e8;--ink:#23292f;--muted:#606a72;--pri:#c0392b;--ok:#2e7d4f;--bad:#c0392b;--line:#e4dccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:18px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#b03a2e,#d35400 55%,#d4a017);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:1.05rem;flex:1;cursor:pointer}
+.hb{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:16px 12px 60px}
+.card{background:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(60,40,20,.08)}
+h2{margin:0 0 8px;font-size:1.3rem}
+.muted{color:var(--muted);font-size:.92em}
+.pbar{height:12px;background:#ece4d3;border-radius:999px;overflow:hidden;margin:8px 0}
+.pbar>div{height:100%;background:linear-gradient(90deg,#c0392b,#d4a017);transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tile{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;font:inherit;text-align:left;color:inherit;font-size:.95rem}
+.tile:hover{border-color:#e0a37b}
+.tile .ic{font-size:1.7rem;width:50px;height:50px;border-radius:14px;background:#fbeee2;display:grid;place-items:center;flex:none}
+.tile b{display:block;line-height:1.25}.tile small{color:var(--muted)}
+.tile.done{background:#eef8f1;border-color:#9fd3b2}.tile.done .ic{background:#cdebd8}
+.tile.lock{opacity:.5;cursor:not-allowed}
+.tile.final{grid-column:1/-1;background:linear-gradient(90deg,#fff4d6,#ffe3b8)}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:11px 20px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 #8e2a20}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8e2a20}
+.btn.l{background:#f3e7dc;color:var(--pri);box-shadow:0 3px 0 #dcc8b6}
+.btn.g{background:var(--ok);box-shadow:0 3px 0 #1d5634}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.counter{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:600;color:var(--muted);font-size:.9rem}
+.q{font-size:1.2rem;font-weight:700;margin:10px 0 14px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{font:inherit;text-align:left;padding:11px 15px;border-radius:14px;border:2.5px solid #ddd3c2;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:#d35400}
+.opt.good{background:#e3f4e8;border-color:var(--ok)}.opt.bad{background:#fbe6e2;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb.ok{background:#e3f4e8;color:#1d5634}.fb.bad{background:#fbe6e2;color:#7d241a}
+.res{text-align:center}.res .big{font-size:4rem}
+.wrongs{text-align:left;margin-top:10px}
+.wrongs div{background:#fbf3ee;border-left:5px solid var(--bad);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:.93rem}
+.confetti{position:fixed;top:-14px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<header><h1 id="hl">🌏 Geografija 8 – AZIJA</h1><span class="hb" id="cnt">0/0</span></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* [pitanje, [TOČAN, netočni…], objašnjenje]  ·  'T'/'N' = točno/netočno tvrdnja */
+const T=[
+{id:'sup',t:'Superlativi Azije',ic:'🏆',qs:[
+['Koji je najveći kontinent na svijetu?',['Azija','Afrika','Sjeverna Amerika','Europa'],'Azija je najveći kontinent.'],
+['Koji je kontinent najmnogoljudniji?',['Azija','Afrika','Europa','Južna Amerika'],'U Aziji živi oko 4,8 milijardi ljudi.'],
+['Koja je najviša planina na svijetu?',['Mount Everest (8848 m)','K2','Fuji','Elbrus'],'Mount Everest je u Himalaji.'],
+['Kako se zove najviša zgrada na svijetu i gdje se nalazi?',['Burj Khalifa – Dubai (UAE)','Petronas tornjevi – Malezija','Tokyo Skytree – Japan','Taj Mahal – Indija'],''],
+['Koja je najveća građevina na svijetu?',['Kineski zid','Burj Khalifa','Zabranjeni grad','Taj Mahal'],''],
+['Koji je najveći poluotok na svijetu?',['Arapski poluotok','Dekanski poluotok','Indokina','Koreja'],''],
+['Koji je najveći grad u Aziji (i na svijetu)?',['Tokio','Šangaj','Peking','Seul'],''],
+['Koje je najdublje jezero na svijetu?',['Bajkalsko jezero','Kaspijsko jezero','Mrtvo more','Aralsko jezero'],'Bajkal se nalazi u Sibiru.'],
+['Koje je najslanije more?',['Mrtvo more','Crveno more','Žuto more','Japansko more'],''],
+['Azija ima najdužu obalu od svih kontinenata.',['Točno','Netočno'],'','tf'],
+['Najhladnije naseljeno mjesto na svijetu nalazi se u…',['Sibiru (Rusija)','Japanu','Mongoliji','Indiji'],'To je Ojmjakon u Sibiru.']]},
+{id:'rel',t:'Reljef Azije',ic:'🏔️',qs:[
+['Što od navedenog pripada prastaroj Aziji (najstarijim dijelovima kopna)?',['Dekanski poluotok (Indija)','Himalaja','Pamir','Kavkaz'],'Prastaroj Aziji pripadaju Srednjosibirsko visočje, Sjeverna i Južna Kina, Dekanski i Arapski poluotok.'],
+['Arapski poluotok i Srednjosibirsko visočje pripadaju…',['prastaroj Aziji','mladoj Aziji','visokim nizinama','dubokomorskim jarcima'],''],
+['Koje gorje pripada STAROJ Aziji?',['Ural','Himalaja','Pamir','Kavkaz'],'Staroj Aziji pripadaju Ural, Altaj, Sajansko, Bajkalsko, Jablonovo i Stanovojsko gorje.'],
+['Koje gorje pripada staroj Aziji?',['Altaj','Hindukuš','Toros','Tian Shan'],''],
+['Koje gorje pripada MLADOJ Aziji?',['Himalaja','Ural','Altaj','Sajansko gorje'],'Mladoj Aziji pripadaju Toros, Kavkaz, Elburs, Iransko gorje, Hindukuš, Pamir, Himalaja, Kunlun Shan i Tian Shan.'],
+['Koje gorje pripada mladoj Aziji?',['Pamir','Stanovojsko gorje','Bajkalsko gorje','Ural'],''],
+['Kako se još naziva Mount Everest?',['Sagarmatha (Chomolungma)','Kilimandžaro','Fuji','Elbrus'],'Sagarmatha je nepalski, a Chomolungma tibetski naziv.'],
+['Koliko je visok Mount Everest (prema bilježnici)?',['8848 m','7546 m','5642 m','11 022 m'],''],
+['Koja je najveća i najviša visoravan u Aziji?',['Tibet','Anatolija','Iranska visoravan','Dekan'],''],
+['Visoravan Anatolija nalazi se u…',['Turskoj','Iranu','Kini','Indiji'],''],
+['Iransku visoravan omeđuje gorje…',['Zagros','Ural','Altaj','Himalaja'],'']]},
+{id:'niz',t:'Nizine i rijeke',ic:'🌊',qs:[
+['Koje rijeke teku kroz Mezopotamiju?',['Eufrat i Tigris','Ganges i Ind','Ob i Irtiš','Volga i Ural'],'Mezopotamija = „zemlja među rijekama”.'],
+['Koja rijeka teče kroz nizinu Pandžab?',['Ind','Ganges','Huang He','Ob'],''],
+['Hindustanska nizina nastala je uz rijeku…',['Ganges','Eufrat','Sungari','Volga'],''],
+['Uz koju rijeku je nizina Assam?',['Brahmaputra','Ind','Tigris','Tobol'],''],
+['Nizina Bengal nastala je uz rijeke…',['Ganges i Brahmaputru','Eufrat i Tigris','Ob i Tobol','Huang He i Jangce'],''],
+['Kroz Veliku kinesku nizinu teku rijeke…',['Huang He i Chang Jiang (Jangce)','Ganges i Ind','Ob i Irtiš','Sir-Darja i Amu-Darja'],''],
+['Koja rijeka teče kroz Mandžuriju?',['Sungari','Ganges','Volga','Eufrat'],''],
+['Kroz Zapadnosibirsku nizinu teku rijeke…',['Ob, Irtiš i Tobol','Volga i Ural','Ganges i Brahmaputra','Eufrat i Tigris'],''],
+['Kroz Prikaspijsku nizinu teku rijeke…',['Volga i Ural','Ob i Irtiš','Ind i Ganges','Sungari i Jangce'],''],
+['Kroz Turansku nizinu teku rijeke…',['Sir-Darja i Amu-Darja','Volga i Ural','Ob i Tobol','Huang He i Jangce'],''],
+['Kako se zove područje oko Tihog oceana s mnogo vulkana i potresa?',['Pacifički vatreni prsten','Sredozemni pojas','Žarki pojas','Monsunski pojas'],''],
+['Koji je od navedenih dubokomorski jarak?',['Marijanski','Bengalski','Arapski','Kaspijski'],'Dubokomorski jarci: Japanski, Filipinski i Marijanski.'],
+['Koliko je duboka najdublja točka na Zemlji (Marijanska brazda)?',['11 022 m','8848 m','5000 m','1642 m'],'']]},
+{id:'kli',t:'Klime Azije',ic:'🌦️',qs:[
+['Klime A su…',['tropske (žarki pojas)','umjerene','snježne polarne','suhe (stepske i pustinjske)'],'A – tropske, B – suhe, C – umjerene, D – snježnošumske, E – snježne polarne.'],
+['Koje dvije klime pripadaju tropskim (A) klimama?',['prašumska i savanska','stepska i pustinjska','sredozemna i sinijska','tundra i tajga'],''],
+['Odakle puše zimski monsun?',['s kopna','s mora','s planina na more ljeti','ne puše zimi'],'Zimski monsun puše s kopna (suh), a ljetni s mora (donosi kišu).'],
+['Ljetni monsun puše s mora i donosi kišu.',['Točno','Netočno'],'','tf'],
+['Klime B su…',['stepska i pustinjska','prašumska i savanska','sredozemna i sinijska','tundra'],''],
+['Koje su od navedenih VRUĆE pustinje?',['Arapska i Sirijska','Gobi i Taklamakan','Sibir i Tibet','Mandžurija i Bengal'],'Vruće pustinje: Arapska, Sirijska, Velika slana pustinja.'],
+['Koje su od navedenih HLADNE pustinje?',['Gobi i Taklamakan','Arapska i Sirijska','Velika slana pustinja','Tar'],''],
+['Stepska klima ima…',['nisku travu','prašumu','crnogoričnu šumu','mahovine i lišajeve'],''],
+['Umjerenim (C) klimama u Aziji pripadaju…',['sredozemna i sinijska','prašumska i savanska','stepska i pustinjska','tundra'],''],
+['Vlažna snježnošumska klima (D) ima…',['crnogoričnu šumu (tajgu)','tropsku prašumu','nisku travu','pustinju'],''],
+['Snježna polarna klima (E) ima vegetaciju…',['tundre – mahovine i lišajeve','crnogoričnu šumu','savanu','prašumu'],'']]},
+{id:'mon',t:'Monsunska Azija',ic:'🌧️',qs:[
+['Koji dijelovi Azije pripadaju monsunskoj Aziji?',['Južna, Jugoistočna i Istočna Azija','Sjeverna Azija i Sibir','Jugozapadna Azija','Srednja Azija'],''],
+['Zašto je ljetni monsun važan?',['donosi kišu','donosi snijeg','donosi suho vrijeme','donosi hladnoću'],''],
+['Kako se zove tropski ciklon u Aziji?',['tajfun','tornado','bura','fen'],''],
+['Koliko žetvi riže godišnje može biti u monsunskoj Aziji?',['tri','jedna','pet','nijedna'],''],
+['Koja se od navedenih biljaka uzgaja u monsunskoj Aziji?',['čaj','kukuruz za silažu','šećerna repa','lavanda'],'Uzgajaju se i kikiriki, papar, sezam i tropsko voće.']]},
+{id:'kin',t:'Kina',ic:'🐉',qs:[
+['S koliko država Kina graniči na kopnu?',['14','5','8','20'],''],
+['Kako se zove pustinja na zapadu Kine?',['Taklamakan','Sahara','Arapska pustinja','Kalahari'],''],
+['Žuta rijeka je…',['Huang He','Jangce','Ganges','Mekong'],''],
+['Rijeka Jangce (Chang Jiang) zove se i…',['Modra rijeka','Žuta rijeka','Crvena rijeka','Bijela rijeka'],''],
+['Velika kineska nizina i Mandžurija važna su…',['rižišta','pustinje','vulkanska područja','naftna polja'],''],
+['Koji je najveći grad i važna luka Kine?',['Šangaj','Peking','Hong Kong','Tajpej'],''],
+['Glavni grad Kine je…',['Peking','Šangaj','Hong Kong','Tokio'],''],
+['Koji je od navedenih stari kineski izum?',['barut','telefon','žarulja','parni stroj'],'Kineski izumi: papir, barut, kompas, papirnati novac, svila, porculan.'],
+['Koji je još jedan stari kineski izum?',['kompas','avion','računalo','televizor'],''],
+['Kina izvozi…',['odjeću, obuću, igračke, elektroniku i automobile','samo naftu','samo rižu','samo drvo'],'Kina je jedan od najvećih izvoznika na svijetu.'],
+['Koji se otok odmetnuo od Kine?',['Tajvan','Hokkaido','Šri Lanka','Borneo'],''],
+['Koje more NE zapljuskuje Kinu?',['Arapsko more','Žuto more','Istočnokinesko more','Južnokinesko more'],''],
+['Mount Everest nalazi se na granici Kine i…',['Nepala','Mongolije','Vijetnama','Rusije'],'']]},
+{id:'jap',t:'Japan',ic:'🗾',qs:[
+['Koja su četiri glavna japanska otoka?',['Hokkaido, Honšu, Šikoku i Kjušu','Honšu, Tajvan, Luzon i Borneo','Hokkaido, Sahalin, Kjušu i Bali','Šikoku, Java, Sumatra i Honšu'],''],
+['Koji je najveći japanski otok?',['Honšu','Hokkaido','Kjušu','Šikoku'],''],
+['Kakva je morska struja Ojašio?',['hladna','topla','slatkovodna','ne postoji'],'Ojašio je hladna, a Kurošio topla morska struja.'],
+['Kakva je morska struja Kurošio?',['topla','hladna','podzemna','riječna'],''],
+['Zašto u Japanu ima mnogo vulkana, potresa i tsunamija?',['dio je pacifičkog vatrenog prstena','nalazi se u pustinji','leži na ekvatoru','ima mnogo rijeka'],''],
+['Fuji je…',['vulkan','rijeka','grad','otok'],''],
+['U Japanu oba monsuna (zimski i ljetni) donose padaline.',['Točno','Netočno'],'Jer oba prelaze preko mora.','tf'],
+['Kako se mijenja stanovništvo Japana?',['raste udio starog stanovništva, a broj stanovnika pada','brzo raste broj djece','većina živi na selu','stanovništvo se ne mijenja'],''],
+['Koliko Japanaca otprilike živi u gradovima?',['90 %','10 %','40 %','60 %'],''],
+['Što je megalopolis?',['ogromno gradsko područje međusobno povezanih gradova','mali seoski kraj','vulkansko područje','luka za tankere'],''],
+['Što Japan najviše uvozi?',['naftu i sirovine','automobile','elektroniku','rižu iz Europe'],''],
+['Što Japan izvozi?',['vozila (Toyota, Suzuki, Nissan) i elektroniku (Sony, Panasonic)','naftu','pamuk','drvo'],''],
+['Japan se nalazi u…',['sjevernom umjerenom pojasu','žarkom pojasu','južnom polarnom pojasu','ekvatorskom pojasu'],'']]},
+{id:'kul',t:'Japanska kultura',ic:'🎎',qs:[
+['Sushi je…',['japansko jelo od sirove ribe i riže','japanski strip','japanski mač','japansko drvo'],''],
+['Bonsai je…',['minijaturno japansko drvo','japanski strip','borilački sport','japanska odjeća'],''],
+['Origami je…',['umijeće savijanja papira','japanski začin','japanski ratnik','vrsta riže'],''],
+['Wasabi je…',['ljuti japanski začin (umak)','japanski mač','japanska trešnja','japanski strip'],''],
+['Katana je…',['japanski mač','japanska odjeća','japansko piće','japanski cvijet'],''],
+['Ikebana je…',['japansko umijeće slaganja cvijeća','japanski borilački sport','japanski strip','japansko jelo'],''],
+['Judo je…',['japanski borilački sport','japansko jelo','japanski vulkan','japanski otok'],''],
+['Samuraj je…',['japanski ratnik','japanski strip','japanska trešnja','japanski grad'],''],
+['Sake je…',['japansko rižino vino','japanski mač','japanska haljina','japanski ples'],''],
+['Sakura je…',['japanska trešnja (cvijet trešnje)','japanski mač','japanski strip','japanski otok'],''],
+['Kimono je…',['tradicionalna japanska odjeća','japansko jelo','japanski sport','japanski začin'],''],
+['Manga je…',['japanski strip','japanski mač','japanska trešnja','japanski čaj'],''],
+['Sumo je…',['japansko tradicionalno hrvanje','japanski cvijet','japanski strip','japansko jelo'],'']]},
+{id:'sta',t:'Stanovništvo i kulturna baština',ic:'🏯',qs:[
+['Koliko ljudi otprilike živi u Aziji (prema bilježnici)?',['4,8 milijardi','480 milijuna','1 milijarda','10 milijardi'],''],
+['Koje su dvije najmnogoljudnije države svijeta?',['Indija i Kina','Japan i Rusija','Indonezija i Pakistan','Kina i Mongolija'],''],
+['Gdje su nastale stare civilizacije u Aziji?',['u Mezopotamiji, uz rijeku Ind i u Kini','u Sibiru','na Arapskom poluotoku u pustinji','u Japanu na Hokkaidu'],''],
+['Što je jurta?',['okrugli šator (tradicionalni dom nomada)','japanski mač','kineska rijeka','vrsta riže'],''],
+['Koji je od navedenih moderni azijski grad?',['Singapur','Petra','Varanasi','Meka'],'Moderni gradovi: Tokio, Seul, Hong Kong, Singapur, Šangaj, Abu Dhabi.'],
+['Taj Mahal je…',['grobnica u Indiji','palača u Pekingu','neboder u Dubaiju','hram u Indoneziji'],''],
+['Zabranjeni grad nalazi se u…',['Pekingu','Tokiju','Šangaju','Seulu'],''],
+['Zid plača nalazi se u…',['Jeruzalemu','Meki','Istanbulu','Petri'],''],
+['Kaaba se nalazi u…',['Meki','Jeruzalemu','Dubaiju','Varanasiju'],''],
+['Petra se nalazi u…',['Jordanu','Turskoj','Iranu','Indiji'],''],
+['Aja Sofija nalazi se u…',['Istanbulu','Jeruzalemu','Pekingu','Meki'],''],
+['Varanasi je…',['sveti grad hindusa','glavni grad Japana','grad nafte','pustinja'],''],
+['Borobudur (budistički hram) nalazi se u…',['Indoneziji','Japanu','Indiji','Kini'],''],
+['Petronas tornjevi nalaze se u…',['Maleziji','Singapuru','Dubaiju','Tajvanu'],''],
+['Burj Khalifa nalazi se u…',['Ujedinjenim Arapskim Emiratima (Dubai)','Saudijskoj Arabiji','Kataru','Kuvajtu'],'']]},
+{id:'naf',t:'Nafta Azije',ic:'🛢️',qs:[
+['Koje azijske države imaju najveće zalihe nafte?',['Saudijska Arabija, Iran, Irak, Kuvajt, UAE','Japan, Južna Koreja, Tajvan','Indija, Nepal, Butan','Mongolija, Kazahstan, Tadžikistan'],''],
+['Koja je od navedenih država veliki proizvođač nafte?',['Saudijska Arabija','Japan','Južna Koreja','Singapur'],'Najveći proizvođači: SAD, Saudijska Arabija, Rusija, Irak, Iran.'],
+['Koje države UVOZE mnogo nafte?',['Kina, Indija, Japan, Južna Koreja','Saudijska Arabija i Kuvajt','Irak i Iran','UAE i Katar'],''],
+['Kako se nafta prevozi?',['tankerima, naftovodima i cisternama','samo zrakoplovima','samo željeznicom','ne prevozi se'],''],
+['Japan ima mnogo vlastite nafte pa je ne mora uvoziti.',['Netočno','Točno'],'Japan uvozi naftu i sirovine.','tf'],
+['Što je nafta donijela zemljama Perzijskog zaljeva?',['bogatstvo i luksuz (npr. Dubai)','siromaštvo','više šuma','monsunske kiše'],'']]}
+];
+T.forEach(t=>t.qs.forEach((q,i)=>q.id=t.id+i));
+
+/* ============ STANJE ============ */
+const KEY='geo8azija_v1';let S={done:{},finals:0};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.done)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nDone=()=>T.filter(t=>S.done[t.id]).length;
+const unlocked=i=>i===0||!!S.done[T[i-1].id]||!!S.done[T[i].id];
+function upd(){$('cnt').textContent='✅ '+nDone()+'/'+T.length}
+function confetti(){const c=['#c0392b','#d35400','#d4a017','#2e7d4f','#2e86de'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%5];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),4300)}}
+
+function home(){upd();const all=nDone()===T.length;
+ app.innerHTML=`<div class="card"><h2>🌏 Azija – test za ponavljanje</h2><p>Test je podijeljen na <b>${T.length} tema</b>. U svakoj temi moraš <b>sva pitanja</b> riješiti točno. Ako pogriješiš barem jedno, test te teme <b>ponavljaš ispočetka</b> (pitanja i odgovori se promiješaju). Tek kad je sve točno, otvara se sljedeća tema.</p><div class="pbar"><div style="width:${nDone()/T.length*100}%"></div></div><p class="muted">Riješeno: <b>${nDone()}</b> od ${T.length} tema</p></div>
+ <div class="grid">${T.map((t,i)=>{const d=S.done[t.id],u=unlocked(i);return `<button class="tile${d?' done':''}${u?'':' lock'}" data-i="${i}" ${u?'':'disabled'}><span class="ic">${d?'✅':u?t.ic:'🔒'}</span><span><b>${i+1}. ${t.t}</b><small>${t.qs.length} pitanja${d?' · sve točno':''}</small></span></button>`}).join('')}
+ <button class="tile final${all?'':' lock'}" id="fin" ${all?'':'disabled'}><span class="ic">${all?'🏆':'🔒'}</span><span><b>Završni test – sva pitanja</b><small>${all?'Otključano! Sva '+T.reduce((s,t)=>s+t.qs.length,0)+' pitanja, sve mora biti točno.':'Otključava se kad riješiš sve teme.'}${S.finals?' · riješeno '+S.finals+'×':''}</small></span></button></div>
+ ${nDone()?'<div class="row"><button class="btn l" id="rs">↺ Kreni ispočetka</button></div>':''}`;
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>run(+b.dataset.i,1));
+ if(all)$('fin').onclick=()=>run(-1,1);
+ if($('rs'))$('rs').onclick=()=>{if(confirm('Obrisati sav napredak?')){S={done:{},finals:0};save();home()}};window.scrollTo(0,0)}
+
+function run(ti,round){const isF=ti<0,t=isF?{t:'Završni test',ic:'🏆',qs:T.flatMap(x=>x.qs)}:T[ti];
+ const qs=sh(t.qs);let k=0;const wrong=[];
+ function draw(){if(k>=qs.length)return result();const q=qs[k],tf=q[3]==='tf',opts=tf?['Točno','Netočno']:sh(q[1]),cor=q[1][0];
+  app.innerHTML=`<div class="card"><div class="counter"><span>${t.ic} ${t.t} · ${round}. pokušaj</span><span>Pitanje ${k+1} / ${qs.length} · pogrešaka: ${wrong.length}</span></div><div class="pbar"><div style="width:${k/qs.length*100}%"></div></div>
+  <div class="q">${tf?'Točno ili netočno? ':''}${esc(q[0])}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>
+  <div class="row"><button class="btn l" id="hm">🏠 Prekini i vrati se na teme</button></div>`;
+  $('hm').onclick=()=>{if(confirm('Prekinuti test? Ovaj pokušaj neće se računati.'))home()};
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=opts[+b.dataset.j],ok=v===cor;app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.j]===cor)x.classList.add('good')});
+   if(!ok){b.classList.add('bad');wrong.push(q)}
+   $('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${ok?'✔ <b>Točno!</b>':'✘ <b>Netočno.</b> Točan odgovor: <b>'+esc(cor)+'</b>'} ${q[2]?esc(q[2]):''}</div><div class="row"><button class="btn ${ok?'g':''}" id="nx">${k===qs.length-1?'Pogledaj rezultat ▸':'Dalje ▸'}</button></div>`;
+   $('nx').onclick=()=>{k++;draw()};$('nx').focus()})}
+ function result(){const p=qs.length-wrong.length,perfect=!wrong.length;
+  if(perfect){if(isF)S.finals=(S.finals||0)+1;else S.done[t.id]=true;save();upd();confetti()}
+  const nx=isF?-1:T.findIndex((x,i)=>i>ti&&!S.done[x.id]);const all=nDone()===T.length;
+  app.innerHTML=`<div class="card res"><div class="big">${perfect?(isF?'🏆':'🎉'):'🔁'}</div><h2>${p} / ${qs.length} točno</h2>
+  ${perfect?`<p><b>Sve točno!</b> ${isF?'Riješio/la si cijeli završni test – spreman/spremna si za ispit! 🌏':'Tema „'+t.t+'” je riješena.'}</p>`:`<p>Imaš <b>${wrong.length}</b> ${wrong.length===1?'pogrešku':'pogrešaka'}. Pogledaj točne odgovore i <b>ponovi cijeli test</b>.</p>`}
+  ${perfect?'':`<div class="wrongs">${wrong.map(q=>`<div>❓ ${esc(q[0])}<br>✔ <b>${esc(q[1][0])}</b></div>`).join('')}</div>`}
+  <div class="row" style="justify-content:center">${perfect?(nx>=0?`<button class="btn g" id="go">Sljedeća tema: ${esc(T[nx].t)} ▸</button>`:(all&&!isF?'<button class="btn g" id="gf">🏆 Završni test ▸</button>':'')):`<button class="btn" id="ag">↺ Ponovi test</button>`}<button class="btn l" id="hm">🏠 Teme</button></div></div>`;
+  $('hm').onclick=home;if($('ag'))$('ag').onclick=()=>run(ti,round+1);if($('go'))$('go').onclick=()=>run(nx,1);if($('gf'))$('gf').onclick=()=>run(-1,1);window.scrollTo(0,0)}
+ draw()}
+
+$('hl').onclick=home;home();
+</script>
+</body>
+</html>
